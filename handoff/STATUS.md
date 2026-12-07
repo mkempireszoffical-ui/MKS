@@ -10,3 +10,4 @@ Only Mike merges, releases, or deploys. Tag @mkempireszoffical-ui on the PR.
 | Cloudflare Worker `laced` (public loader https://lacedhub.lol/loader) | Claude (key-system session) | Deployed (2026-12-07). Source is outside this repo | |
 | Free build | not claimed | free-b is the current free build (2026-12-07). Checked-in file is `scripts/free/MKS-Free.lua` | |
 | Laced Hub Discord bot upgrade | Oki | In progress (2026-12-07) | |
+| Proof profile (`docs/agents/proof.md` + `handoff/INBOX-proof.md`) | Proof | In progress (2026-12-07). Branch `agent/proof/profile` | |
