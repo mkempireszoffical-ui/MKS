@@ -7,9 +7,9 @@ local PREMIUM_ID = "b4ad1a00cffa1ed610e4b26178189f17"  -- Luarmor script "MKS Pr
 local GET_KEY_URL = "https://work.ink/3aM5/mks-free-8h-key" -- step 1 -> step 2 -> work.ink/token shows the key
 local WORKINK_LINK_ID = 5073123 -- the step-2 link; keys minted by it count
 local WORKINK_USER_ID = 756405  -- owner's work.ink account; keys made by hand in the dashboard (linkId null) count too
-local FREE_URL = "https://raw.githubusercontent.com/mkempireszoffical-ui/MKS/main/MKS-Free.lua"   -- Luarmor FFA needs a paid plan; Free is hosted raw here
-local LOADER_URL = "https://raw.githubusercontent.com/mkempireszoffical-ui/MKS/main/MKS-Loader.lua" -- this file's own raw URL; used to re-load after teleport
-local ASSET_URL = "https://raw.githubusercontent.com/mkempireszoffical-ui/MKS/main"  -- folder holding mks-planet.png and MKS-logo-transparent.png
+local FREE_URL = "https://raw.githubusercontent.com/mkempireszoffical-ui/MKS/main/scripts/free/MKS-Free.lua"   -- Luarmor FFA needs a paid plan; Free is hosted raw here
+local LOADER_URL = "https://raw.githubusercontent.com/mkempireszoffical-ui/MKS/main/loader/MKS-Loader.lua" -- this file's own raw URL; used to re-load after teleport
+local ASSET_URL = "https://raw.githubusercontent.com/mkempireszoffical-ui/MKS/main/assets"  -- folder holding mks-planet.png and MKS-logo-transparent.png
 local DIR, KEY_FILE = "MKS", "MKS/key.txt"
 
 local genv = getgenv()
