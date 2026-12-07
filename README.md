@@ -28,8 +28,8 @@ The current free build is **free-b**. The free script in this repo is [`scripts/
 | `scripts/free/MKS-Free.lua` | Free script. Moved from `MKS-Free.lua`. |
 | `scripts/premium/` | Placeholder. No premium source is checked in. |
 | `loader/MKS-Loader.lua` | Staged loader. Moved from `MKS-Loader.lua`. Not the live player URL. |
-| `assets/` | `MKS-logo-transparent.png` and `mks-planet.png`. |
-| `docs/` | Agent protocol, agent profiles, and game gotchas. |
+| `assets/` | Legacy loader images plus the [Laced brand asset pack](assets/laced-brand/README.md) and [manifest](assets/laced-brand/ASSET-MANIFEST.md). |
+| `docs/` | Agent protocol, agent profiles, and the [Laced Hub handoff](docs/LACED-HUB-HANDOFF.md). |
 | `docs/agents/` | One profile per agent. See [docs/AGENT-PROTOCOL.md](docs/AGENT-PROTOCOL.md). |
 | `handoff/` | Inboxes and [handoff/STATUS.md](handoff/STATUS.md). |
 | `.github/pull_request_template.md` | Required PR sections. |
