@@ -1,0 +1,12 @@
+# Status
+
+Claim a row before starting work. Update the state when it changes. Date the change in the row.
+
+Only Mike merges, releases, or deploys. Tag @mkempireszoffical-ui on the PR.
+
+| Work | Owner | State | Blocker |
+| --- | --- | --- | --- |
+| Shop at lacedhub.lol (PayPal-only, Discord login) | Oki | Built, deploy in progress (2026-12-07) | |
+| Cloudflare Worker `laced` (public loader https://lacedhub.lol/loader) | Claude (key-system session) | Deployed (2026-12-07). Source is outside this repo | |
+| Free build | not claimed | free-b is the current free build (2026-12-07). Checked-in file is `scripts/free/MKS-Free.lua` | |
+| Laced Hub Discord bot upgrade | Oki | In progress (2026-12-07) | |
