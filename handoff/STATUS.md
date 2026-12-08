@@ -37,7 +37,7 @@ The Worker is the one exception to "nothing deployed": Mike approved deploying i
 | C0b | Dump response: client hardening (localhost RPC audit, strip debug globals, drop the client-side tier check, prove free carries no premium code) | Source side DONE 2026-12-08, released the client. PR #16 (public: check script + STATUS + inbox only). Findings below | 2026-12-08 | #16 |
 | C0c | Luraph obfuscation: one payload per release, shared by BD and PB | Mike runs Luraph himself (2026-12-07). Claude builds the input, takes the output and ships it | 2026-12-07 | |
 | C0d | Tamper detection and blacklist: server-side session tokens, a heartbeat, anomaly flags and a blacklist store. Client-side integrity checks wait for obfuscation | Server half starting 2026-12-07 | 2026-12-07 | |
-| C1 | Menu showcase page on lacedhub.lol | Offline DONE, PR #18. Now HOLDS the client for in-game screenshots (BD now; Rideout via relaunch; PB can't — alt banned) | 2026-12-08 | #18 |
+| C1 | Menu showcase page on lacedhub.lol | DONE — PR #18 (commit e3ccf08). BD 4 tabs + Rideout 6 tabs captured & matched; PB validated vs build only (alt banned). HTML 99KB, leak grep clean (127 ids), no overflow 390/1440. Client handed back | 2026-12-08 | #18 |
 | C2 | Site performance pass | Done 2026-12-07, zip handed to Mike for Oki | 2026-12-07 | |
 | C3 | BD Free without Auto Calibrate | DONE — PR #10 MERGED by Mike. In-game verified: no calibrate row/hotkey, Auto Time + FPS Boost work, config has no autoCal | 2026-12-07 | #10 merged |
 | C11 | BUG-11/12 free-build check | Static DONE on live builds. BUG-11 needs the Solara user's console error (not reproducible by reading). BUG-12 live Duels build is stale vs source (mobile shoot verb captured once at load) — needs a phone | 2026-12-08 | see INBOX |
@@ -47,7 +47,7 @@ The Worker is the one exception to "nothing deployed": Mike approved deploying i
 | C5 | Locked premium features in the free UI | Claimed | 2026-12-07 | |
 | C6 | Security review of shop and site | Claimed | 2026-12-07 | |
 | C7 | Showcase videos (BD, PB, Rideout) | Claimed | 2026-12-07 | #8 (ask) |
-| C8 | Rideout feature test plan (untested rows) | Script DONE: `RideoutGang/tests/rideout_feature_test.lua` (parses, snapshots+restores config, own G1-G9). Run QUEUED behind C1 for the client (load a Rideout -dev build, start-job it). Rider/mobile/controller/2nd-player rows need a human and SKIP otherwise | 2026-12-08 | in private mirror next backup |
+| C8 | Rideout feature test plan (untested rows) | Script DONE (maps rows to BUG IDs). RUNNING now on the client (relaunching to Rideout dev build). Rider/mobile/controller/2nd-player rows SKIP (need a human). Risky rows R1-R8 report first | 2026-12-08 | script in private mirror |
 | C10 | Rideout UI bug sweep: BUG-3..10 + DC label | Patched in `RideoutGang/main.lua` source; both builds parse, no BOM (Premium 2788 / Free 2662). NOT committed. In-game + real Stunt Pack store entry pending client | 2026-12-08 | none yet |
 | C12 | BUG-13 Xeno: explain the silent load failure + best-effort support plan | DONE — `docs/xeno-support-findings.md` (not committed). Nothing tested on Xeno. Awaits Mike's support call | 2026-12-08 | PR #15 (ask) |
 | — | Dead Luarmor gate cleanup in Laced/ release files | DONE commit `eab70cc`: removed from all 4 files + retired artifacts, build_release.py builds free only, Worker still 38/38, nothing deployed | 2026-12-08 | local |
