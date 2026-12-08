@@ -1514,16 +1514,10 @@ local CATEGORIES = {
 local capturing -- {path=, done=fn}
 local refreshers = {} -- live text updaters for the open page
 local ui = {}
--- Join Discord: the Discord desktop app's local RPC opens its own Join popup; falls back to copying the invite. Returns "OPENED"/"COPIED"/"N/A".
+-- Join Discord: copies the invite. Returns "COPIED"/"N/A" (callers still handle "OPENED", which no longer happens).
+-- The Discord desktop app's local RPC (127.0.0.1:6463-6472, cmd INVITE_BROWSER) was dropped 2026-12-08: reaching it
+-- meant forging an "Origin: https://discord.com" header on a loopback POST, and the clipboard does the same job.
 function ui.joinDiscord()
-	local req = (type(request) == "function" and request) or (type(http_request) == "function" and http_request) or (syn and syn.request) or (http and http.request)
-	if req and not UIS.TouchEnabled then
-		local body = Http:JSONEncode({cmd = "INVITE_BROWSER", nonce = Http:GenerateGUID(false), args = {code = "lacedhub"}})
-		for port = 6463, 6472 do
-			local ok, r = pcall(req, {Url = "http://127.0.0.1:" .. port .. "/rpc?v=1", Method = "POST", Headers = {["Content-Type"] = "application/json", Origin = "https://discord.com"}, Body = body})
-			if ok and type(r) == "table" and r.StatusCode == 200 and not tostring(r.Body):find('"evt":"ERROR"', 1, true) then return "OPENED" end
-		end
-	end
 	if CAP.setclipboard then
 		local ok = pcall(CAP.setclipboard, "https://discord.gg/lacedhub")
 		if ok then return "COPIED" end

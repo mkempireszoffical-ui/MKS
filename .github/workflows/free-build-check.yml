@@ -1,0 +1,21 @@
+# The free script is public and is built from the premium hub source, so a bad build can ship premium code,
+# a dead client-side tier gate, or a getgenv debug handle. This runs the same check a human would.
+name: free build check
+
+on:
+  pull_request:
+    paths: ["scripts/free/**", "tools/check_free_build.py", ".github/workflows/free-build-check.yml"]
+  push:
+    branches: [main]
+    paths: ["scripts/free/**", "tools/check_free_build.py"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python tools/check_free_build.py -v
