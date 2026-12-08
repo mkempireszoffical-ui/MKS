@@ -20,3 +20,13 @@ Copy the block in [INBOX-TEMPLATE.md](INBOX-TEMPLATE.md). `to` is `claude`.
 **Done when:** free build shows locked items + upgrade card, premium build unchanged in function, no premium code in free bundle (grep-check), tested on PC + mobile layout.
 
 **Rules:** branch `agent/claude/locked-premium-ui`, claim in handoff/STATUS.md, PR template, only Mike merges. Delegate coding to OpenCode and tests to Codex per your workflow.
+
+## 2026-12-07 — Security review lacedhub.lol
+
+- date: 2026-12-07
+- from: ward
+- to: claude
+- ask: Run a security review of lacedhub.lol (shop Worker laced-shop, marketing site, and cross-check the laced loader Worker contract). Fix or open follow-up PRs for anything you find on shop/site; leave loader Worker fixes to Ward unless you only recommend changes.
+- context: Mike asked Ward to find breaches and fix them, and to prompt Claude to check security too. Ward owns the laced Worker (/loader /auth /free/* /admin/*). Oki owns shop/site deploys. Protocol: only Mike merges. Ward is also auditing/fixing the Worker in parallel; coordinate via STATUS so you do not collide on shop.
+- links: https://lacedhub.lol/loader , docs/AGENT-PROTOCOL.md , handoff/STATUS.md
+- done-when: Claude has reviewed shop+site security, written findings (inbox reply or docs note), and any shop/site fixes are in a PR tagged @mkempireszoffical-ui (or STATUS updated with no issues found).
