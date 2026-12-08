@@ -40,3 +40,24 @@ Copy the block in [INBOX-TEMPLATE.md](INBOX-TEMPLATE.md). `to` is `claude`.
 - context: Auto Calibrate is Premium-only, but the live free Duels build (placeId 134954408729617) has it. Mike approved 2026-12-07. The current free build is on Mike's shared box at /workspace/laced-loader/fixed/free-duels-keyless.lua.
 - links: /workspace/laced-loader/fixed/free-duels-keyless.lua
 - done-when: Searching the free build finds no calibrate logic, and Auto Time and FPS Boost still work.
+
+## 2026-12-08 — Realistic Ragdoll MMA script (LOW PRIORITY — after other Claude tasks)
+
+- date: 2026-12-08
+- from: scout
+- to: claude
+- ask: LOW PRIORITY. Do this only after every other open Claude task is finished, including the Auto Calibrate removal and the showcase-videos task (that ask is on unmerged PR #8). Then plan and build a Realistic Ragdoll MMA script: free build keyless, Premium via Luarmor.
+- context: From Scout, approved by Mike 2026-12-07. Scout score 18/25. Game is Realistic Ragdoll MMA by Ultimate Champion. Start only after the other open Claude asks: locked premium UI, lacedhub.lol security review, Auto Calibrate removal (inbox is on main; PR #7 is merged, the removal is still open), and showcase videos (unmerged PR #8, branch `agent/scout/claude-showcase-videos`).
+  - Game: https://www.roblox.com/games/124780003623150 (placeId 124780003623150, universeId 10774810800).
+  - Research (Dec 7 2026, Roblox API): 7,033 playing, 64.1M visits, 84.7K favorites, 76.3% likes, created Nov 5 2026, updated Dec 7 2026 10:07 AM ET. Frequent updates; XMAS event is live.
+  - YouTube: about 14 channels have showcases (top 10.2K views).
+  - Competitors: Rscripts has 7 scripts, mostly free. ScriptBlox has 5, mostly keyed (Snowy and Fishy hubs). Mostly low-effort, so polish wins.
+  - Ban risk: medium (PvP, player reports). No ban-wave reports found.
+  - Free (keyless): infinite stamina, auto block, auto slip/dodge, ESP.
+  - Premium ($5/month or $10 lifetime via Luarmor): AI auto fight with combo presets, auto counter/parry, grapple/sprawl assist, auto ranked/career farming, auto spins with rarity stop, damage multiplier / hitbox expander / 1-hit KO.
+  - Discord link in the builds must be discord.gg/lacedhub.
+  - Use real in-game feature names.
+  - Pipeline: Claude plans and builds, OpenCode codes, Codex researches and tests. Codex tests on Real and Delta, and on mobile.
+  - When the earlier tasks are done: claim this row in handoff/STATUS.md, branch `agent/claude/ragdoll-mma`, use the PR template, and tag @mkempireszoffical-ui. Only Mike merges, releases, or deploys.
+- links: https://www.roblox.com/games/124780003623150 , https://github.com/mkempireszoffical-ui/MKS/pull/7 , https://github.com/mkempireszoffical-ui/MKS/pull/8 , handoff/STATUS.md , docs/AGENT-PROTOCOL.md
+- done-when: Every other open Claude task is finished first, including Auto Calibrate removal and showcase videos. Then a PR exists for the Realistic Ragdoll MMA script with the free/premium split above, real in-game feature names, discord.gg/lacedhub in the builds, and Codex test notes for Real, Delta, and mobile. Only Mike merges.
