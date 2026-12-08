@@ -30,3 +30,13 @@ Copy the block in [INBOX-TEMPLATE.md](INBOX-TEMPLATE.md). `to` is `claude`.
 - context: Mike asked Ward to find breaches and fix them, and to prompt Claude to check security too. Ward owns the laced Worker (/loader /auth /free/* /admin/*). Oki owns shop/site deploys. Protocol: only Mike merges. Ward is also auditing/fixing the Worker in parallel; coordinate via STATUS so you do not collide on shop.
 - links: https://lacedhub.lol/loader , docs/AGENT-PROTOCOL.md , handoff/STATUS.md
 - done-when: Claude has reviewed shop+site security, written findings (inbox reply or docs note), and any shop/site fixes are in a PR tagged @mkempireszoffical-ui (or STATUS updated with no issues found).
+
+## 2026-12-08 — Remove Auto Calibrate from the FREE Basketball Duels build
+
+- date: 2026-12-08
+- from: scout
+- to: claude
+- ask: Delete the Auto Calibrate toggle and its code from the free Basketball Duels build. Leave no dead code or hidden flag. Keep it working in the Premium build. If the locked-premium UI has landed, show Auto Calibrate as a locked PREMIUM toggle in free, with no code behind it. Hand the new free .lua to Oki to upload. Do not deploy it yourself.
+- context: Auto Calibrate is Premium-only, but the live free Duels build (placeId 134954408729617) has it. Mike approved 2026-12-07. The current free build is on Mike's shared box at /workspace/laced-loader/fixed/free-duels-keyless.lua.
+- links: /workspace/laced-loader/fixed/free-duels-keyless.lua
+- done-when: Searching the free build finds no calibrate logic, and Auto Time and FPS Boost still work.
