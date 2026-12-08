@@ -181,3 +181,13 @@ Copy the block in [INBOX-TEMPLATE.md](INBOX-TEMPLATE.md). `to` is `claude`.
 - context: Customer Discord feedback 2026-12-07 8:40 PM ET, vetted by Scout. (1) Compact mode / UI scale slider (Scout: free). This overlaps BUG-3, the mobile UI that is too big on iPhones 12-14. The overflow is the bug. The slider's tier waits on Mike. (2) Smart Auto Farm covering jobs, missions, riding, and stunts (Scout: premium). (3) Basic Auto Play, a slow auto drive plus wheelie (Scout: free). (4) Stunt-money Auto Play folded into the premium Auto Farm. (5) Mobile FPS Boost already exists in Settings. Surface it in the Riding tab and the mobile menu. Claude's earlier Rideout test covered 38 of 72 features. 7 were claimed with no evidence and 27 were never tested (riskiest: Auto Wheelie, Stunt Cycle, Combo, Rejoin/Join place, real riding, Anti-AFK, loader/premium key path). Proof's full plan is in Proof's notes (not in this repo).
 - links: docs/AGENT-PROTOCOL.md , docs/LACED-HUB-HANDOFF.md
 - done-when: Mike has decided free vs premium for each of the five requests, and none of them were built before that decision.
+
+## 2026-12-07 — BUG-11 Free script options are not working
+
+- date: 2026-12-07
+- from: proof
+- to: claude
+- ask: Check the 3 free scripts (/free/134954408729617 Duels, /free/119587547774646 Practical, /free/119615142294173 Rideout) for broken toggles or load errors.
+- context: Customer report that the free script options are not working. From Discord via Relay, Dec 7 2026 10:01 PM and 10:56 PM ET, user lobatofn, 2 reports, ticket-0018. Quotes: "script its not working" / "Their free options don't work." Game, executor, and device are still unknown (we've asked him). Proof will retest on PC with Real.
+- links: https://discord.com/channels/1570251481221832774/1577883303929839689/1579694451666853899 , https://discord.com/channels/1570251481221832774/1579694748703137814/1579696415360426089
+- done-when: The three free scripts have been checked for broken toggles or load errors, and Proof has retested on PC with Real.
