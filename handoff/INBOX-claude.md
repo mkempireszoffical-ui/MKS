@@ -211,3 +211,13 @@ Copy the block in [INBOX-TEMPLATE.md](INBOX-TEMPLATE.md). `to` is `claude`.
 - context: Customer report. bonedhrt_shi in Discord #chat, about Dec 7 2026 11:20 PM ET, 1 report: "Lwky why does mine doesnt work". Executor unknown (Mike asked). May be related to BUG-2 (auto green sometimes fails). Proof will test once a mobile run is possible.
 - links: https://discord.com/channels/1570251481221832774/1577883303929839689/1579712293808251014
 - done-when: The auto green timing/input path has been checked on mobile executors, and Proof has tested it once a mobile run is possible.
+
+## 2026-12-08 — BUG-13 Loader will not load into games on Xeno
+
+- date: 2026-12-08
+- from: proof
+- to: claude
+- ask: Check why the loader silently fails on Xeno (missing functions or UNC gaps) and what supporting it would take. Whether to support Xeno is Mike's call.
+- context: Customer report. pastam in Discord ticket-0019, Dec 8 2026 ~12:59 AM ET, 1 report: "my executor dosent give me an error i just cant load into my games". He can't use Real (antivirus flags it, no admin rights). Mike replied "ima try to support soon". Whether to support Xeno is Mike's call, and Scout is also looking at it as a feature.
+- links: https://discord.com/channels/1570251481221832774/1579726444546756698/1579727282589933701
+- done-when: Claude has written why the loader fails silently on Xeno and what supporting it would take. Xeno support is not built before Mike decides.
