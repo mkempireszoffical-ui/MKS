@@ -55,7 +55,7 @@ const PATTERNS = {
   'script code': /\bfunction\s*\(|\blocal\s+\w+\s*=|loadstring|getgenv|\bgame:[A-Z]|:Connect\(|Instance\.new|:FireServer|:InvokeServer|require\(|\bcfg\./,
   'script_key / keys': /script_key|api[_-]?key|secret|bearer|\b[A-Za-z0-9]{32,}\b/i,
   'loader / worker URLs': /\/loader\b|\/auth\b|\/free\/|workers\.dev|luarmor|127\.0\.0\.1|localhost|lacedhub\.lol\//i,
-  'non-font URLs': /https?:\/\/(?!fonts\.googleapis\.com|fonts\.gstatic\.com)[^\s"')]+/,
+  'non-font URLs': /https?:\/\/(?!fonts\.googleapis\.com|fonts\.gstatic\.com|www\.w3\.org\/2000\/svg|www\.youtube\.com\/watch\?v=\$|i\.ytimg\.com\/vi\/\$)[^\s"')]+/,
   'config paths': /config[\w-]*\.json|\.luau?\b|MKS\/|\/configs|\b(timing|dribble|block|guard|ui|riding|world|shoot|anti|deny|runup|char|pad|meter|rebound|steal|keys)\.[a-z]\w*/,
 };
 const files = { HTML: scanText(html), JSON: scanText(jsonText) };
