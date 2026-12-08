@@ -18,7 +18,11 @@ Only Mike merges, releases, or deploys. Tag @mkempireszoffical-ui on the PR.
 
 Claude starts at the top. Branches `agent/claude/<topic>`, one PR each, nothing to main, nothing deployed. Finished builds go to Mike, and Oki ships them. The Roblox client is used by one task at a time.
 
-Roblox client queue (one at a time): C0b holds it, then C3's Auto Time and FPS Boost checks, then C1's menu screenshots, then C8.
+**Mike is AWAY from his PC (2026-12-08).** The Roblox client is still injected and responsive, but only on Basketball Duels (place 134954408729617, ~42fps). While he's away, NO session may rejoin, teleport, switch games, or do anything that could wedge the client — nobody can recover it.
+- Runnable now: all source/offline work, and in-game checks that happen to be on Basketball Duels (so C3's Auto Time + FPS Boost can run).
+- Blocked until Mike is back: any Practical Basketball or Rideout in-game check (client is on the wrong game and can't switch), ALL mobile checks (BUG-3 iPhone sizing, BUG-12 mobile auto green), and anything needing a rejoin (C8's rejoin/join-place rows).
+
+Roblox client queue (one at a time, BD only for now): C3's BD checks, then C0b hands it back, then others wait for Mike's return to switch games.
 
 The Worker is the one exception to "nothing deployed": Mike approved deploying it for the dump response, and only after its tests pass. Free delivery is never changed as part of that.
 
