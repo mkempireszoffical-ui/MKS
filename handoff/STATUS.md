@@ -18,18 +18,22 @@ Only Mike merges, releases, or deploys. Tag @mkempireszoffical-ui on the PR.
 
 Claude starts at the top. Branches `agent/claude/<topic>`, one PR each, nothing to main, nothing deployed. Finished builds go to Mike, and Oki ships them. The Roblox client is used by one task at a time.
 
+Roblox client queue (one at a time): C0b holds it, then C3's Auto Time and FPS Boost checks, then C1's menu screenshots, then C8.
+
+The Worker is the one exception to "nothing deployed": Mike approved deploying it for the dump response, and only after its tests pass. Free delivery is never changed as part of that.
+
 **INCIDENT 2026-12-07: the premium client was dumped from executor memory.** Mike says to treat it as genuine, so the full premium source is public. C0a and C0b come before everything else. The screenshot that started this only showed lines that are also in the free build, so it is not itself proof; the response is going ahead anyway.
 
 | # | Task | State | Claimed | PR |
 | --- | --- | --- | --- | --- |
-| C0a | Dump response: Worker and KV hardening (one versioned premium value, delivery watermark, per-key rate limit) plus the release runbook and log | In progress | 2026-12-07 | |
-| C0b | Dump response: client hardening (localhost RPC audit, strip debug globals, drop the client-side tier check, prove free carries no premium code) | In progress | 2026-12-07 | |
+| C0a | Dump response: Worker and KV hardening (one versioned premium value, delivery watermark, per-key rate limit) plus the release runbook and log | Deployed 2026-12-07, Worker `027fa7a5`, 38/38 tests. Live endpoints re-checked by the manager | 2026-12-07 | commits `6814a3f`, `e9709bb` in `Laced` (not on GitHub) |
+| C0b | Dump response: client hardening (localhost RPC audit, strip debug globals, drop the client-side tier check, prove free carries no premium code) | In progress, holds the Roblox client | 2026-12-07 | |
 | C0c | Luraph obfuscation: one payload per release, shared by BD and PB | Mike runs Luraph himself (2026-12-07). Claude builds the input, takes the output and ships it | 2026-12-07 | |
 | C0d | Tamper detection and blacklist: server-side session tokens, a heartbeat, anomaly flags and a blacklist store. Client-side integrity checks wait for obfuscation | Server half starting 2026-12-07 | 2026-12-07 | |
-| C1 | Menu showcase page on lacedhub.lol | Stopped mid-run, needs restart | 2026-12-07 | |
+| C1 | Menu showcase page on lacedhub.lol | Resumed; building offline, 2nd in the queue for the Roblox client | 2026-12-07 | |
 | C2 | Site performance pass | Done 2026-12-07, zip handed to Mike for Oki | 2026-12-07 | |
-| C3 | BD Free without Auto Calibrate | PR open, testing | 2026-12-07 | #10 |
-| C4 | Loading-screen check (explain only) | Claimed | 2026-12-07 | |
+| C3 | BD Free without Auto Calibrate | Resumed; PR checks now, in-game checks queued behind C0b | 2026-12-07 | #10 |
+| C4 | Loading-screen check (explain only) | In progress 2026-12-08 | 2026-12-08 | none, research only |
 | C5 | Locked premium features in the free UI | Claimed | 2026-12-07 | |
 | C6 | Security review of shop and site | Claimed | 2026-12-07 | |
 | C7 | Showcase videos (BD, PB, Rideout) | Claimed | 2026-12-07 | #8 (ask) |
