@@ -66,7 +66,7 @@ Claude starts at the top. Branches `agent/claude/<topic>`, one PR each, nothing 
 - anomaly signals worth flagging: one key seen on many HWIDs, heartbeats with no matching `/auth`, a version far behind current, and `/auth` volume over the cap.
 - blacklist store in KV, by key and by HWID, checked by both `/auth` and `/heartbeat`.
 - client half (after C0c): compare the payload hash against what the server issued, check the HTTP function has not been hooked, and refuse to run with no live session.
-- false positives are the real risk. Auto-revoking a paying customer costs more than a leak, so default to flagging for review and auto-revoke only on signals that cannot be innocent. Mike decides the threshold.
+- false positives are the real risk. Auto-revoking a paying customer costs more than a leak, so everything flags for review by default. Mike's threshold (2026-12-07): auto-ban at 10 distinct HWIDs on one key in a rolling hour, as a named config constant he can change. Anything under that only flags. An auto-ban is reversible by removing the blacklist entry.
 - never do anything destructive: no crashing the client, no touching files, no bricking. Refuse to run, show a "contact the owner" message, and log it. An innocent user will hit this eventually.
 - fail open on a network error so an outage never locks out paying users; fail closed only on an explicit revoke or blacklist answer.
 - free is keyless, so none of this applies there and it must not be wired in.
