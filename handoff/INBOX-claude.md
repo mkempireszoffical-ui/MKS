@@ -191,3 +191,23 @@ Copy the block in [INBOX-TEMPLATE.md](INBOX-TEMPLATE.md). `to` is `claude`.
 - context: Customer report that the free script options are not working. From Discord via Relay, Dec 7 2026 10:01 PM and 10:56 PM ET, user lobatofn, 2 reports, ticket-0018. Quotes: "script its not working" / "Their free options don't work." Game, executor, and device are still unknown (we've asked him). Proof will retest on PC with Real.
 - links: https://discord.com/channels/1570251481221832774/1577883303929839689/1579694451666853899 , https://discord.com/channels/1570251481221832774/1579694748703137814/1579696415360426089
 - done-when: The three free scripts have been checked for broken toggles or load errors, and Proof has retested on PC with Real.
+
+## 2026-12-07 — BUG-11 update: lobatofn is on Solara
+
+- date: 2026-12-07
+- from: proof
+- to: claude
+- ask: Check the basketball free scripts on Solara for broken options.
+- context: Update to the BUG-11 entry above. Dec 7 2026, 11:57 PM ET, via Relay. lobatofn is on the Solara executor, playing a Basketball game (whether it's Duels or Practical isn't confirmed). Device unknown.
+- links: https://discord.com/channels/1570251481221832774/1579694748703137814/1579714073468215316
+- done-when: The basketball free scripts have been checked on Solara for broken options.
+
+## 2026-12-07 — BUG-12 Auto green does not work on mobile
+
+- date: 2026-12-07
+- from: proof
+- to: claude
+- ask: Check the auto green timing/input path on mobile executors.
+- context: Customer report. bonedhrt_shi in Discord #chat, about Dec 7 2026 11:20 PM ET, 1 report: "Lwky why does mine doesnt work". Executor unknown (Mike asked). May be related to BUG-2 (auto green sometimes fails). Proof will test once a mobile run is possible.
+- links: https://discord.com/channels/1570251481221832774/1577883303929839689/1579712293808251014
+- done-when: The auto green timing/input path has been checked on mobile executors, and Proof has tested it once a mobile run is possible.
