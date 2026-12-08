@@ -41,7 +41,7 @@ The Worker is the one exception to "nothing deployed": Mike approved deploying i
 | C2 | Site performance pass | Done 2026-12-07, zip handed to Mike for Oki | 2026-12-07 | |
 | C3 | BD Free without Auto Calibrate | DONE — PR #10 MERGED by Mike. In-game verified: no calibrate row/hotkey, Auto Time + FPS Boost work, config has no autoCal | 2026-12-07 | #10 merged |
 | C11 | BUG-11/12 free-build check | Static DONE on live builds. BUG-11 needs the Solara user's console error (not reproducible by reading). BUG-12 live Duels build is stale vs source (mobile shoot verb captured once at load) — needs a phone | 2026-12-08 | see INBOX |
-| C14 | Rebuild + re-upload PB & Rideout free builds to KV (kill debug-global leak); PB stale free build rebuilt on PR #17 | NEEDS MIKE'S OK (live free change) | 2026-12-08 | #17 (PB rebuild) |
+| C14 | Rebuild + re-upload PB & Rideout free builds to KV (kill debug-global leak) | Mike approved. Rideout DONE (live clean, 2626 lines). BD already clean. PB NOT fixed — live still leaks all 3 globals after upload; wrong file uploaded, pipeline re-doing it. Backups saved | 2026-12-08 | #17 (PB rebuild) |
 | C4 | Loading-screen check (explain only) | DONE — answer below. `docs/loading-screen-findings.md` (not committed) | 2026-12-08 | none, research only |
 | C5 | Locked premium features in the free UI | Claimed | 2026-12-07 | |
 | C6 | Security review of shop and site | Claimed | 2026-12-07 | |
