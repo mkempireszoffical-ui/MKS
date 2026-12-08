@@ -1,0 +1,3137 @@
+{
+ "generated": "2026-12-08",
+ "games": [
+  {
+   "id": "duels",
+   "name": "Basketball Duels",
+   "style": "rail",
+   "version": "0.7.0",
+   "tabs": [
+    {
+     "id": "shoot",
+     "name": "Shooting",
+     "tier": "free"
+    },
+    {
+     "id": "defense",
+     "name": "Defense",
+     "tier": "premium"
+    },
+    {
+     "id": "dribble",
+     "name": "Dribbles",
+     "tier": "premium"
+    },
+    {
+     "id": "settings",
+     "name": "Settings",
+     "tier": "free"
+    }
+   ],
+   "items": [
+    {
+     "tab": "shoot",
+     "label": "Auto Time",
+     "type": "toggle",
+     "hint": "Releases on the green",
+     "tier": "free"
+    },
+    {
+     "tab": "shoot",
+     "label": "Auto Calibrate",
+     "type": "toggle",
+     "hint": "Learns your timing per shot type",
+     "tier": "premium"
+    },
+    {
+     "tab": "shoot",
+     "section": "LIVE",
+     "label": "LIVE",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "defense",
+     "label": "Auto Guard",
+     "type": "toggle",
+     "hint": "Defense only · on-ball pressure",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "label": "Auto Block",
+     "type": "toggle",
+     "hint": "Jumps with the shooter, even while you steer",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "label": "Auto Steal",
+     "type": "toggle",
+     "hint": "Reaches when the handle is exposed",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribble",
+     "section": "",
+     "label": "Key box = bind  ·  move name = add to combo  ·  ⌫ clears",
+     "type": "note",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribble",
+     "section": "",
+     "label": "Crossover",
+     "type": "bind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribble",
+     "section": "",
+     "label": "Step Back",
+     "type": "bind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribble",
+     "section": "",
+     "label": "Drive",
+     "type": "bind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribble",
+     "section": "",
+     "label": "Spin / Euro",
+     "type": "bind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribble",
+     "section": "",
+     "label": "Dribble 2",
+     "type": "bind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribble",
+     "section": "",
+     "label": "Dribble 3",
+     "type": "bind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribble",
+     "section": "COMBO",
+     "label": "COMBO",
+     "type": "section",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribble",
+     "section": "COMBO",
+     "label": "Play combo",
+     "type": "row",
+     "tier": "premium"
+    },
+    {
+     "tab": "settings",
+     "section": "SUPPORT",
+     "label": "SUPPORT",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "SUPPORT",
+     "label": "Laced Discord",
+     "type": "row",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "ACCENT",
+     "label": "ACCENT",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "ACCENT",
+     "label": "Accent",
+     "type": "swatches",
+     "colors": [
+      "C9CED8",
+      "A98BFF",
+      "7FD4FF",
+      "FF8FB1",
+      "F2C46D",
+      "74F2B5"
+     ],
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "DISPLAY",
+     "label": "DISPLAY",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "DISPLAY",
+     "label": "Reduce Motion",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "DISPLAY",
+     "label": "Intro on load",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "DISPLAY",
+     "label": "FPS Boost",
+     "type": "toggle",
+     "hint": "Hides the crowd, beams, particles and shadows",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "HOTKEYS",
+     "label": "HOTKEYS",
+     "type": "section",
+     "tier": "free"
+    }
+   ]
+  },
+  {
+   "id": "practical",
+   "name": "Practical Basketball",
+   "style": "galaxy",
+   "version": "2.0.0",
+   "tabs": [
+    {
+     "id": "shooting",
+     "name": "Shooting",
+     "pages": [
+      {
+       "name": "Perfect Timing",
+       "tier": "free"
+      },
+      {
+       "name": "Calibration",
+       "tier": "premium"
+      },
+      {
+       "name": "Meter",
+       "tier": "premium"
+      },
+      {
+       "name": "Auto Shoot",
+       "tier": "premium"
+      }
+     ],
+     "tier": "free"
+    },
+    {
+     "id": "dribbling",
+     "name": "Dribbling",
+     "pages": [
+      {
+       "name": "Moves",
+       "tier": "free"
+      },
+      {
+       "name": "Combos",
+       "tier": "free"
+      }
+     ],
+     "tier": "free"
+    },
+    {
+     "id": "defense",
+     "name": "Defense",
+     "pages": [
+      {
+       "name": "Block",
+       "tier": "free"
+      },
+      {
+       "name": "Guard",
+       "tier": "premium"
+      },
+      {
+       "name": "Run Up",
+       "tier": "premium"
+      },
+      {
+       "name": "Deny",
+       "tier": "premium"
+      },
+      {
+       "name": "Steal",
+       "tier": "premium"
+      }
+     ],
+     "tier": "free"
+    },
+    {
+     "id": "player",
+     "name": "Player",
+     "pages": [
+      {
+       "name": "Character",
+       "tier": "premium"
+      },
+      {
+       "name": "Badges",
+       "tier": "premium"
+      },
+      {
+       "name": "Automation",
+       "tier": "premium"
+      },
+      {
+       "name": "Shortcuts",
+       "tier": "premium"
+      }
+     ],
+     "tier": "premium"
+    },
+    {
+     "id": "world",
+     "name": "World",
+     "pages": [
+      {
+       "name": "Mascots",
+       "tier": "free"
+      },
+      {
+       "name": "Unlock All",
+       "tier": "premium"
+      },
+      {
+       "name": "Emotes",
+       "tier": "premium"
+      },
+      {
+       "name": "Camera",
+       "tier": "premium"
+      },
+      {
+       "name": "Lighting",
+       "tier": "premium"
+      }
+     ],
+     "tier": "free"
+    },
+    {
+     "id": "info",
+     "name": "Info",
+     "pages": [
+      {
+       "name": "Info",
+       "tier": "free"
+      }
+     ],
+     "tier": "free"
+    },
+    {
+     "id": "settings",
+     "name": "Settings",
+     "pages": [
+      {
+       "name": "Menu",
+       "tier": "free"
+      },
+      {
+       "name": "Configs",
+       "tier": "premium"
+      },
+      {
+       "name": "Theme",
+       "tier": "free"
+      }
+     ],
+     "tier": "free"
+    }
+   ],
+   "items": [
+    {
+     "tab": "shooting",
+     "page": "Perfect Timing",
+     "section": "Perfect Timing",
+     "label": "Perfect Timing",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "shooting",
+     "page": "Perfect Timing",
+     "section": "Perfect Timing",
+     "label": "Auto Timing",
+     "type": "toggle",
+     "hint": "Lets go for you",
+     "tier": "free"
+    },
+    {
+     "tab": "shooting",
+     "page": "Perfect Timing",
+     "section": "Perfect Timing",
+     "label": "Toggle key",
+     "type": "keybind",
+     "tier": "free"
+    },
+    {
+     "tab": "shooting",
+     "page": "Perfect Timing",
+     "section": "Ping",
+     "label": "Ping",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Perfect Timing",
+     "section": "Ping",
+     "label": "Ping Compensation",
+     "type": "toggle",
+     "hint": "Off = zero network lead",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Perfect Timing",
+     "section": "Ping",
+     "label": "Ping factor",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Perfect Timing",
+     "section": "Ping",
+     "label": "Manual lead offset",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Perfect Timing",
+     "section": "Humanize",
+     "label": "Humanize",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Perfect Timing",
+     "section": "Humanize",
+     "label": "Accuracy",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Perfect Timing",
+     "section": "Humanize",
+     "label": "Human mix",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Calibration",
+     "section": "Auto Calibrate",
+     "label": "Auto Calibrate",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Calibration",
+     "section": "Auto Calibrate",
+     "label": "Manual calibration mode",
+     "type": "toggle",
+     "hint": "Auto release pauses; your own releases are recorded as samples",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Calibration",
+     "section": "Profile",
+     "label": "Profile",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Calibration",
+     "section": "Recent samples",
+     "label": "Recent samples",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Meter",
+     "section": "Game Meter",
+     "label": "Game Meter",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Meter",
+     "section": "Game Meter",
+     "label": "Meter type",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Meter",
+     "section": "Meter Look",
+     "label": "Meter Look",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Meter",
+     "section": "Meter Look",
+     "label": "Custom colors",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Meter",
+     "section": "Meter Look",
+     "label": "Fill",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Meter",
+     "section": "Meter Look",
+     "label": "Fill fade",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Meter",
+     "section": "Meter Look",
+     "label": "Green",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Meter",
+     "section": "Meter Look",
+     "label": "Back",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Meter",
+     "section": "Meter Look",
+     "label": "Size",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Practice Defender",
+     "label": "Practice Defender",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Anti Contest",
+     "label": "Anti Contest",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Anti Contest",
+     "label": "Pump fake when too contested",
+     "type": "toggle",
+     "hint": "Releases E inside the 150 ms tap window = pump fake",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Anti Contest",
+     "label": "Maximum contest",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Anti Contest",
+     "label": "Show contest %",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Range",
+     "label": "Range",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Range",
+     "label": "Show range",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Range",
+     "label": "Show 3-point line",
+     "type": "toggle",
+     "hint": "3PT / 2PT overhead, from the game's own three-point rule",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Auto Shoot",
+     "label": "Auto Shoot",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Auto Shoot",
+     "label": "Key",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Auto Shoot",
+     "label": "Only while holding the key",
+     "type": "toggle",
+     "hint": "Off = the key turns Auto Shoot on and off",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Auto Shoot",
+     "label": "Cooldown",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Auto Self Lob",
+     "label": "Auto Self Lob",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Auto Self Lob",
+     "label": "Lob range",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Auto Clutch",
+     "label": "Auto Clutch",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Auto Clutch",
+     "label": "Mode",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Auto Clutch",
+     "label": "Contest range",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Contest highlight",
+     "label": "Contest highlight",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "Contest highlight",
+     "label": "Highlight contesting defender",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "3PT push",
+     "label": "3PT push",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "shooting",
+     "page": "Auto Shoot",
+     "section": "3PT push",
+     "label": "Push range",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "Move Keybinds",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "Instant moves",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "Crossover",
+     "type": "keybind",
+     "tier": "free"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "Hesitation",
+     "type": "keybind",
+     "tier": "free"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "DoubleCrossover",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "Tween",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "BehindBack",
+     "type": "keybind",
+     "tier": "free"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "DoubleBehindBack",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "Spin",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "HalfSpin",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "StepBack",
+     "type": "keybind",
+     "tier": "free"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "SnatchBack",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "BreakdownLeft",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "BreakdownRight",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "Combo",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "SwitchHand",
+     "type": "keybind",
+     "tier": "free"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "HopStep",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "EuroStep",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Move Keybinds",
+     "label": "HopStepBack",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Controller binds",
+     "label": "Controller binds",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Auto Ankle Breaker",
+     "label": "Auto Ankle Breaker",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Auto Ankle Breaker",
+     "label": "Range",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Auto Ankle Breaker",
+     "label": "Move",
+     "type": "dropdown",
+     "tier": "free"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Test a move",
+     "label": "Test a move",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Test a move",
+     "label": "Move",
+     "type": "dropdown",
+     "tier": "free"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Moves",
+     "section": "Test a move",
+     "label": "Run move",
+     "type": "button",
+     "tier": "free"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Combos",
+     "section": "Combo",
+     "label": "Combo",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Combos",
+     "section": "Combo",
+     "label": "New combo name",
+     "type": "textbox",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Combos",
+     "section": "Combo",
+     "label": "Add a preset combo",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Combos",
+     "section": "Combo",
+     "label": "Interval between moves",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Combos",
+     "section": "Combo",
+     "label": "This combo's key",
+     "type": "keybind",
+     "hint": "plays this combo from anywhere",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Combos",
+     "section": "Combo",
+     "label": "Play key",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Combos",
+     "section": "Combo",
+     "label": "Loop key",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Combos",
+     "section": "Combo",
+     "label": "Stop key",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Combos",
+     "section": "Controller",
+     "label": "Controller",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Combos",
+     "section": "Controller",
+     "label": "Play (controller)",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Combos",
+     "section": "Controller",
+     "label": "Stop (controller)",
+     "type": "keybind",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Combos",
+     "section": "Sequence",
+     "label": "Sequence",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribbling",
+     "page": "Combos",
+     "section": "Sequence",
+     "label": "Add move",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Auto Block",
+     "label": "Auto Block",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Auto Block",
+     "label": "Toggle key",
+     "type": "keybind",
+     "tier": "free"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Auto Block",
+     "label": "Block key (hold)",
+     "type": "keybind",
+     "hint": "Unbound = always armed. Set G to block only while you hold G.",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Auto Block",
+     "label": "Team check",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Auto Block",
+     "label": "Line of sight check",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Auto Block",
+     "label": "Commit time",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Auto Block",
+     "label": "Cooldown",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Shot categories",
+     "label": "Shot categories",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Shot categories",
+     "label": "Category",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Shot categories",
+     "label": "Jump delay",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Shot categories",
+     "label": "Range",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Shot categories",
+     "label": "Sprint into the lane",
+     "type": "toggle",
+     "hint": "Holds Shift while shifting toward the ball's path",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Ball-lane shift",
+     "label": "Ball-lane shift",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Ball-lane shift",
+     "label": "Shift into the lane",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Ball-lane shift",
+     "label": "Maximum shift",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Auto Rebound",
+     "label": "Auto Rebound",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Auto Rebound",
+     "label": "Range",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Auto Rebound",
+     "label": "Rim range",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Auto Rebound",
+     "label": "Minimum ball height",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Block",
+     "section": "Auto Rebound",
+     "label": "Delay",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Guard",
+     "section": "Auto Guard: coming next update",
+     "label": "Auto Guard: coming next update",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Run Up",
+     "section": "Run Up",
+     "label": "Run Up",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Run Up",
+     "section": "Run Up",
+     "label": "Run up key",
+     "type": "keybind",
+     "hint": "With 'only while holding' on, set G to run up while you hold G",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Run Up",
+     "section": "Run Up",
+     "label": "Only while holding the key",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Run Up",
+     "section": "Run Up",
+     "label": "Smart sprint",
+     "type": "toggle",
+     "hint": "Shift only when more than 8 st away",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Run Up",
+     "section": "Run Up",
+     "label": "Contest jump",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Run Up",
+     "section": "Run Up",
+     "label": "Max engage distance",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Run Up",
+     "section": "Run Up",
+     "label": "Stop distance",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Run Up",
+     "section": "Run Up",
+     "label": "Prediction",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Run Up",
+     "section": "Run Up",
+     "label": "Delay",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Deny",
+     "section": "Off-ball Deny",
+     "label": "Off-ball Deny",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Deny",
+     "section": "Off-ball Deny",
+     "label": "Deny key",
+     "type": "keybind",
+     "hint": "Default F, held",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Deny",
+     "section": "Off-ball Deny",
+     "label": "Only while holding the key",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Deny",
+     "section": "Off-ball Deny",
+     "label": "Team check",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Deny",
+     "section": "Off-ball Deny",
+     "label": "Range",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Deny",
+     "section": "Off-ball Deny",
+     "label": "Lane distance",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Deny",
+     "section": "Off-ball Deny",
+     "label": "Follow cuts",
+     "type": "toggle",
+     "hint": "When he cuts to the rim, get ahead of him on the rim side",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Deny",
+     "section": "Off-ball Deny",
+     "label": "Cut lead",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Steal",
+     "section": "Auto Steal",
+     "label": "Auto Steal",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Steal",
+     "section": "Auto Steal",
+     "label": "Team check",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Steal",
+     "section": "Auto Steal",
+     "label": "Reach",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Steal",
+     "section": "Auto Steal",
+     "label": "Delay",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "defense",
+     "page": "Steal",
+     "section": "Auto Steal",
+     "label": "Cooldown",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Character",
+     "label": "Character",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Character",
+     "label": "Speed",
+     "type": "toggle",
+     "hint": "Faster walking and sprinting",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Character",
+     "label": "With the ball",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Character",
+     "label": "Off the ball",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Character",
+     "label": "Guarding",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Character",
+     "label": "Posting up",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Character",
+     "label": "Sprint boost",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Character",
+     "label": "Infinite Stamina",
+     "type": "toggle",
+     "hint": "Keeps your stamina meter and sprint speed full",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Character",
+     "label": "Crab",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Character",
+     "label": "Auto crab range",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Character",
+     "label": "Instant turn",
+     "type": "toggle",
+     "hint": "Face a new direction in about 0.2 s instead of 0.8 s",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Character",
+     "label": "Anti-decel",
+     "type": "toggle",
+     "hint": "Keep your speed through cuts while you hold a direction",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Legit Check",
+     "label": "Legit Check",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Lag Switch",
+     "label": "Lag Switch",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Character",
+     "section": "Glides",
+     "label": "Glides",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Automation",
+     "section": "Anti AFK",
+     "label": "Anti AFK",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Unlock All",
+     "label": "Unlock All",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Name Card",
+     "label": "Name Card",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Name Card",
+     "label": "Banner",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Name Card",
+     "label": "Title",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Name Card",
+     "label": "Card icon ID",
+     "type": "textbox",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Green Effect",
+     "label": "Green Effect",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Green Effect",
+     "label": "Effect",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Clothes & Hair",
+     "label": "Clothes & Hair",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Jersey & Sleeves",
+     "label": "Jersey & Sleeves",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Jersey & Sleeves",
+     "label": "Jersey",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Jersey & Sleeves",
+     "label": "Custom jersey ID",
+     "type": "textbox",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Jersey & Sleeves",
+     "label": "Sleeves",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Jersey & Sleeves",
+     "label": "Leg sleeves",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Colors",
+     "label": "Colors",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Colors",
+     "label": "Hair color",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Colors",
+     "label": "Item color",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Colors",
+     "label": "Shoe color",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Outfits",
+     "label": "Outfits",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Outfits",
+     "label": "Outfit name",
+     "type": "textbox",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Outfits",
+     "label": "Saved outfit",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Card Extras",
+     "label": "Card Extras",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Card Extras",
+     "label": "Takeover",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Card Extras",
+     "label": "Card overall",
+     "type": "textbox",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Animations & Gym",
+     "label": "Animations & Gym",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Animations & Gym",
+     "label": "All animations",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Unlock All",
+     "section": "Animations & Gym",
+     "label": "Gym Advanced Customize",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Emotes",
+     "section": "Emotes & Celebrations",
+     "label": "Emotes & Celebrations",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Emotes",
+     "section": "Emotes & Celebrations",
+     "label": "Animation",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Badges",
+     "section": "Badge Simulation",
+     "label": "Badge Simulation",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Badges",
+     "section": "Badge Simulation",
+     "label": "Badge strength",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Badges",
+     "section": "Handles",
+     "label": "Handles",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Badges",
+     "section": "Handles",
+     "label": "Quick Handles",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Badges",
+     "section": "Handles",
+     "label": "Space Maker",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Badges",
+     "section": "Finishing & Defense",
+     "label": "Finishing & Defense",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Badges",
+     "section": "Finishing & Defense",
+     "label": "Gymnast",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Badges",
+     "section": "Finishing & Defense",
+     "label": "Locks",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Badges",
+     "section": "Speed",
+     "label": "Speed",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Badges",
+     "section": "Speed",
+     "label": "Fast Breaker",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Badges",
+     "section": "Speed",
+     "label": "Hustler",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Shortcuts",
+     "section": "Place Switcher",
+     "label": "Place Switcher",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Shortcuts",
+     "section": "Place Switcher",
+     "label": "Go to",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Shortcuts",
+     "section": "Place Switcher",
+     "label": "Teleport",
+     "type": "button",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Shortcuts",
+     "section": "Rewards & Popups",
+     "label": "Rewards & Popups",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Shortcuts",
+     "section": "Rewards & Popups",
+     "label": "Auto claim daily rewards",
+     "type": "toggle",
+     "hint": "Claims finished daily tasks and the lobby login reward, checked every minute",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Shortcuts",
+     "section": "Rewards & Popups",
+     "label": "Skip Robux popups",
+     "type": "toggle",
+     "hint": "Presses \"Later\" on starter, build and last-chance offers. Never buys anything",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Shortcuts",
+     "section": "Gym Looks",
+     "label": "Gym Looks",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Shortcuts",
+     "section": "Gym Looks",
+     "label": "Look name",
+     "type": "textbox",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Shortcuts",
+     "section": "Gym Looks",
+     "label": "Saved look",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "player",
+     "page": "Shortcuts",
+     "section": "Gym Looks",
+     "label": "Share code",
+     "type": "textbox",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Mascots",
+     "section": "Custom Mascots",
+     "label": "Custom Mascots",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "page": "Mascots",
+     "section": "Custom Mascots",
+     "label": "Mascot",
+     "type": "dropdown",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "page": "Mascots",
+     "section": "Custom Mascots",
+     "label": "Custom mascot ID",
+     "type": "textbox",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "page": "Mascots",
+     "section": "Custom Mascots",
+     "label": "Wear Mascot",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "page": "Mascots",
+     "section": "Custom Mascots",
+     "label": "Re-apply",
+     "type": "button",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "page": "Mascots",
+     "section": "Custom Logo",
+     "label": "Custom Logo",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Mascots",
+     "section": "Custom Logo",
+     "label": "Logo image ID",
+     "type": "textbox",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Mascots",
+     "section": "Custom Logo",
+     "label": "Show logo",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Mascots",
+     "section": "Bundle Morph",
+     "label": "Bundle Morph",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Mascots",
+     "section": "Bundle Morph",
+     "label": "Bundle ID",
+     "type": "textbox",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Mascots",
+     "section": "Bundle Morph",
+     "label": "Morph",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Camera",
+     "section": "Field of View",
+     "label": "Field of View",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Camera",
+     "section": "Field of View",
+     "label": "Custom FOV",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Camera",
+     "section": "Field of View",
+     "label": "Field of view",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Camera",
+     "section": "Spectate",
+     "label": "Spectate",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Camera",
+     "section": "Spectate",
+     "label": "Player",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Lighting",
+     "section": "Lighting",
+     "label": "Lighting",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Lighting",
+     "section": "Lighting",
+     "label": "Remove post effects",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Lighting",
+     "section": "Lighting",
+     "label": "Fullbright",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Lighting",
+     "section": "Weather",
+     "label": "Weather",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Lighting",
+     "section": "Weather",
+     "label": "Amount",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Lighting",
+     "section": "Performance",
+     "label": "Performance",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Lighting",
+     "section": "Performance",
+     "label": "FPS boost",
+     "type": "toggle",
+     "hint": "Lowest render quality, no shadows, particles paused. Off restores them.",
+     "tier": "premium"
+    },
+    {
+     "tab": "world",
+     "page": "Lighting",
+     "section": "Performance",
+     "label": "FPS cap",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "info",
+     "page": "Info",
+     "section": "Game",
+     "label": "Game",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "info",
+     "page": "Info",
+     "section": "Status",
+     "label": "Status",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "info",
+     "page": "Info",
+     "section": "Keys",
+     "label": "Keys",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Support",
+     "label": "Support",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Support",
+     "label": "Join Discord",
+     "type": "button",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Menu",
+     "label": "Menu",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Menu",
+     "label": "Menu key",
+     "type": "keybind",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Menu",
+     "label": "Menu button (controller)",
+     "type": "keybind",
+     "hint": "Select by default. B goes back; A picks; d-pad moves.",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Menu",
+     "label": "Mobile toggle button",
+     "type": "toggle",
+     "hint": "Off by default: no permanent launcher",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Menu",
+     "label": "Hide menu on load",
+     "type": "toggle",
+     "hint": "Starts closed; open it with the menu key",
+     "tier": "premium"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Menu",
+     "label": "Streamer mode",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Menu",
+     "label": "Fake name",
+     "type": "textbox",
+     "tier": "premium"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Watermark",
+     "label": "Watermark",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Watermark",
+     "label": "Show watermark",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Watermark",
+     "label": "Position",
+     "type": "dropdown",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Watermark",
+     "label": "Opacity",
+     "type": "slider",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Watermark",
+     "label": "Scale",
+     "type": "slider",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Teleport",
+     "label": "Teleport",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Teleport",
+     "label": "Reload after teleport",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Menu",
+     "section": "Teleport",
+     "label": "Unload Laced",
+     "type": "button",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Configs",
+     "section": "Configs",
+     "label": "Configs",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "settings",
+     "page": "Configs",
+     "section": "Configs",
+     "label": "Config name",
+     "type": "textbox",
+     "tier": "premium"
+    },
+    {
+     "tab": "settings",
+     "page": "Configs",
+     "section": "Configs",
+     "label": "Saved",
+     "type": "dropdown",
+     "tier": "premium"
+    },
+    {
+     "tab": "settings",
+     "page": "Configs",
+     "section": "Configs",
+     "label": "Autosave",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "settings",
+     "page": "Configs",
+     "section": "Share",
+     "label": "Share",
+     "type": "card",
+     "tier": "premium"
+    },
+    {
+     "tab": "settings",
+     "page": "Configs",
+     "section": "Share",
+     "label": "Paste code",
+     "type": "textbox",
+     "tier": "premium"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Look",
+     "label": "Look",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Look",
+     "label": "Preset",
+     "type": "dropdown",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Look",
+     "label": "Accent",
+     "type": "dropdown",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Look",
+     "label": "Background tint",
+     "type": "dropdown",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Look",
+     "label": "Card tint",
+     "type": "dropdown",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Look",
+     "label": "Text",
+     "type": "dropdown",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Look",
+     "label": "Font",
+     "type": "dropdown",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Surfaces",
+     "label": "Surfaces",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Surfaces",
+     "label": "Panel transparency",
+     "type": "slider",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Surfaces",
+     "label": "Card transparency",
+     "type": "slider",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Surfaces",
+     "label": "Dim background",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Space",
+     "label": "Space",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Space",
+     "label": "Planet",
+     "type": "slider",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Space",
+     "label": "Stars",
+     "type": "dropdown",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Space",
+     "label": "Glow",
+     "type": "dropdown",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Space",
+     "label": "Shimmer",
+     "type": "toggle",
+     "hint": "Light sweep along the panel edge",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Space",
+     "label": "Reduced motion",
+     "type": "toggle",
+     "hint": "Short fades instead of slides; nothing drifts",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Size",
+     "label": "Size",
+     "type": "card",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Size",
+     "label": "Auto scale to screen",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "page": "Theme",
+     "section": "Size",
+     "label": "UI scale",
+     "type": "slider",
+     "tier": "free"
+    }
+   ]
+  },
+  {
+   "id": "rideout",
+   "name": "Rideout Gang",
+   "style": "sidebar",
+   "version": "0.3.0",
+   "tabs": [
+    {
+     "id": "riding",
+     "name": "Riding",
+     "head": "RIDE",
+     "tier": "free"
+    },
+    {
+     "id": "stunts",
+     "name": "Stunts",
+     "tier": "free"
+    },
+    {
+     "id": "missions",
+     "name": "Missions",
+     "head": "PLAY",
+     "tier": "free"
+    },
+    {
+     "id": "rider",
+     "name": "Rider",
+     "tier": "free"
+    },
+    {
+     "id": "world",
+     "name": "World & Police",
+     "tier": "free"
+    },
+    {
+     "id": "keys",
+     "name": "Keybinds",
+     "head": "HUB",
+     "tier": "free"
+    },
+    {
+     "id": "settings",
+     "name": "Settings",
+     "tier": "free"
+    }
+   ],
+   "items": [
+    {
+     "tab": "riding",
+     "section": "LIVE",
+     "label": "LIVE",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "riding",
+     "section": "LIVE",
+     "label": "SPEED",
+     "type": "stat",
+     "tier": "free"
+    },
+    {
+     "tab": "riding",
+     "section": "LIVE",
+     "label": "BIKE HEALTH",
+     "type": "stat",
+     "tier": "free"
+    },
+    {
+     "tab": "riding",
+     "section": "LIVE",
+     "label": "POLICE HEAT",
+     "type": "stat",
+     "tier": "free"
+    },
+    {
+     "tab": "riding",
+     "section": "BIKE",
+     "label": "BIKE",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "riding",
+     "section": "BIKE",
+     "label": "Infinite Nitro",
+     "type": "toggle",
+     "hint": "Keeps tank full and unlocked",
+     "tier": "free"
+    },
+    {
+     "tab": "riding",
+     "section": "BIKE",
+     "label": "No Death Wobble",
+     "type": "toggle",
+     "hint": "Blocks speed wobble triggers",
+     "tier": "free"
+    },
+    {
+     "tab": "riding",
+     "section": "BIKE",
+     "label": "Spawn / return my bike",
+     "type": "button",
+     "btn": "Spawn",
+     "tier": "free"
+    },
+    {
+     "tab": "riding",
+     "section": "BIKE",
+     "label": "Speed Multiplier",
+     "type": "slider",
+     "tier": "premium"
+    },
+    {
+     "tab": "riding",
+     "section": "BIKE",
+     "label": "Auto Wheelie",
+     "type": "toggle",
+     "hint": "Holds wheelie & feathers before loop-out",
+     "tier": "premium"
+    },
+    {
+     "tab": "riding",
+     "section": "BIKE",
+     "label": "No Crash / Anti-Ragdoll",
+     "type": "toggle",
+     "tier": "premium"
+    },
+    {
+     "tab": "riding",
+     "section": "BIKE",
+     "label": "Auto Stunt Cycle",
+     "type": "toggle",
+     "hint": "Cycles the poses you own while you hold a wheelie or stoppie",
+     "tier": "premium"
+    },
+    {
+     "tab": "riding",
+     "section": "GARAGE  ·  TOP SPEED",
+     "label": "GARAGE  ·  TOP SPEED",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "riding",
+     "section": "CONDITION",
+     "label": "CONDITION",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "riding",
+     "section": "TELEMETRY",
+     "label": "TELEMETRY",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "rider",
+     "section": "",
+     "label": "CASH",
+     "type": "stat",
+     "tier": "free"
+    },
+    {
+     "tab": "rider",
+     "section": "",
+     "label": "DISTANCE",
+     "type": "stat",
+     "tier": "free"
+    },
+    {
+     "tab": "rider",
+     "section": "",
+     "label": "BEST WHEELIE",
+     "type": "stat",
+     "tier": "free"
+    },
+    {
+     "tab": "rider",
+     "section": "THIS SESSION",
+     "label": "THIS SESSION",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "rider",
+     "section": "BIKE",
+     "label": "BIKE",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "rider",
+     "section": "DAILY & FINES",
+     "label": "DAILY & FINES",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "rider",
+     "section": "SERVER",
+     "label": "SERVER",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "rider",
+     "section": "SERVER",
+     "label": "Rejoin this server",
+     "type": "button",
+     "btn": "Rejoin",
+     "tier": "free"
+    },
+    {
+     "tab": "rider",
+     "section": "SERVER",
+     "label": "Join the Rideout place",
+     "type": "button",
+     "hint": "The game's own rideout place",
+     "btn": "Join",
+     "tier": "free"
+    },
+    {
+     "tab": "rider",
+     "section": "SERVER",
+     "label": "Copy server link",
+     "type": "button",
+     "hint": "Paste it to a friend",
+     "btn": "Copy",
+     "tier": "free"
+    },
+    {
+     "tab": "missions",
+     "section": "ACTIVE JOB",
+     "label": "ACTIVE JOB",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "missions",
+     "section": "ACTIVE JOB",
+     "label": "Missions menu",
+     "type": "button",
+     "btn": "Open",
+     "tier": "free"
+    },
+    {
+     "tab": "missions",
+     "section": "JOB SPOTS  ·  NEAREST FIRST",
+     "label": "JOB SPOTS  ·  NEAREST FIRST",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "ESP",
+     "label": "ESP",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "ESP",
+     "label": "Police Radar / ESP",
+     "type": "toggle",
+     "hint": "Highlights patrol cars & helicopters",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "ESP",
+     "label": "Other riders",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "ESP",
+     "label": "Job spots",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "SCREEN",
+     "label": "SCREEN",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "SCREEN",
+     "label": "Hide game HUD",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "TELEPORT (BIKE-SAFE)",
+     "label": "TELEPORT (BIKE-SAFE)",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "TELEPORT (BIKE-SAFE)",
+     "label": "My Bike",
+     "type": "button",
+     "btn": "Teleport",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "TELEPORT (BIKE-SAFE)",
+     "label": "Dealership",
+     "type": "button",
+     "btn": "Teleport",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "TELEPORT (BIKE-SAFE)",
+     "label": "Workshop",
+     "type": "button",
+     "btn": "Teleport",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "SERVER",
+     "label": "SERVER",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "SERVER",
+     "label": "Rejoin this server",
+     "type": "button",
+     "btn": "Rejoin",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "SERVER",
+     "label": "Join the Rideout place",
+     "type": "button",
+     "hint": "The game's own rideout place",
+     "btn": "Join",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "SERVER",
+     "label": "Copy server link",
+     "type": "button",
+     "hint": "Paste it to a friend",
+     "btn": "Copy",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "SUPPORT",
+     "label": "SUPPORT",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "SUPPORT",
+     "label": "Laced Discord",
+     "type": "row",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "ACCENT",
+     "label": "ACCENT",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "ACCENT",
+     "label": "Accent",
+     "type": "swatches",
+     "colors": [
+      "C9CED8",
+      "A98BFF",
+      "7FD4FF",
+      "FF8FB1",
+      "F2C46D",
+      "74F2B5"
+     ],
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "DISPLAY & UTILITY",
+     "label": "DISPLAY & UTILITY",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "DISPLAY & UTILITY",
+     "label": "Reduce Motion",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "DISPLAY & UTILITY",
+     "label": "Ring Menu",
+     "type": "toggle",
+     "hint": "Menu key opens the Laced ring; pick a tab to open it",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "DISPLAY & UTILITY",
+     "label": "Intro on load",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "DISPLAY & UTILITY",
+     "label": "FPS Boost",
+     "type": "toggle",
+     "hint": "Hides ambient crowd, particles & shadows",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "DISPLAY & UTILITY",
+     "label": "Anti-AFK",
+     "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "DISPLAY & UTILITY",
+     "label": "Unload Hub",
+     "type": "button",
+     "btn": "Unload",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "HOTKEYS",
+     "label": "HOTKEYS",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "BINDS",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "Click a key, then press the key you want. Esc cancels.",
+     "type": "note",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "Open / close menu",
+     "type": "bind",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "Infinite Nitro",
+     "type": "bind",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "No Death Wobble",
+     "type": "bind",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "Play saved combo",
+     "type": "bind",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "Auto Stunt Cycle",
+     "type": "bind",
+     "tier": "premium"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "Auto Wheelie",
+     "type": "bind",
+     "tier": "premium"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "Speed +0.05x",
+     "type": "bind",
+     "tier": "premium"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "Speed -0.05x",
+     "type": "bind",
+     "tier": "premium"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "Police ESP",
+     "type": "bind",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "Hide game HUD",
+     "type": "bind",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "Bike HUD",
+     "type": "bind",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "Reset all binds",
+     "type": "button",
+     "btn": "Reset",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "NOTES",
+     "label": "NOTES",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "NOTES",
+     "label": "The game already binds 1-9 to its own stunts, so stunts sit on F1-F6. Click a bind, press the key. ★ = Premium.",
+     "type": "note",
+     "tier": "free"
+    },
+    {
+     "tab": "stunts",
+     "section": "TRIGGER A POSE",
+     "label": "TRIGGER A POSE",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "stunts",
+     "section": "TRIGGER A POSE",
+     "label": "One-Hander",
+     "type": "button",
+     "tier": "free"
+    },
+    {
+     "tab": "stunts",
+     "section": "TRIGGER A POSE",
+     "label": "No-Hander",
+     "type": "button",
+     "tier": "free"
+    },
+    {
+     "tab": "stunts",
+     "section": "TRIGGER A POSE",
+     "label": "Superman",
+     "type": "button",
+     "tier": "free"
+    },
+    {
+     "tab": "stunts",
+     "section": "TRIGGER A POSE",
+     "label": "Cliffhanger",
+     "type": "button",
+     "tier": "free"
+    },
+    {
+     "tab": "stunts",
+     "section": "TRIGGER A POSE",
+     "label": "Lazy Boy",
+     "type": "button",
+     "tier": "free"
+    },
+    {
+     "tab": "stunts",
+     "section": "TRIGGER A POSE",
+     "label": "Surfer",
+     "type": "button",
+     "tier": "free"
+    },
+    {
+     "tab": "stunts",
+     "section": "TRIGGER A POSE",
+     "label": "Play saved combo",
+     "type": "button",
+     "btn": "Play",
+     "tier": "free"
+    },
+    {
+     "tab": "stunts",
+     "section": "AUTO",
+     "label": "AUTO",
+     "type": "section",
+     "tier": "premium"
+    },
+    {
+     "tab": "stunts",
+     "section": "AUTO",
+     "label": "Auto Stunt Cycle",
+     "type": "toggle",
+     "hint": "Cycles only the poses you actually own, while you hold a wheelie or stoppie",
+     "tier": "premium"
+    },
+    {
+     "tab": "stunts",
+     "section": "AUTO",
+     "label": "Auto Combo on airtime",
+     "type": "toggle",
+     "hint": "Plays your saved combo once you're properly airborne",
+     "tier": "premium"
+    },
+    {
+     "tab": "stunts",
+     "section": "AUTO",
+     "label": "Cycle gap (seconds)",
+     "type": "slider",
+     "tier": "premium"
+    }
+   ]
+  }
+ ]
+}
