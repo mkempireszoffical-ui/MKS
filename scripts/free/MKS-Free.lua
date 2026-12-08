@@ -1,9 +1,8 @@
 --!nocheck
--- MKS Hub for Practical Basketball (Real executor).
--- Source of truth: C:\Users\Lacedyaza\claude code\PracticalBasketball\MKS-Hub.luau
--- Copies: Real Scripts\MKS Hub.lua and Real workspace\MKS-Hub.lua (re-run after teleport).
+-- Laced for Practical Basketball (Real executor).
 -- Everything here uses the game's ordinary inputs (keypress/keyrelease of the player's own keys) or
--- client-only visuals. No teleports, no forced CFrame/velocity, no hidden-property or remote spoofing.
+-- client-only visuals. No teleports or hidden-property / remote spoofing. Exception (Premium, owner-approved
+-- 2026-11-16): glides and dunk height nudge the game's own client-simulated ProxyCharacter during actions.
 local genv = (getgenv and getgenv()) or _G
 -- Free build only: the file is public, so it checks its own Work.ink key (link 5073123, or a dashboard key of account 756405) before doing anything.
 -- shortcut: a client-side check in an unobfuscated public file can be edited out; it only stops casual ad skipping
@@ -11,7 +10,7 @@ do
 	local key = tostring(genv.script_key or "")
 	local ok, res = pcall(function() return game:GetService("HttpService"):JSONDecode(game:HttpGet("https://work.ink/_api/v2/token/isValid/" .. key)) end)
 	if not (ok and type(res) == "table" and res.valid == true and type(res.info) == "table" and (tonumber(res.info.linkId) == 5073123 or tonumber(res.info.userId) == 756405)) then
-		error("MKS Free: key expired or invalid. Get a new one from the key screen.", 0)
+		error("Laced Free: key expired or invalid. Get a new one from the key screen.", 0)
 	end
 end
 for _, k in {"__mks_kill", "__pb_autotime_kill"} do
@@ -34,7 +33,7 @@ local CAP = {list = {}}
 -- the hot ones are locals; the rest live on CAP (Luau allows 200 locals per chunk)
 local keypress, keyrelease, isrbxactive, filtergc, gethui, readfile, writefile
 do
-	local ov = genv.__mks_capOverride or {}
+	local ov = (DEV and genv.__mks_capOverride) or {}
 	local sy = type(syn) == "table" and syn or {}
 	local function find(name, ...)
 		if ov[name] == false then return nil end
@@ -68,14 +67,14 @@ do
 	filtergc = find("filtergc", g("filtergc"))
 	-- no getgc fallback: walking the whole heap freezes the client (Real refuses it outright)
 	note("filtergc", filtergc ~= nil, false,
-		"game settings, key map, mascots and Practice Defender cannot be read")
+		"game settings, key map and mascots cannot be read")
 
 	CAP.getcustomasset = find("getcustomasset", g("getcustomasset"), g("getsynasset"), sy.getcustomasset)
 	note("getcustomasset", CAP.getcustomasset ~= nil, false, "text logo and no icons")
 
 	CAP.queue_on_teleport = find("queue_on_teleport", g("queue_on_teleport"), g("queueonteleport"), sy.queue_on_teleport)
 	CAP.clear_teleport_queue = find("clear_teleport_queue", g("clear_teleport_queue"), g("clearteleportqueue"))
-	note("queue_on_teleport", CAP.queue_on_teleport ~= nil, false, "re-execute MKS after a server change")
+	note("queue_on_teleport", CAP.queue_on_teleport ~= nil, false, "re-execute Laced after a server change")
 
 	local gh = find("gethui", g("gethui"), g("get_hidden_gui"), sy.get_hidden_gui)
 	gethui = gh or function()
@@ -135,13 +134,16 @@ local VERSION = "2.0.0"
 -- block removed (so the Free build does not contain Premium code); --#free lines become code only in the Free build
 local TIER = "free"
 local PREMIUM = TIER == "premium"
+-- dev builds only (tools/build_tiers.py --dev). Release builds put no test handle on getgenv(): the script is
+-- public, so any other script in the executor could read the config or drive the hub through one.
+local DEV = false
 local FREE_MOVE = {Crossover = true, Hesitation = true, BehindBack = true, StepBack = true, SwitchHand = true}
 
 ---------------------------------------------------------------- files / config
 local DIR = "MKS"
 pcall(function() if not CAP.isfolder(DIR) then CAP.makefolder(DIR) end end)
 pcall(function() if not CAP.isfolder(DIR .. "/configs") then CAP.makefolder(DIR .. "/configs") end end)
-local CFG_FILE, LOG_FILE, AUTOLOAD_FILE = DIR .. (if PREMIUM then "/config.json" else "/config-free.json"), DIR .. "/log.json", DIR .. "/autoload.txt"
+local CFG_FILE, LOG_FILE, AUTOLOAD_FILE = DIR .. (if PREMIUM then "/config-v2.json" else "/config-free-v2.json"), DIR .. "/log.json", DIR .. "/autoload.txt"
 local function readJson(file)
 	local ok, v = pcall(function() return Http:JSONDecode(readfile(file)) end)
 	return ok and type(v) == "table" and v or nil
@@ -151,14 +153,14 @@ local function writeJson(file, v) return pcall(writefile, file, Http:JSONEncode(
 local CONTEST_SEED = {48.5, 55.1, 57.3, 35.5, 9, 1.5, 0.2} -- mean real contest % per stud of defender distance
 local DEFAULTS = {
 	v = 2,
-	timing = {enabled = true, autoCal = true, ping = true, pingFactor = 1, extraLeadMs = 0, manualMode = false,
-		profile = "Jumper", styleMs = {}, key = "F6"},
+	timing = {enabled = false, autoCal = true, ping = true, pingFactor = 1, extraLeadMs = 0, manualMode = false, accuracy = 100, humanMix = 0,
+		profile = "Jumper", styleMs = {}, key = "", meterBase = {}, meterTop = {}, styleP = {}},
 	profiles = {},
-	anti = {enabled = true, maxPct = 20, pump = false, showPct = true, showRange = false, range = 27},
-	shoot = {auto = false, autoKey = "", autoHold = false, autoCoolMs = 2500, selfLob = false, lobRange = 12},
+	anti = {enabled = false, maxPct = 20, pump = false, showPct = true, showRange = false, range = 27, show3 = false},
+	shoot = {auto = false, autoKey = "", autoHold = false, autoCoolMs = 2500, selfLob = false, lobRange = 12, jelly = false, jellyMode = "Off", jellyRange = 6, highlight = false, push3 = 0},
 	contestBins = {},
 	meter = {recolor = false, fill = "White", fade = "Silver", green = "Green", back = "Black", scale = 1},
-	block = {enabled = false, key = "F5", range = 14, commitMs = 170, delayMs = 40, rimDelayMs = 0, cooldownMs = 1200,
+	block = {enabled = false, key = "", range = 14, commitMs = 170, delayMs = 40, rimDelayMs = 0, cooldownMs = 1200,
 		teamCheck = true, jumpers = true, rim = true, shift = true, maxShift = 4, los = true, holdKey = "",
 		-- per shot category (OT layout); jumper-type delays use MKS's measured 40 ms, rim-type 0 ms
 		cats = {
@@ -172,19 +174,30 @@ local DEFAULTS = {
 	guard = {enabled = false, key = "", dist = 5, holdG = true, sprint = false, ballOnly = true, teamCheck = true,
 		reactionMs = 150, mistakes = 0, hold = false,
 		range = 20, dribDist = 5, dynDist = false, dynK = 3, sticky = true, predictMs = 150, pauseEvery = 3, pauseMs = 200,
-		sway = 0.4, bounds = true, boundsMargin = 2, screenAvoid = false, screenRadius = 8},
+		sway = 0.4, bounds = true, boundsMargin = 2, screenAvoid = false, screenRadius = 8, targetKey = ""},
 	runup = {enabled = false, key = "", hold = false, maxEngage = 45, stopDist = 3, predictMs = 300, smartSprint = true, delayMs = 0, jump = true},
-	deny = {enabled = false, key = "F", hold = true, range = 7, dist = 2, cut = false, cutDist = 4, teamCheck = true},
+	deny = {enabled = false, key = "", hold = true, range = 7, dist = 2, cut = false, cutDist = 4, teamCheck = true},
+	steal = {enabled = false, range = 3.5, cooldownMs = 1500, delayMs = 0, teamCheck = true},
 	dribble = {binds = {}, combos = {}, comboKeys = {}, combo = "Main", interval = 0, direct = true,
 		playKey = "", loopKey = "", stopKey = "", ankle = false, ankleRange = 5, ankleMove = "Crossover"},
 	world = {fov = false, fovVal = 70, fullbright = false, noPost = false, spectate = false, target = "",
 		mascot = "Wolf", customMascot = "", wearMascot = false, logo = false, logoId = "", weather = "None", weatherAmount = 40},
-	misc = {antiAfk = true, debugConsole = false, fpsBoost = false, hideName = false},
-	char = {speed = false, speedMult = 1.15, stamina = false},
+	unlock = {enabled = false, banner = "Default", title = "Default", green = "Default", icon = "", gym = false, anims = false,
+		Hair = "Default", FacialHair = "Default", Hats = "Default", Glasses = "Default", Chain = "Default", Backpack = "Default",
+		Shirt = "Default", Pants = "Default", Shoes = "Default", bundle = "", morph = false,
+		Jersey = "Default", Compression = "Default", LegCompression = "Default", jerseyId = "",
+		hairColor = "Default", itemColor = "Default", shoeColor = "Default", outfitName = "", outfitPick = "", outfits = {},
+		emote = "", takeover = "Default", overall = ""},
+	qol = {place = "Plaza", skipPopups = false, autoClaim = false, gymName = "", gymPick = "", gymCode = "", gymPresets = {}},
+	misc = {antiAfk = false, debugConsole = false, fpsBoost = false, hideName = false, fpsCap = 0, fakeName = ""},
+	badge = {on = false, strength = 50, quick = true, space = true, gymnast = true, locks = true, fast = true, hustle = true},
+	char = {speed = false, speedMult = 1.15, speedBall = 1.15, speedOff = 1.15, speedGuard = 1.15, sprintMult = 1, stamina = false, crab = "Off", crabRange = 8, antiDecel = false, instantTurn = false, instantHop = false,
+		glideDribble = 0, glideGather = 0, glideShot = 0, glideDunk = 0, dunkHeight = 0, jumpHeight = 0, hopHeight = 0, glideSteal = 0, glideBlock = 0, glidePost = 0, speedPost = 1.15, lagKey = "", lagMax = 2},
 	-- controller profile: buttons are KeyCode names, a chord is "ButtonR2+ButtonR3" (hold the first, press the second)
 	pad = {menu = "ButtonSelect", binds = {}, playKey = "", stopKey = ""},
-	ui = {hubKey = "RightShift", scale = 1, autoScale = true, dim = true, watermark = false, theme = "Graphite", autoHide = false,
-		glow = true, shimmer = true, cardOpacity = 0, font = "Gotham", reloadTp = true, mobileToggle = false, autosave = true},
+	ui = {hubKey = "RightShift", scale = 1, autoScale = true, dim = true, watermark = false, wmPos = "Top center", wmOpacity = 0.75, wmScale = 1, theme = "Graphite", autoHide = false,
+		glowLevel = "Soft", shimmer = true, cardOpacity = 0, panelOpacity = 0, accent = "Default", bgColor = "Default",
+		cardColor = "Default", textColor = "Default", planet = 0.12, stars = "Normal", reduceMotion = false, font = "Gotham", reloadTp = true, mobileToggle = false, autosave = true},
 }
 for i, m in CONTEST_SEED do DEFAULTS.contestBins[i] = {mean = m, n = 4} end
 
@@ -206,7 +219,7 @@ do
 	local saved = readJson(CFG_FILE)
 	if not saved then
 		-- first run of v2: migrate the old autotime config (backed up first, original left untouched)
-		local old = readJson("pb_autotime_cfg.json")
+		local old = nil -- fresh start for everyone (owner, 2026-12-03): no longer import the old autotime settings
 		if old then
 			writeJson(DIR .. "/backup_pb_autotime_cfg.json", old)
 			saved = {timing = {enabled = old.enabled, autoCal = old.autoCal, pingFactor = old.pingFactor, extraLeadMs = old.extraLeadMs},
@@ -224,7 +237,7 @@ if next(cfg.dribble.combos) == nil then cfg.dribble.combos.Main = {"Crossover", 
 if not cfg.dribble.combos[cfg.dribble.combo] then cfg.dribble.combo = next(cfg.dribble.combos) end
 if not PREMIUM then
 	-- Free tier: own config file; Premium systems stay off and only the starter moves and combos exist
-	cfg.guard.enabled, cfg.runup.enabled, cfg.deny.enabled, cfg.rebound.enabled = false, false, false, false
+	cfg.guard.enabled, cfg.runup.enabled, cfg.deny.enabled, cfg.rebound.enabled, cfg.steal.enabled = false, false, false, false, false
 	cfg.shoot.auto, cfg.shoot.selfLob, cfg.dribble.ankle = false, false, false
 	cfg.misc.fpsBoost, cfg.misc.hideName, cfg.ui.autoHide = false, false, false
 	cfg.world.fov, cfg.world.fullbright, cfg.world.noPost, cfg.world.spectate, cfg.world.weather = false, false, false, false, "None"
@@ -254,7 +267,7 @@ local diag = {}
 local function report(level, msg)
 	table.insert(diag, {t = os.date("%H:%M:%S"), level = level, msg = tostring(msg)})
 	if #diag > 80 then table.remove(diag, 1) end
-	if cfg.misc.debugConsole then (if level == "error" then warn else print)("[MKS] " .. tostring(msg)) end
+	if cfg.misc.debugConsole then (if level == "error" then warn else print)("[Laced] " .. tostring(msg)) end
 end
 local function getp(path)
 	local t = cfg
@@ -503,6 +516,8 @@ local function parseGrade(text)
 	return i, i and GRADE_NAME[i]
 end
 assert(parseGrade("GOOD RELEASE") == 4 and parseGrade("Slightly Late") == 6 and parseGrade("Perfect Release") == 5, "grade parser")
+-- Free keeps the auto timing it shipped with before the 2026-11-16 timing rebuild (owner's call: Free is unprotected);
+-- every timing change since then is --#premium, with the old code as --#free lines
 local PROFILE_DEFAULT = {target = 0.90, offsetMs = 0, n = 0, perfect = 0, meterlessN = 0, locked = false}
 local function prof(fam)
 	local p = cfg.profiles[fam]
@@ -512,6 +527,7 @@ local function prof(fam)
 	end
 	for k, v in PROFILE_DEFAULT do if p[k] == nil then p[k] = v end end
 	p.samples = p.samples or {}
+	if p.model == 4 then p.target, p.samples, p.model = 0.90, {}, nil end -- a Premium-model profile (frames) means nothing to the old model
 	return p
 end
 -- where the server's meter will be when a release sent now arrives
@@ -616,18 +632,25 @@ local function releaseShot(reason, now)
 	local s = shot
 	s.released, s.reason, s.tRel = true, reason, now
 	pending, shot = s, nil -- cleared first so our own key-up is not read as the player letting go
-	kup(s.key)
+	if s.pad then
+		-- executors can't send gamepad input: a keyboard E tap mid-shot ends it on the E key-up (bare key-up without the down does
+		-- nothing; tap at 0.15/0.25/0.30 s stopped the meter at 0.39/0.63/0.74, measured 2026-11-16). The lead adds the 20 ms tap.
+		kdown("E")
+		task.delay(0.02, kup, "E")
+	else
+		kup(s.key)
+	end
 	-- the player is still physically holding: Roblox would see no second release, which is fine for the game
 end
 
-local function startShot(key)
+local function startShot(key, pad)
 	local r = rig()
 	if not r or not hasBall(r) then return end
 	if shot then return end
 	local now = os.clock()
-	shot = {tDown = now, key = key, sst0 = r:GetAttribute("ShotStartTime"), stale = meterOf(r), trace = {}, samples = 0}
-	-- we own the key from here: mark it held so releaseShot can send the matching key-up
-	held[key] = true
+	shot = {tDown = now, key = key, pad = pad, sst0 = r:GetAttribute("ShotStartTime"), stale = meterOf(r), trace = {}, samples = 0}
+	-- we own the key from here: mark it held so releaseShot can send the matching key-up (a pad button can't be: releaseShot taps E)
+	if not pad then held[key] = true end
 	if key == "E" and cfg.anti.enabled and cfg.anti.pump and nearestNow and nearestNow.pct > cfg.anti.maxPct then
 		-- too contested: let go inside the game's 150 ms tap window, which the game reads as a pump fake (measured 2026-11-15)
 		local n = nearestNow
@@ -687,7 +710,7 @@ local function stepShot(r, now, dt)
 		elseif now - s.started > 0.35 then
 			s.meterless = true
 		end
-		if s.meterless and auto and p.holdMs and p.meterlessN >= 3 and (now - s.started) * 1000 + dt * 500 >= p.holdMs then
+		if s.meterless and auto and p.holdMs and p.meterlessN >= 3 and (now - s.started) * 1000 + dt * 500 + (if s.pad then 20 else 0) >= p.holdMs then
 			releaseShot("hold", now)
 		end
 		return
@@ -699,7 +722,7 @@ local function stepShot(r, now, dt)
 	local elapsed = s.tLast - s.tFirst
 	if s.samples < 2 or elapsed < 0.03 then return end
 	local rate = (s.last - s.dFirst) / elapsed
-	local leadS = leadMs(p) / 1000
+	local leadS = (leadMs(p) + (if s.pad then 20 else 0)) / 1000
 	s.mNow, s.rate, s.lead = m, rate, leadS
 	s.mArrive = arrival(s.last, rate, now - s.tLast, leadS)
 	if not auto then return end
@@ -991,11 +1014,21 @@ local function doMove(name, noChain)
 			end
 		end))
 		if spec.dir then
-			-- the direction key stays down until the game has taken the gather (released early = Hopstep)
-			kdown(spec.dir); ktap("E", 60)
+			-- the direction key stays down until the game has taken the gather (released early = Hopstep).
+			-- Only that key may be down: W+S cancels to a Hopstep, and tapping E mid-turn gives BTBWrap,
+			-- so let go of the other movement keys and wait (max 0.4 s) until movement points the right way.
+			-- spec.dir is relative to the player, not the camera: pick the WASD keys that move that way on screen
+			local root = r.HumanoidRootPart.CFrame
+			local world = ({S = -root.LookVector, A = -root.RightVector, D = root.RightVector})[spec.dir] or root.LookVector
+			local cam = workspace.CurrentCamera.CFrame
+			local z, x = flat(world).Unit:Dot(flat(cam.LookVector).Unit), flat(world).Unit:Dot(flat(cam.RightVector).Unit)
+			local keys = {W = z > 0.38, S = z < -0.38, D = x > 0.38, A = x < -0.38}
+			for k, v in keys do if v then kdown(k) else keyrelease(VK[k]) held[k] = nil end end
+			task.wait(0.05)
+			ktap("E", 60)
 			local tw = os.clock()
 			while got == nil and os.clock() - tw < 0.6 do task.wait() end
-			kup(spec.dir)
+			for k, v in keys do if v then kup(k) end end
 		elseif useDirect() then
 			-- the call the game's tap buffer makes after ShootDelay, sent at once: no wait, no keys, no movement
 			pcall(function()
@@ -1017,15 +1050,28 @@ local function doMove(name, noChain)
 			return false, ("game played %s, not %s"):format(tostring(got), spec.expect)
 		end
 	else
-		-- a repeated move keeps the same package name, so Debounce rising also counts as confirmation
-		watch("LastDribblePackage", function() return true end)
-		watch("Debounce", function(v) return v == true end)
-		-- a queued repeat (Crossover x2) can arrive with no attribute change; its animation still starts
-		local animator = r:FindFirstChildWhichIsA("Animator", true)
-		if animator then
-			table.insert(conns, animator.AnimationPlayed:Connect(function()
-				if r:GetAttribute("Action") == "Dribbling" then confirmed = true end
-			end))
+		-- Only this move's own start counts. The previous move keeps firing animations and setting Debounce for a while,
+		-- and treating those as confirmation sent the next move ~20 ms later, overwriting the server's one queued move
+		-- (live 2026-11-17: a 3-move combo played 1 move; 10 moves played 7).
+		local pkgName = name:match("^Breakdown") and "Breakdown" or name
+		local function isOurs(v) return type(v) == "string" and v:match("^(.-) %d+$") == pkgName end
+		local repeatMove = isOurs(r:GetAttribute("LastDribblePackage"))
+		watch("LastDribblePackage", isOurs)
+		-- a repeat keeps the package name: from idle its start is Debounce rising. A queued repeat starts with no
+		-- attribute change at all (live: Debounce stays true), but each move opens with one Action-priority animation
+		-- and the previous move's already played before this send, so the next one during the dribble is ours.
+		local freed = r:GetAttribute("Debounce") ~= true and r:GetAttribute("Action") ~= "Dribbling"
+		if repeatMove then
+			watch("Debounce", function(v)
+				if v ~= true then freed = true return false end
+				return freed
+			end)
+			local animator = r:FindFirstChildWhichIsA("Animator", true)
+			if animator then
+				table.insert(conns, animator.AnimationPlayed:Connect(function(tr)
+					if tr.Priority == Enum.AnimationPriority.Action and r:GetAttribute("Action") == "Dribbling" then confirmed = true end
+				end))
+			end
 		end
 		local seq = spec[r:GetAttribute("Hand") or "R"] or spec.R
 		local sent = false
@@ -1057,7 +1103,7 @@ local function doMove(name, noChain)
 		end
 	end
 	-- a queued move only starts when the previous move's Debounce clears, up to ~0.5 s later
-	local limit = if chain then 0.8 else dribbleDelay() + 0.6
+	local limit = if chain then 1.2 else dribbleDelay() + 0.6 -- a queued move starts when the previous lock clears (up to ~0.9 s)
 	while not confirmed and os.clock() - t0 < limit do task.wait() end
 	pendingMove = false
 	for _, c in conns do c:Disconnect() end
@@ -1148,7 +1194,7 @@ local function myAppearance(r)
 	for _, t in list do if rawget(t, "model") == r then return t end end
 	return nil
 end
-local mascotMsg = ""
+local cos = {mascotMsg = ""} -- mascot status; Premium adds the Unlock All state (one local: the chunk is at the 200-local limit)
 local function mascotNames()
 	local out = {}
 	local f = game:GetService("ReplicatedStorage"):FindFirstChild("Accessories")
@@ -1160,11 +1206,11 @@ end
 local function wearMascot(on)
 	local r = rig()
 	local app = r and myAppearance(r)
-	if not app then mascotMsg = "appearance controller not found" return end
+	if not app then cos.mascotMsg = "appearance controller not found" return end
 	if not on then
 		-- own thread: the game's mascot code leaves the calling thread without Instance access afterwards
 		task.spawn(pcall, app.ClearMascot, app)
-		mascotMsg = "mascot removed (respawn restores your normal accessories)"
+		cos.mascotMsg = "mascot removed (respawn restores your normal accessories)"
 		return
 	end
 	local name = cfg.world.mascot
@@ -1173,7 +1219,7 @@ local function wearMascot(on)
 		local ok, objs = pcall(function() return game:GetObjects("rbxassetid://" .. id) end)
 		local model = ok and type(objs) == "table" and objs[1]
 		if not model or not model:FindFirstChild("HumanoidRootPart") then
-			mascotMsg = "custom ID " .. tostring(id) .. " could not be loaded as a mascot rig (Real's GetObjects only loads local assets)"
+			cos.mascotMsg = "custom ID " .. tostring(id) .. " could not be loaded as a mascot rig (Real's GetObjects only loads local assets)"
 			return
 		end
 		local f = game:GetService("ReplicatedStorage").Accessories.Mascots
@@ -1185,7 +1231,7 @@ local function wearMascot(on)
 	end
 	task.spawn(function()
 		local ok, err = pcall(app.ApplyMascot, app, name)
-		mascotMsg = if ok then ("wearing %s (client-side, only you see it)"):format(name) else ("failed: " .. tostring(err))
+		cos.mascotMsg = if ok then ("wearing %s (client-side, only you see it)"):format(name) else ("failed: " .. tostring(err))
 	end)
 end
 local weatherPart
@@ -1198,15 +1244,18 @@ local function applyWeather()
 	weatherPart.Anchored, weatherPart.CanCollide, weatherPart.CanQuery, weatherPart.CanTouch = true, false, false, false
 	weatherPart.Transparency, weatherPart.Size = 1, Vector3.new(80, 1, 80)
 	local pe = Instance.new("ParticleEmitter")
-	pe.Rate = cfg.world.weatherAmount * (if kind == "Rain" then 6 else 2)
-	pe.Lifetime = NumberRange.new(2.5, 3.5)
+	pe.Rate = cfg.world.weatherAmount * (if kind == "Rain" then 15 else 5)
+	pe.Lifetime = if kind == "Rain" then NumberRange.new(1.2, 1.6) else NumberRange.new(4, 6) -- long enough to fall past the player
 	pe.EmissionDirection = Enum.NormalId.Bottom
 	pe.Speed = if kind == "Rain" then NumberRange.new(45, 55) else NumberRange.new(6, 10)
-	pe.Size = if kind == "Rain" then NumberSequence.new(0.08) else NumberSequence.new(0.25)
-	pe.Transparency = NumberSequence.new(0.35)
+	pe.Size = if kind == "Rain" then NumberSequence.new(0.6) else NumberSequence.new(0.6)
+	pe.Orientation = Enum.ParticleOrientation.VelocityParallel
+	pe.Squash = if kind == "Rain" then NumberSequence.new(-2.5) else NumberSequence.new(0) -- rain as streaks
+	pe.Transparency = NumberSequence.new(if kind == "Rain" then 0.15 else 0.1)
 	pe.SpreadAngle = Vector2.new(8, 8)
-	pe.Color = ColorSequence.new(Color3.fromRGB(235, 235, 245))
-	pe.LightEmission = 0.3
+	-- tinted: pure white is invisible against bright gym floors and walls
+	pe.Color = ColorSequence.new(if kind == "Rain" then Color3.fromRGB(35, 70, 170) else Color3.fromRGB(150, 175, 225))
+	pe.LightEmission = 0
 	pe.Parent = weatherPart
 	weatherPart.Parent = workspace.CurrentCamera
 end
@@ -1282,19 +1331,36 @@ subLabel.Size = UDim2.fromScale(1, 0.38)
 subLabel.Font = Enum.Font.GothamMedium
 subLabel.TextColor3 = Color3.new(1, 1, 1)
 subLabel.Parent = overhead
-local watermark = Instance.new("TextLabel")
-watermark.BackgroundColor3 = Color3.fromRGB(10, 10, 14)
-watermark.BackgroundTransparency = 0.25
-watermark.Position = UDim2.fromOffset(12, 64)
-watermark.Size = UDim2.fromOffset(330, 26)
-watermark.Font = Enum.Font.GothamMedium
-watermark.TextSize = 13
-watermark.TextColor3 = Color3.fromRGB(230, 230, 236)
-watermark.Parent = hud
+-- watermark: a small graphite pill under Roblox's top bar and its stats bar (y 100), clear of chat, the game's buttons and the shot meter
+local watermark = {at = 0}
 do
-	local wc = Instance.new("UICorner")
-	wc.CornerRadius = UDim.new(0, 8)
-	wc.Parent = watermark
+	local function mk(class, props, parent) local o = Instance.new(class) for k, v in props do o[k] = v end o.Parent = parent return o end
+	local f = mk("Frame", {Name = "MKS_Watermark", BackgroundColor3 = Color3.fromRGB(16, 16, 20), Size = UDim2.fromOffset(0, 38),
+		AutomaticSize = Enum.AutomaticSize.X, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -12, 0, 100), Visible = false}, hud)
+	mk("UICorner", {CornerRadius = UDim.new(1, 0)}, f)
+	mk("UIStroke", {Color = Color3.fromRGB(150, 150, 162), Transparency = 0.6, Thickness = 1, ApplyStrokeMode = Enum.ApplyStrokeMode.Border}, f)
+	mk("UIPadding", {PaddingLeft = UDim.new(0, 9), PaddingRight = UDim.new(0, 18)}, f)
+	mk("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, VerticalAlignment = Enum.VerticalAlignment.Center,
+		Padding = UDim.new(0, 12), SortOrder = Enum.SortOrder.LayoutOrder}, f)
+	watermark.scale = mk("UIScale", {}, f)
+	local img
+	for _, path in {"Laced/laced-planet.png", DIR .. "/mks-planet.png"} do
+		local ok, id = pcall(CAP.getcustomasset, path)
+		if ok and id then img = id break end
+	end
+	mk("ImageLabel", {Image = img or "", Visible = img ~= nil, BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit,
+		Size = UDim2.fromOffset(26, 26), LayoutOrder = 1}, f)
+	local function lab(t, order, w, font, color)
+		return mk("TextLabel", {Text = t, BackgroundTransparency = 1, Font = font, TextSize = 15, TextColor3 = color,
+			Size = UDim2.fromOffset(w, 24), TextXAlignment = Enum.TextXAlignment.Left, LayoutOrder = order}, f)
+	end
+	lab("Laced", 2, 72, Enum.Font.GothamBold, Color3.fromRGB(240, 240, 246))
+	mk("Frame", {BackgroundColor3 = Color3.fromRGB(150, 150, 162), BackgroundTransparency = 0.5, BorderSizePixel = 0,
+		Size = UDim2.fromOffset(1, 18), LayoutOrder = 3}, f)
+	-- fixed widths so the pill doesn't twitch as the numbers change
+	watermark.fps = lab("", 4, 64, Enum.Font.GothamMedium, Color3.fromRGB(196, 196, 206))
+	watermark.ping = lab("", 5, 56, Enum.Font.GothamMedium, Color3.fromRGB(196, 196, 206))
+	watermark.frame = f
 end
 
 ---------------------------------------------------------------- main loop
@@ -1347,11 +1413,11 @@ on(RS.RenderStepped, function(dt)
 	stepPending(r, now)
 	stepBlock(r, now)
 	if cfg.world.fov then workspace.CurrentCamera.FieldOfView = cfg.world.fovVal end
-	if weatherPart then weatherPart.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position + Vector3.new(0, 25, 0)) end
+	if weatherPart then weatherPart.CFrame = CFrame.new(workspace.CurrentCamera.CFrame.Position + Vector3.new(0, 12, 0)) end -- under most gym ceilings (the practice gym is ~23 st above the camera)
 	-- overhead
 	local head = r:FindFirstChild("Head")
 	overhead.Adornee = head
-	overhead.Enabled = head ~= nil and (cfg.anti.showPct or cfg.anti.showRange)
+	overhead.Enabled = head ~= nil and (cfg.anti.showPct or cfg.anti.showRange or cfg.anti.show3)
 	if head then
 		local pct = nearestNow and nearestNow.pct or 0
 		pctLabel.Visible = cfg.anti.showPct
@@ -1363,11 +1429,32 @@ on(RS.RenderStepped, function(dt)
 			local _, hd = nearestHoop(hrpOf(r).Position)
 			table.insert(parts, if hd and hd <= cfg.anti.range then ("IN RANGE %.0f"):format(hd) else ("OUT %.0f"):format(hd or 0))
 		end
+		if cfg.anti.show3 then
+			-- the game's own three-point rule (GameUtil.GetThreePointMagnitude: 33.5-35.8 st by angle to the rim)
+			if genv.__mks_gu == nil then
+				local ok, m = pcall(require, game:GetService("ReplicatedStorage").Aero.Shared.Util.GameUtil)
+				genv.__mks_gu = ok and type(m) == "table" and m.GetThreePointMagnitude and m or false
+			end
+			local GU, hoop = genv.__mks_gu, nearestHoop(hrpOf(r).Position)
+			local ok, line, d = false, nil, nil
+			if GU and hoop then ok, line, d = pcall(GU.GetThreePointMagnitude, GU, hoop, hrpOf(r).Position) end
+			if ok and type(line) == "number" and type(d) == "number" then
+				table.insert(parts, if d > line then ("3PT +%.1f"):format(d - line) else ("2PT %.1f to the line"):format(line - d))
+			end
+		end
 		subLabel.Text = table.concat(parts, "  ·  ")
 	end
-	watermark.Visible = cfg.ui.watermark
-	if cfg.ui.watermark then
-		watermark.Text = ("MKS  ·  %d fps  ·  %d ms  ·  %s"):format(fps, pingMs, lastShot.grade or "--")
+	watermark.frame.Visible = cfg.ui.watermark and not watermark.hidden
+	if watermark.frame.Visible and now >= watermark.at then -- twice a second, and only while shown
+		watermark.at = now + 0.5
+		local wm = watermark.frame
+		local x = ({["Top left"] = 0, ["Top right"] = 1})[cfg.ui.wmPos] or 0.5
+		wm.AnchorPoint = Vector2.new(x, 0)
+		wm.Position = UDim2.new(x, (0.5 - x) * 24, 0, 100)
+		wm.BackgroundTransparency = 1 - cfg.ui.wmOpacity
+		watermark.scale.Scale = cfg.ui.wmScale
+		watermark.fps.Text = ("%d FPS"):format(fps)
+		watermark.ping.Text = ("%d MS"):format(pingMs)
 	end
 	if now >= meterAt then
 		meterAt = now + 1
@@ -1409,7 +1496,7 @@ local function asset(path)
 	local ok, id = pcall(CAP.getcustomasset, path)
 	return ok and id or nil
 end
-local LOGO = asset(DIR .. "/MKS-logo-transparent.png") or asset("MKS-logo-transparent.png") or asset("MKS-logo.png")
+local LOGO = asset("Laced/laced-ui-mark-512.png") -- the Laced mark (L over Jupiter); Fit keeps it round
 local ICONS = {}
 for _, n in {"shooting", "dribbling", "defense", "player", "world", "info", "settings",
 	"chevron-down", "chevron-up", "chevron-left", "close"} do
@@ -1422,29 +1509,44 @@ local CATEGORIES = {
 	{"Defense", "defense", {"Block"}},
 	{"World", "world", {"Mascots"}},
 	{"Info", "info", {"Info"}},
-	{"Settings", "settings", {"Menu"}},
+	{"Settings", "settings", {"Menu", "Theme"}},
 }
 local capturing -- {path=, done=fn}
 local refreshers = {} -- live text updaters for the open page
 local ui = {}
+-- Join Discord: the Discord desktop app's local RPC opens its own Join popup; falls back to copying the invite. Returns "OPENED"/"COPIED"/"N/A".
+function ui.joinDiscord()
+	local req = (type(request) == "function" and request) or (type(http_request) == "function" and http_request) or (syn and syn.request) or (http and http.request)
+	if req and not UIS.TouchEnabled then
+		local body = Http:JSONEncode({cmd = "INVITE_BROWSER", nonce = Http:GenerateGUID(false), args = {code = "lacedhub"}})
+		for port = 6463, 6472 do
+			local ok, r = pcall(req, {Url = "http://127.0.0.1:" .. port .. "/rpc?v=1", Method = "POST", Headers = {["Content-Type"] = "application/json", Origin = "https://discord.com"}, Body = body})
+			if ok and type(r) == "table" and r.StatusCode == 200 and not tostring(r.Body):find('"evt":"ERROR"', 1, true) then return "OPENED" end
+		end
+	end
+	if CAP.setclipboard then
+		local ok = pcall(CAP.setclipboard, "https://discord.gg/lacedhub")
+		if ok then return "COPIED" end
+	end
+	return "N/A"
+end
 
 local function keyConflict(name, path)
 	-- hold keys (block/guard/run up/deny) are meant to ride on the game's own G/F defense keys, like OT's defaults
 	local HOLD = {["block.holdKey"] = true, ["guard.key"] = true, ["runup.key"] = true, ["deny.key"] = true}
-	if gameBinds[name] and not HOLD[path] then return "game: " .. gameBinds[name] end
 	if name == cfg.ui.hubKey and path ~= "ui.hubKey" then return "menu key" end
 	local function chk(p, v) if v == name and p ~= path then return p end end
 	for _, p in {"timing.key", "block.key", "guard.key", "dribble.playKey", "dribble.loopKey", "dribble.stopKey", "shoot.autoKey",
-		"block.holdKey", "runup.key", "deny.key"} do
+		"block.holdKey", "runup.key", "deny.key", "guard.targetKey", "char.lagKey"} do
 		-- hold keys may share one key with each other (G for block, guard and run up, as in OT)
 		local hit = not (HOLD[p] and HOLD[path]) and chk(p, getp(p))
-		if hit then return "MKS " .. hit end
+		if hit then return "Laced " .. hit end
 	end
 	for cn, k in cfg.dribble.comboKeys do
-		if k == name and "dribble.comboKeys." .. cn ~= path then return "MKS combo " .. cn end
+		if k == name and "dribble.comboKeys." .. cn ~= path then return "Laced combo " .. cn end
 	end
 	for mv, k in cfg.dribble.binds do
-		if k == name and "dribble.binds." .. mv ~= path then return "MKS move " .. mv end
+		if k == name and "dribble.binds." .. mv ~= path then return "Laced move " .. mv end
 	end
 	return nil
 end
@@ -1458,26 +1560,31 @@ local PAD = {safe = {Sprint = true, QuickChat = true, QuickChatDrop = true, Emot
 local function padConflict(chord, path)
 	for part in chord:gmatch("[^+]+") do
 		if PAD.reserved[part] then return part .. " is reserved: " .. PAD.reserved[part] end
-		for _, act in gamePad[part] or {} do
-			if not PAD.safe[act] then return ("%s is the game's %s: it would fire too"):format(part, act) end
-		end
 	end
-	for _, p in PAD.paths do if p ~= path and getp(p) == chord then return "used by MKS " .. p end end
-	for mv, k in cfg.pad.binds do if k == chord and "pad.binds." .. mv ~= path then return "used by MKS move " .. mv end end
+	for _, p in PAD.paths do if p ~= path and getp(p) == chord then return "used by Laced " .. p end end
+	for mv, k in cfg.pad.binds do if k == chord and "pad.binds." .. mv ~= path then return "used by Laced move " .. mv end end
 	return nil
 end
 
 local buildHub -- forward
 local function destroyHub()
 	if ui.root then ui.root:Destroy() end
-	ui = {}
+	ui = {joinDiscord = ui.joinDiscord}
 	refreshers = {}
 end
 onCleanup(destroyHub)
 
 buildHub = function(openNow)
 	destroyHub()
-	local T = THEMES[cfg.ui.theme] or THEMES.Graphite
+	local T = table.clone(THEMES[cfg.ui.theme] or THEMES.Graphite)
+	-- custom colours: surfaces are only tinted (they stay dark) and text/accent come from bright swatches, so contrast holds
+	for _, tn in {{{"bg", "panel"}, cfg.ui.bgColor}, {{"card", "element", "hover"}, cfg.ui.cardColor}} do
+		local c = COLORS[tn[2]]
+		if c then for _, k in tn[1] do T[k] = T[k]:Lerp(c, 0.16) end end
+	end
+	T.accent = COLORS[cfg.ui.accent] or T.accent
+	T.text = COLORS[cfg.ui.textColor] or T.text
+	T.onAccent = if T.accent.R * 0.299 + T.accent.G * 0.587 + T.accent.B * 0.114 > 0.55 then Color3.fromRGB(10, 10, 12) else Color3.new(1, 1, 1)
 	local F = FONTS[cfg.ui.font] or FONTS.Gotham
 	local root = Instance.new("ScreenGui")
 	root.Name = "MKS_Hub"
@@ -1502,24 +1609,41 @@ buildHub = function(openNow)
 		return l
 	end
 	local function tween(o, t, props, style)
+		if cfg.ui.reduceMotion then t = math.min(t, 0.12) end
 		local tw = TS:Create(o, TweenInfo.new(t, style or Enum.EasingStyle.Quint, Enum.EasingDirection.Out), props)
 		tw:Play()
 		return tw
 	end
+	-- every endless tween goes through here so ui.show(false) can pause them all
+	ui.loops = {}
+	ui.cards = {}
+	ui.loop = function(o, info, props) if cfg.ui.reduceMotion then return end local tw = TS:Create(o, info, props) table.insert(ui.loops, tw) tw:Play() return tw end
 
 	-- dim + stage
 	local dim = make("Frame", {BackgroundColor3 = T.bg, BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1), Visible = false}, root)
 	ui.dim = dim
 	local stars = make("Frame", {BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1)}, dim)
 	local rng = Random.new(614)
-	for i = 1, 70 do
+	for i = 1, ({Off = 0, Low = 30, Normal = 70, High = 120})[cfg.ui.stars] or 70 do
 		local sz = if i % 9 == 0 then 3 else (if i % 3 == 0 then 2 else 1)
 		local st = make("Frame", {BorderSizePixel = 0, BackgroundColor3 = T.accent, BackgroundTransparency = rng:NextNumber(0.35, 0.85),
 			Position = UDim2.fromScale(rng:NextNumber(), rng:NextNumber()), Size = UDim2.fromOffset(sz, sz)}, stars)
 		if i % 10 == 0 then -- a few twinkle; one tween each, no per-frame work
-			TS:Create(st, TweenInfo.new(rng:NextNumber(1.6, 3), Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {BackgroundTransparency = 0.95}):Play()
+			ui.loop(st, TweenInfo.new(rng:NextNumber(1.6, 3), Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {BackgroundTransparency = 0.95})
 		end
 	end
+	-- a few brighter stars drift slowly on their own layer, behind everything (capped at 10)
+	local drift = make("Frame", {BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1)}, dim)
+	for i = 1, if cfg.ui.stars == "Off" then 0 else 10 do
+		local x, y = rng:NextNumber(0.05, 0.95), rng:NextNumber(0.05, 0.95)
+		local sz = if i % 4 == 0 then 3 else 2
+		local st = make("Frame", {BorderSizePixel = 0, BackgroundColor3 = T.text, BackgroundTransparency = rng:NextNumber(0.45, 0.7),
+			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(x, y), Size = UDim2.fromOffset(sz, sz)}, drift)
+		corner(st, 2)
+		ui.loop(st, TweenInfo.new(rng:NextNumber(14, 24), Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+			{Position = UDim2.fromScale(x + rng:NextNumber(-0.03, 0.03), y + rng:NextNumber(-0.02, 0.02))})
+	end
+	ui.stars, ui.drift = stars, drift
 
 	-- galaxy: logo + Saturn ring + category satellites, moved as one composition
 	local galaxy = make("Frame", {BackgroundTransparency = 1, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
@@ -1535,18 +1659,40 @@ buildHub = function(openNow)
 		make("Frame", {BorderSizePixel = 0, BackgroundColor3 = T.accent, BackgroundTransparency = if back then 0.78 else 0.45,
 			AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, x, 0.5, y), Size = UDim2.fromOffset(if i % 6 == 0 then 4 else 2, if i % 6 == 0 then 4 else 2)}, ring)
 	end
-	TS:Create(ring, TweenInfo.new(9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {Rotation = -6}):Play()
-	local glow = make("Frame", {BackgroundColor3 = T.accent, BackgroundTransparency = 0.93, AnchorPoint = Vector2.new(0.5, 0.5),
+	ui.loop(ring, TweenInfo.new(9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {Rotation = -6})
+	local glow = make("Frame", {BackgroundColor3 = T.accent, BackgroundTransparency = ({Off = 1, Soft = 0.93, Strong = 0.86})[cfg.ui.glowLevel] or 0.93, AnchorPoint = Vector2.new(0.5, 0.5),
 		Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(250, 250)}, galaxy)
 	corner(glow, 125)
-	if cfg.ui.glow then
-		TS:Create(glow, TweenInfo.new(2.8, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {BackgroundTransparency = 0.975, Size = UDim2.fromOffset(280, 280)}):Play()
+	if cfg.ui.glowLevel ~= "Off" then
+		ui.loop(glow, TweenInfo.new(2.8, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {BackgroundTransparency = 0.975, Size = UDim2.fromOffset(280, 280)})
 	end
 	local logoBtn = make("ImageButton", {Image = LOGO or "", ScaleType = Enum.ScaleType.Fit, BackgroundTransparency = 1, AutoButtonColor = false,
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.fromOffset(300, 210)}, galaxy)
-	if not LOGO then text(logoBtn, "MKS", 64, 3, T.text, {TextXAlignment = Enum.TextXAlignment.Center, Size = UDim2.fromScale(1, 1), AutomaticSize = Enum.AutomaticSize.None}) end
-	text(galaxy, "MKS HUB  ·  PRACTICAL BASKETBALL", 13, 2, T.dim, {TextXAlignment = Enum.TextXAlignment.Center, AnchorPoint = Vector2.new(0.5, 0),
+	if not LOGO then text(logoBtn, "Laced", 64, 3, T.text, {TextXAlignment = Enum.TextXAlignment.Center, Size = UDim2.fromScale(1, 1), AutomaticSize = Enum.AutomaticSize.None}) end
+	text(galaxy, "LACED  ·  PRACTICAL BASKETBALL", 13, 2, T.dim, {TextXAlignment = Enum.TextXAlignment.Center, AnchorPoint = Vector2.new(0.5, 0),
 		Position = UDim2.new(0.5, 0, 0.5, 112), Size = UDim2.fromOffset(360, 0)})
+	do -- Join Discord pill right under the Laced name (owner 2026-12-03)
+		local dc = make("TextButton", {Text = "", AutoButtonColor = false, BackgroundColor3 = T.card, BackgroundTransparency = 0.08,
+			AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0.5, 138), Size = UDim2.fromOffset(150, 30)}, galaxy)
+		corner(dc, 15)
+		stroke(dc, T.outline, 1, 0.3)
+		local dcImg = asset("Laced/icons/discord.png")
+		if dcImg then make("ImageLabel", {Image = dcImg, BackgroundTransparency = 1, Position = UDim2.fromOffset(14, 7), Size = UDim2.fromOffset(16, 16), ImageColor3 = T.text}, dc) end
+		local dcLab = text(dc, "JOIN DISCORD", 12, 3, T.text, {Position = UDim2.fromOffset(dcImg and 36 or 0, 0), Size = UDim2.new(1, dcImg and -44 or 0, 1, 0),
+			AutomaticSize = Enum.AutomaticSize.None, TextXAlignment = Enum.TextXAlignment.Center, TextYAlignment = Enum.TextYAlignment.Center})
+		dc.MouseEnter:Connect(function() tween(dc, 0.18, {BackgroundColor3 = T.hover}) end)
+		dc.MouseLeave:Connect(function() tween(dc, 0.18, {BackgroundColor3 = T.card}) end)
+		dc.Activated:Connect(function()
+			dcLab.Text = "OPENING..."
+			task.spawn(function()
+				local r = ui.joinDiscord()
+				if not dcLab.Parent then return end
+				dcLab.Text = if r == "OPENED" then "CHECK DISCORD" elseif r == "COPIED" then "LINK COPIED" else "SHOW INVITE"
+				if r ~= "OPENED" and ui.showInvite then ui.showInvite() end
+				task.delay(2.5, function() if dcLab.Parent then dcLab.Text = "JOIN DISCORD" end end)
+			end)
+		end)
+	end
 
 	local sats = {}
 	ui.sats = sats
@@ -1574,12 +1720,12 @@ buildHub = function(openNow)
 		b.MouseButton1Down:Connect(function() tween(sc, 0.08, {Scale = 0.95}) end)
 		b.MouseButton1Up:Connect(function() tween(sc, 0.12, {Scale = 1.06}) end)
 		b.Activated:Connect(function() ui.open(name) end)
-		TS:Create(b, TweenInfo.new(2.6 + i * 0.21, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
-			{Position = UDim2.new(0.5, px, 0.5, py - 6)}):Play()
+		ui.loop(b, TweenInfo.new(2.6 + i * 0.21, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+			{Position = UDim2.new(0.5, px, 0.5, py - 6)})
 	end
 
 	-- content panel (slides in from the right)
-	local panel = make("Frame", {BackgroundColor3 = T.panel, BackgroundTransparency = cfg.ui.cardOpacity * 0.5, AnchorPoint = Vector2.new(0, 0.5),
+	local panel = make("Frame", {BackgroundColor3 = T.panel, BackgroundTransparency = cfg.ui.panelOpacity, ClipsDescendants = true, AnchorPoint = Vector2.new(0, 0.5),
 		Position = UDim2.fromScale(1.05, 0.5), Size = UDim2.fromOffset(1000, 780), Visible = false}, dim)
 	corner(panel, 20)
 	-- graphite at the top fading to near-black; static, no per-frame cost
@@ -1587,10 +1733,15 @@ buildHub = function(openNow)
 	local pStroke = stroke(panel, T.outline, 1, 0.25)
 	local pScale = make("UIScale", {Scale = 1}, panel)
 	ui.panel, ui.pScale = panel, pScale
+	-- faint planet behind the page: Fit keeps its aspect, ZIndex 0 keeps it under every control, an ImageLabel takes no input
+	ui.planet = make("ImageLabel", {Image = asset("Laced/laced-planet.png") or asset(DIR .. "/mks-planet.png") or "", BackgroundTransparency = 1,
+		ScaleType = Enum.ScaleType.Fit, ImageTransparency = 1 - cfg.ui.planet, ImageColor3 = T.text, AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.76, 0.58), Size = UDim2.fromScale(0.8, 0.8), ZIndex = 0}, panel)
+	make("UIAspectRatioConstraint", {AspectRatio = 1}, ui.planet)
 	if cfg.ui.shimmer then
 		local g = make("UIGradient", {Rotation = 20, Color = ColorSequence.new({ColorSequenceKeypoint.new(0, T.outline),
 			ColorSequenceKeypoint.new(0.5, T.accent), ColorSequenceKeypoint.new(1, T.outline)}), Offset = Vector2.new(-1, 0)}, pStroke)
-		TS:Create(g, TweenInfo.new(4.5, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {Offset = Vector2.new(1, 0)}):Play()
+		ui.loop(g, TweenInfo.new(4.5, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {Offset = Vector2.new(1, 0)})
 	end
 	local header = make("Frame", {BackgroundTransparency = 1, Size = UDim2.new(1, -48, 0, 92), Position = UDim2.fromOffset(24, 18)}, panel)
 	local back = make("TextButton", {Text = "", Font = F[3], TextSize = 28, TextColor3 = T.text, BackgroundColor3 = T.element, AutoButtonColor = false,
@@ -1600,8 +1751,10 @@ buildHub = function(openNow)
 	make("ImageLabel", {Image = ICONS["chevron-left"] or "", ImageColor3 = T.text, BackgroundTransparency = 1,
 		ScaleType = Enum.ScaleType.Fit, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5),
 		Size = UDim2.fromOffset(18, 18)}, back)
-	local title = text(header, "", 30, 3, T.text, {Position = UDim2.fromOffset(56, 0), Size = UDim2.new(1, -56, 0, 36), AutomaticSize = Enum.AutomaticSize.None})
-	local sub = text(header, "", 13, 2, T.dim, {Position = UDim2.fromOffset(56, 38), Size = UDim2.new(1, -56, 0, 18), AutomaticSize = Enum.AutomaticSize.None})
+	local hIcon = make("ImageLabel", {BackgroundTransparency = 1, ScaleType = Enum.ScaleType.Fit, ImageColor3 = T.accent,
+		Position = UDim2.fromOffset(56, 5), Size = UDim2.fromOffset(28, 28)}, header)
+	local title = text(header, "", 30, 3, T.text, {Position = UDim2.fromOffset(94, 0), Size = UDim2.new(1, -94, 0, 36), AutomaticSize = Enum.AutomaticSize.None})
+	local sub = text(header, "", 13, 2, T.dim, {Position = UDim2.fromOffset(94, 38), Size = UDim2.new(1, -94, 0, 18), AutomaticSize = Enum.AutomaticSize.None})
 	local tabs = make("Frame", {BackgroundTransparency = 1, Position = UDim2.fromOffset(56, 62), Size = UDim2.new(1, -56, 0, 30)}, header)
 	make("UIListLayout", {FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 8)}, tabs)
 	local scroll = make("ScrollingFrame", {BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 4, ScrollBarImageColor3 = T.outline,
@@ -1614,7 +1767,7 @@ buildHub = function(openNow)
 	for i = 1, 2 do
 		local c = make("Frame", {BackgroundTransparency = 1, LayoutOrder = i,
 			Size = UDim2.new(0.5, -8, 0, 0), AutomaticSize = Enum.AutomaticSize.Y}, cols)
-		make("UIListLayout", {Padding = UDim.new(0, 14), SortOrder = Enum.SortOrder.LayoutOrder}, c)
+		make("UIListLayout", {Padding = UDim.new(0, 16), SortOrder = Enum.SortOrder.LayoutOrder}, c)
 		make("UIPadding", {PaddingBottom = UDim.new(0, 16)}, c)
 		colFrames[i] = c
 	end
@@ -1630,19 +1783,31 @@ buildHub = function(openNow)
 		local s = cfg.ui.scale
 		if cfg.ui.autoScale then s *= math.clamp(math.min(vp.X / 1920, vp.Y / 1080), 0.8, 1.3) end
 		ui.s = s
-		pScale.Scale, gScale.Scale = s, s * (if ui.active then 0.78 else 1)
 		local pw = math.min(1040, vp.X / s * 0.6)
-		local ph = math.min(820, vp.Y / s * 0.88)
+		-- keep ~75 px clear above and below so the panel never covers the Roblox / game top bar
+		ui.maxPh = math.min(820, (vp.Y - 150) / s)
+		-- the panel hugs its page (header 122 + padding) so short pages don't leave a dead area; long pages scroll
+		local ph = math.clamp((ui.contentH or math.huge) + 146, math.min(360, ui.maxPh), ui.maxPh)
 		panel.Size = UDim2.fromOffset(pw, ph)
 		local narrow = pw < 760
 		colLayout.FillDirection = if narrow then Enum.FillDirection.Vertical else Enum.FillDirection.Horizontal
 		colLayout.Padding = UDim.new(0, if narrow then 0 else 16)
 		for _, cf in colFrames do cf.Size = if narrow then UDim2.new(1, 0, 0, 0) else UDim2.new(0.5, -8, 0, 0) end
 		ui.openX = 1 - (pw * s + 24) / vp.X
-		ui.galaxyX = math.max(0.2, (ui.openX * vp.X / 2) / vp.X)
+		-- with a page open the galaxy sits centred in the space left of the panel, shrunk so its orbit
+		-- (~400 px radius incl. labels at scale 1) never runs off the left edge on small windows
+		local free = ui.openX * vp.X
+		ui.galaxyX = free / 2 / vp.X
+		ui.gOpen = math.min(s * 0.78, free / 2 / 400)
+		pScale.Scale, gScale.Scale = s, if ui.active then ui.gOpen else s
 	end
 	layout()
-	on(workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"), function() if ui.root == root then layout() end end)
+	on(workspace.CurrentCamera:GetPropertyChangedSignal("ViewportSize"), function()
+		if ui.root ~= root then return end
+		layout()
+		-- a resize while a page is open: move straight to the new spots (open() only places them when a page opens)
+		if ui.active then panel.Position, galaxy.Position = UDim2.fromScale(ui.openX, 0.5), UDim2.fromScale(ui.galaxyX, 0.5) end
+	end)
 
 	---------------------------------------------------------------- controls
 	local cardN = 0
@@ -1655,11 +1820,12 @@ buildHub = function(openNow)
 		corner(c, 14)
 		stroke(c, T.outline, 1, 0.55)
 		make("UIListLayout", {Padding = UDim.new(0, 8), SortOrder = Enum.SortOrder.LayoutOrder}, c)
-		make("UIPadding", {PaddingTop = UDim.new(0, 14), PaddingBottom = UDim.new(0, 14), PaddingLeft = UDim.new(0, 16), PaddingRight = UDim.new(0, 16)}, c)
+		make("UIPadding", {PaddingTop = UDim.new(0, 16), PaddingBottom = UDim.new(0, 16), PaddingLeft = UDim.new(0, 18), PaddingRight = UDim.new(0, 18)}, c)
 		text(c, titleText, 17, 3, T.text, {LayoutOrder = 0})
 		if desc then text(c, desc, 13, 1, T.dim, {LayoutOrder = 1}) end
 		local n = cardN
-		task.delay(0.04 * n, function() if holder.Parent then tween(holder, 0.32, {GroupTransparency = 0}) end end)
+		table.insert(ui.cards, c)
+		task.delay(if cfg.ui.reduceMotion then 0 else 0.04 * n, function() if holder.Parent then tween(holder, 0.32, {GroupTransparency = 0}) end end)
 		c:SetAttribute("order", 2)
 		return c
 	end
@@ -1695,7 +1861,7 @@ buildHub = function(openNow)
 		corner(knob, 9)
 		local function paint(animate)
 			local v = getp(path) == true
-			local props1 = {Position = UDim2.fromOffset(if v then 25 else 3, 3), BackgroundColor3 = if v then T.bg else T.dim}
+			local props1 = {Position = UDim2.fromOffset(if v then 25 else 3, 3), BackgroundColor3 = if v then T.onAccent else T.dim}
 			local props2 = {BackgroundColor3 = if v then T.accent else T.element}
 			if animate then tween(knob, 0.16, props1); tween(track, 0.16, props2)
 			else for k, v2 in props1 do knob[k] = v2 end; for k, v2 in props2 do track[k] = v2 end end
@@ -1881,36 +2047,57 @@ buildHub = function(openNow)
 		table.insert(refreshers, upd)
 		return l
 	end
-	local function unsupported(c, label, reason)
-		local r = row(c, label, reason, 100)
-		local b = text(r, "UNSUPPORTED", 11, 3, T.dim, {AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 6), Size = UDim2.fromOffset(110, 16),
-			AutomaticSize = Enum.AutomaticSize.None, TextXAlignment = Enum.TextXAlignment.Right})
-		return b
-	end
-	local MOVEMENT_RULE = "Changes movement or server-owned stats; excluded by the no-forced-movement / anti-cheat rule."
 
 	---------------------------------------------------------------- pages
 	local PAGES = {}
+	-- restyle: rebuild with the new look, then come straight back to the same page
+	local function restyle()
+		local a, p = ui.active, ui.page
+		buildHub(true)
+		if a then ui.open(a); ui.page = p; ui.render() end
+	end
+	local function relayout()
+		layout()
+		if ui.active then panel.Position, galaxy.Position = UDim2.fromScale(ui.openX, 0.5), UDim2.fromScale(ui.galaxyX, 0.5) end
+	end
 	PAGES["Perfect Timing"] = function()
 		local c = card("Perfect Timing", "Holds your E or Space and lets go so the release reaches the server inside the green window. You can always release yourself.")
 		toggle(c, "Auto Timing", "timing.enabled", "Lets go for you")
 		keybind(c, "Toggle key", "timing.key")
 		live(c, function() return "<b>Last shot:</b> " .. lastShot.text end)
-		c = card("Premium", "Ping compensation, per-meter offsets, calibration, meter styles and Auto Shoot are in MKS Premium.")
 	end
 	PAGES["Moves"] = function()
-		local c = card("Move Keybinds", "Any key the game does not already use. Click, press a key; Backspace unbinds. Moves run only while you hold the ball.")
+		local c = card("Move Keybinds", "Click, press any key; Backspace unbinds. A key the game also uses does both. Moves run only while you hold the ball.")
 		toggle(c, "Instant moves", "dribble.direct", "Sends the move straight to the game instead of waiting out its key buffer (about 110 ms faster). Off = real key presses.")
-		for _, name in MOVE_NAMES do if not PREMIUM and not FREE_MOVE[name] then continue end if MOVE_BY[name].disabled then unsupported(c, name, MOVE_BY[name].disabled) else keybind(c, name, "dribble.binds." .. name, if MOVE_BY[name].gather then "gather: hold Shift while driving" else nil) end end
+		for _, name in MOVE_NAMES do if not PREMIUM and not FREE_MOVE[name] then continue end if not MOVE_BY[name].disabled then keybind(c, name, "dribble.binds." .. name, if MOVE_BY[name].gather then "gather: hold Shift while driving" else nil) end end
 		c = card("Controller binds", "Pick a button or a chord (hold R2/L2/R1/L1, press another). Controller moves always use the game's dribble action.")
 		for _, name in MOVE_NAMES do if not PREMIUM and not FREE_MOVE[name] then continue end if not MOVE_BY[name].disabled then keybind(c, name, "pad.binds." .. name, if MOVE_BY[name].gather then "gather: hold R2 (sprint) while driving" else nil) end end
-		c = card("Premium", "All 13 moves, gathers, Auto Ankle Breaker and the combo editor are in MKS Premium.")
-		c = card("Test a move", "Runs the selected move once (needs the ball).")
-		dropdown(c, "Move", "dribble._test", MOVE_NAMES)
-		button(c, "Run move", function() task.spawn(doMove, cfg.dribble._test or "Crossover") end)
-		c = card("Not available", nil)
-		unsupported(c, "Halo Dribble", "Not one of this game's moves (Dribbling.Input has no Halo).")
-		unsupported(c, "Dribble / Gather Glide", MOVEMENT_RULE)
+		local testable = {}
+		for _, name in MOVE_NAMES do if (PREMIUM or FREE_MOVE[name]) and not MOVE_BY[name].disabled then table.insert(testable, name) end end
+		if not table.find(testable, cfg.dribble._test) then cfg.dribble._test = testable[1] end
+		local testMsg = "Hold the ball, pick a move and press Run."
+		c = card("Test a move", nil, 2)
+		dropdown(c, "Move", "dribble._test", testable)
+		button(c, "Run move", function()
+			local r = rig()
+			if not (r and hasBall(r)) then testMsg = "Hold the ball first." return "—" end
+			local ok, info = doMove(cfg.dribble._test)
+			if ok then
+				testMsg = ("The game played <b>%s</b>."):format(tostring(r:GetAttribute("LastDribblePackage") or cfg.dribble._test))
+				return "DONE"
+			end
+			info = tostring(info)
+			local played = info:match("^game played (.-), not")
+			testMsg = if played then ("The game played %s instead. Try again."):format(played)
+				elseif info == "not ready" then "Wait for the last move to finish."
+				elseif info:find("triple threat") or info:find("live dribble") then "Start dribbling first: move with the ball."
+				elseif info:find("Shift") then "Sprint (hold Shift) while driving to gather."
+				elseif info:find("turning") then "Run straight at the rim, then try again."
+				elseif info:find("no response") then "The game didn't respond. Try again."
+				else (info:gsub("^%l", string.upper))
+			return "—"
+		end)
+		live(c, function() return testMsg end)
 	end
 	PAGES["Combos"] = function()
 		local c = card("Combo", "Pick, build and run a sequence. Stops on respawn, losing the ball, unload or Stop.")
@@ -1928,7 +2115,6 @@ buildHub = function(openNow)
 			return ("Jumps <b>%d</b> · cancels <b>%d</b> · %s"):format(blk.stats.jumps, blk.stats.cancels,
 				if blk.cand then ("tracking %s (%s)"):format(blk.cand.o.Name, blk.cand.catName) else "idle")
 		end)
-		c = card("Premium", "Per-shot-type blocking, lane shift, Auto Rebound, Auto Guard, Run Up and Off-ball Deny are in MKS Premium.")
 	end
 	PAGES["Mascots"] = function()
 		local c = card("Custom Mascots", "Uses the game's own mascot renderer on your character. Client-side: only you see it.")
@@ -1936,9 +2122,7 @@ buildHub = function(openNow)
 		textbox(c, "Custom mascot ID", "world.customMascot", "asset id (optional)")
 		toggle(c, "Wear Mascot", "world.wearMascot", nil, function(v) wearMascot(v) end)
 		button(c, "Re-apply", function() wearMascot(cfg.world.wearMascot) end)
-		live(c, function() return mascotMsg end)
-		c = card("Not available", nil)
-		unsupported(c, "Unlock All", "Cosmetic ownership is server data; a client-only unlock would be fake.")
+		live(c, function() return cos.mascotMsg end)
 	end
 	PAGES["Info"] = function()
 		local c = card("Game", nil)
@@ -1947,55 +2131,67 @@ buildHub = function(openNow)
 				game.PlaceId, game.PlaceVersion, workspace.DistributedGameTime // 60, #Players:GetPlayers(),
 				if cfg.misc.hideName then "Player" else lp.DisplayName, if cfg.misc.hideName then "hidden" else lp.Name, fps, pingMs)
 		end)
-		c = card("Compatibility", nil)
+		c = card("Status", nil)
 		live(c, function()
-			local lines = {("Executor <b>%s</b> · MKS %s %s · game data <b>%s</b>"):format(tostring(CAP.executor), VERSION,
-				if PREMIUM then "Premium" else "Free", if genv.__mks_player then "read" else "not read")}
-			for _, e in CAP.list do
-				local col = if e.status == "ok" then "#9be89b" elseif e.status == "fallback" then "#ffd27a" else "#ff8080"
-				table.insert(lines, ('<font color="%s">%s</font> %s%s'):format(col, e.status, e.api, if e.status == "ok" then "" else (" · " .. e.effect)))
-			end
+			local lines = {("Laced %s %s · %s"):format(VERSION, if PREMIUM then "Premium" else "Free", tostring(CAP.executor)),
+				("Last shot <b>%s</b> · combo <b>%s</b>"):format(lastShot.text, macro.status)}
+			-- only what this executor cannot do, in player terms
+			for _, e in CAP.list do if e.status == "missing" then table.insert(lines, '<font color="#ffd27a">' .. e.effect:gsub("^%l", string.upper) .. "</font>") end end
 			return table.concat(lines, "<br/>")
 		end)
 		c = card("Keys", nil)
 		live(c, function()
 			return ("Menu <b>%s</b> · timing <b>%s</b> · block <b>%s</b> · Esc returns to the galaxy"):format(cfg.ui.hubKey, cfg.timing.key, cfg.block.key)
 		end)
-		c = card("Diagnostics", "MKS keeps its own log here instead of the Developer Console. Errors are listed first.")
-		live(c, function()
-			return ("Last shot: <b>%s</b><br/>Combo: <b>%s</b>"):format(lastShot.text, macro.status)
-		end)
-		live(c, function()
-			local errs, rest = {}, {}
-			for i = #diag, 1, -1 do
-				local e = diag[i]
-				local line = ("%s  %s"):format(e.t, (e.msg:gsub("<", "‹")))
-				if e.level == "error" then if #errs < 5 then table.insert(errs, '<font color="#ff8080">' .. line .. "</font>") end
-				elseif #rest < 8 then table.insert(rest, line) end
-			end
-			if #errs + #rest == 0 then return "Nothing logged yet." end
-			return table.concat(errs, "<br/>") .. ((#errs > 0 and #rest > 0) and "<br/>" or "") .. table.concat(rest, "<br/>")
-		end, 12)
-		toggle(c, "Echo to Developer Console", "misc.debugConsole", "Off for normal play. On prints MKS events with an [MKS] tag for testing.")
-		buttons(c, {{"Clear log", function() table.clear(diag) end}})
-		c = card("Bug reports & suggestions", "Tell Claude or Codex in chat; the shared vault 04 Log tracks MKS status.")
 	end
 	PAGES["Menu"] = function()
-		local c = card("Menu", nil)
+		-- support first: players asked where to get help. Opens the Discord desktop app's Join popup (local RPC); falls back to copying the invite.
+		local c = card("Support", "Need help? Join the Laced Discord: discord.gg/lacedhub")
+		button(c, "Join Discord", function()
+			local result = ui.joinDiscord()
+			if result ~= "OPENED" and ui.showInvite then ui.showInvite() end
+			return result
+		end, "Opens Discord or shows a copyable invite link")
+		c = card("Menu", nil)
 		keybind(c, "Menu key", "ui.hubKey")
 		keybind(c, "Menu button (controller)", "pad.menu", "Select by default. B goes back; A picks; d-pad moves.")
-		toggle(c, "Dim background", "ui.dim", nil, function() ui.applyDim() end)
-		toggle(c, "Watermark", "ui.watermark", "fps · ping · last grade")
-		toggle(c, "Auto scale to screen", "ui.autoScale", nil, function() layout() end)
-		slider(c, "UI scale", "ui.scale", 0.8, 1.4, 0.05, "×%.2f", function() layout() end)
-		dropdown(c, "Font", "ui.font", {"Gotham", "Builder Sans", "Montserrat", "Ubuntu"}, function() buildHub(true) end)
-		toggle(c, "Mobile toggle button", "ui.mobileToggle", "Off by default: no permanent launcher", function() buildHub(true) end)
+		toggle(c, "Mobile toggle button", "ui.mobileToggle", "Off by default: no permanent launcher", restyle)
+		c = card("Watermark", "A small Laced pill under the Roblox top bar with FPS and ping.")
+		toggle(c, "Show watermark", "ui.watermark")
+		dropdown(c, "Position", "ui.wmPos", {"Top center", "Top left", "Top right"})
+		slider(c, "Opacity", "ui.wmOpacity", 0.4, 1, 0.05, "%.2f")
+		slider(c, "Scale", "ui.wmScale", 0.8, 1.4, 0.05, "×%.2f")
 		c = card("Teleport", nil)
 		toggle(c, "Reload after teleport", "ui.reloadTp", nil, function() genv.__mks_queue() end)
-		button(c, "Unload MKS", function() task.defer(genv.__mks_kill) return "BYE" end)
-		c = card("Not available", nil)
-		unsupported(c, "Custom cursor / wallpaper / icon", "Needs image uploads; uploading assets requires your approval.")
-		unsupported(c, "Draggable cards / sidebar", "MKS uses the galaxy layout instead of Zero Hub's sidebar.")
+		button(c, "Unload Laced", function() task.defer(genv.__mks_kill) return "BYE" end)
+	end
+	PAGES["Theme"] = function()
+		local c = card("Look", "Changes apply right away and save with this tier's config.")
+		dropdown(c, "Preset", "ui.theme", {"Graphite", "Silver", "Midnight"}, restyle)
+		dropdown(c, "Accent", "ui.accent", {"Default", "White", "Silver", "Gold", "Green", "Red", "Blue", "Purple", "Cyan"}, restyle)
+		dropdown(c, "Background tint", "ui.bgColor", {"Default", "Blue", "Purple", "Green", "Red", "Gold", "Cyan"}, restyle)
+		dropdown(c, "Card tint", "ui.cardColor", {"Default", "Blue", "Purple", "Green", "Red", "Gold", "Cyan"}, restyle)
+		dropdown(c, "Text", "ui.textColor", {"Default", "White", "Silver", "Gold", "Cyan"}, restyle)
+		dropdown(c, "Font", "ui.font", {"Gotham", "Builder Sans", "Montserrat", "Ubuntu"}, restyle)
+		c = card("Surfaces", "A fully transparent panel shows the game through; keep Dim on so text stays readable on bright courts.")
+		slider(c, "Panel transparency", "ui.panelOpacity", 0, 1, 0.05, "%.2f", function(v) ui.panel.BackgroundTransparency = v end)
+		slider(c, "Card transparency", "ui.cardOpacity", 0, 0.9, 0.05, "%.2f", function(v) for _, cd in ui.cards do cd.BackgroundTransparency = v end end)
+		toggle(c, "Dim background", "ui.dim", nil, function() ui.applyDim() end)
+		c = card("Space", nil)
+		slider(c, "Planet", "ui.planet", 0, 0.4, 0.02, "%.2f", function(v) ui.planet.ImageTransparency = 1 - v end)
+		dropdown(c, "Stars", "ui.stars", {"Off", "Low", "Normal", "High"}, restyle)
+		dropdown(c, "Glow", "ui.glowLevel", {"Off", "Soft", "Strong"}, restyle)
+		toggle(c, "Shimmer", "ui.shimmer", "Light sweep along the panel edge", restyle)
+		toggle(c, "Reduced motion", "ui.reduceMotion", "Short fades instead of slides; nothing drifts", restyle)
+		c = card("Size", nil)
+		toggle(c, "Auto scale to screen", "ui.autoScale", nil, relayout)
+		slider(c, "UI scale", "ui.scale", 0.8, 1.4, 0.05, "×%.2f", relayout)
+		buttons(c, {{"Reset theme", function()
+			for _, k in {"theme", "accent", "bgColor", "cardColor", "textColor", "font", "panelOpacity", "cardOpacity", "dim", "planet",
+				"stars", "glowLevel", "shimmer", "reduceMotion", "autoScale", "scale"} do cfg.ui[k] = DEFAULTS.ui[k] end
+			markDirty()
+			task.defer(restyle)
+		end}})
 	end
 
 	---------------------------------------------------------------- navigation
@@ -2011,6 +2207,7 @@ buildHub = function(openNow)
 	ui.render = function()
 		closePopup()
 		refreshers = {}
+		ui.cards = {}
 		for _, col in colFrames do for _, ch in col:GetChildren() do if ch:IsA("GuiObject") then ch:Destroy() end end end
 		cardN = 0
 		scroll.CanvasPosition = Vector2.zero
@@ -2020,10 +2217,19 @@ buildHub = function(openNow)
 			if not ok then report("error", ("page %s: %s"):format(ui.page, tostring(err))) end
 		end
 		for n, b in tabButtons do
-			b.BackgroundColor3 = if n == ui.page then T.accent else T.element
-			b.TextColor3 = if n == ui.page then T.bg else T.text
+			tween(b, 0.15, {BackgroundColor3 = if n == ui.page then T.accent else T.element, TextColor3 = if n == ui.page then T.onAccent else T.text})
 		end
+		sub.Text = ("Laced  /  %s  /  %s"):format((ui.active or ""):upper(), (ui.page or ""):upper())
+		-- planet parallax: each tab nudges it a little
+		local ti = ui.cat and table.find(ui.cat[3], ui.page) or 1
+		tween(ui.planet, 0.8, {Position = UDim2.fromScale(0.76 - (ti - 1) * 0.02, 0.58)})
 		if lastPad then ui.padFocus(scroll) end
+		task.delay(0.05, function()
+			if not panel.Parent then return end
+			ui.contentH = cols.AbsoluteSize.Y / (ui.s or 1)
+			local ph = math.clamp(ui.contentH + 146, math.min(360, ui.maxPh), ui.maxPh)
+			tween(panel, 0.3, {Size = UDim2.fromOffset(panel.Size.X.Offset, ph)})
+		end)
 	end
 	local function setTabs(cat)
 		for _, b in tabButtons do b:Destroy() end
@@ -2033,7 +2239,9 @@ buildHub = function(openNow)
 				Size = UDim2.fromOffset(0, 30), AutomaticSize = Enum.AutomaticSize.X, LayoutOrder = i}, tabs)
 			make("UIPadding", {PaddingLeft = UDim.new(0, 14), PaddingRight = UDim.new(0, 14)}, b)
 			corner(b, 15)
-			b.Activated:Connect(function() ui.page = n; ui.render() end)
+			b.MouseEnter:Connect(function() if ui.page ~= n then tween(b, 0.12, {BackgroundColor3 = T.hover}) end end)
+			b.MouseLeave:Connect(function() if ui.page ~= n then tween(b, 0.12, {BackgroundColor3 = T.element}) end end)
+			b.Activated:Connect(function() if ui.page ~= n then ui.page = n; ui.render() end end)
 			tabButtons[n] = b
 		end
 	end
@@ -2053,13 +2261,19 @@ buildHub = function(openNow)
 			s.icon.ImageColor3 = if on then T.accent else T.dim
 			s.label.TextColor3 = if on then T.text else T.dim
 		end
+		ui.cat = cat
+		hIcon.Image = ICONS[cat[2]] or ""
 		title.Text = name:upper()
-		sub.Text = "MKS  /  " .. name:upper()
+		title.TextTransparency, sub.TextTransparency = 1, 1
+		tween(title, 0.35, {TextTransparency = 0})
+		task.delay(0.08, function() if sub.Parent then tween(sub, 0.35, {TextTransparency = 0}) end end)
 		setTabs(cat)
 		layout()
 		-- galaxy glides left as one piece; the panel comes in from the right
 		tween(galaxy, 0.55, {Position = UDim2.fromScale(ui.galaxyX, 0.5)})
-		tween(gScale, 0.55, {Scale = ui.s * 0.78})
+		tween(gScale, 0.55, {Scale = ui.gOpen})
+		tween(ui.stars, 0.9, {Position = UDim2.fromScale(-0.015, 0)})
+		tween(ui.drift, 0.9, {Position = UDim2.fromScale(-0.03, 0)})
 		panel.Visible = true
 		if first then
 			panel.Position = UDim2.fromScale(1.05, 0.5)
@@ -2076,17 +2290,40 @@ buildHub = function(openNow)
 		end
 		tween(galaxy, 0.5, {Position = UDim2.fromScale(0.5, 0.5)})
 		tween(gScale, 0.5, {Scale = ui.s})
+		tween(ui.stars, 0.8, {Position = UDim2.fromScale(0, 0)})
+		tween(ui.drift, 0.8, {Position = UDim2.fromScale(0, 0)})
 		local tw = tween(panel, 0.4, {Position = UDim2.fromScale(1.05, 0.5)})
 		tw.Completed:Once(function() if not ui.active and panel.Parent then panel.Visible = false end end)
 	end
 	back.Activated:Connect(ui.home)
 	logoBtn.Activated:Connect(function() if ui.active then ui.home() end end)
+	ui.invite = make("Frame", {Name = "DiscordInvite", BackgroundColor3 = T.panel, AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(0.85, 0, 0, 150), Visible = false, ZIndex = 30}, root)
+	make("UISizeConstraint", {MaxSize = Vector2.new(340, 150)}, ui.invite)
+	corner(ui.invite, 14)
+	stroke(ui.invite, T.outline, 1, 0.2)
+	text(ui.invite, "LACED DISCORD - copy or type this invite", 14, 3, T.text, {Position = UDim2.fromOffset(16, 18),
+		Size = UDim2.new(1, -32, 0, 28), AutomaticSize = Enum.AutomaticSize.None, ZIndex = 31})
+	ui.inviteLink = make("TextBox", {Text = "https://discord.gg/lacedhub", ClearTextOnFocus = false,
+		Font = F[1], TextSize = 14, TextColor3 = T.text, BackgroundColor3 = T.element, TextXAlignment = Enum.TextXAlignment.Center,
+		Position = UDim2.fromOffset(16, 56), Size = UDim2.new(1, -32, 0, 40), ZIndex = 31}, ui.invite)
+	corner(ui.inviteLink, 8)
+	ui.inviteClose = make("TextButton", {Text = "CLOSE", Font = F[3], TextSize = 13, TextColor3 = T.text,
+		BackgroundColor3 = T.card, Position = UDim2.new(1, -96, 1, -44), Size = UDim2.fromOffset(80, 30), ZIndex = 31}, ui.invite)
+	corner(ui.inviteClose, 8)
+	ui.inviteClose.Activated:Connect(function() ui.invite.Visible = false end)
+	ui.showInvite = function() ui.invite.Visible = true; ui.inviteLink.Text = "https://discord.gg/lacedhub" end
 	ui.applyDim = function() if ui.shown then tween(dim, 0.3, {BackgroundTransparency = if cfg.ui.dim then 0.35 else 1}) end end
 	ui.show = function(v)
 		ui.shown = v
+		if ui.closeMenu then ui.closeMenu.Visible = v end
+		if not v then ui.invite.Visible = false end
+		watermark.hidden = v -- the open menu's top button sits where the watermark is
 		closePopup()
 		if v then
 			dim.Visible = true
+			for _, tw in ui.loops do tw:Play() end
+			ui.stars.Position, ui.drift.Position = UDim2.fromScale(0, 0), UDim2.fromScale(0, 0)
 			ui.active = nil
 			panel.Visible = false
 			galaxy.Position = UDim2.fromScale(0.5, 0.5)
@@ -2106,12 +2343,23 @@ buildHub = function(openNow)
 			local tw = tween(gScale, 0.25, {Scale = ui.s * 0.9})
 			for _, s in sats do tween(s.scale, 0.2, {Scale = 0}) end
 			tween(panel, 0.25, {Position = UDim2.fromScale(1.05, 0.5)})
-			tw.Completed:Once(function() if not ui.shown and dim.Parent then dim.Visible = false end end)
+			tw.Completed:Once(function()
+				if not ui.shown and dim.Parent then
+					dim.Visible = false
+					for _, l in ui.loops do l:Pause() end
+				end
+			end)
 		end
 	end
-	if cfg.ui.mobileToggle then
-		local mb = make("TextButton", {Text = "MKS", Font = F[3], TextSize = 13, TextColor3 = T.text, BackgroundColor3 = T.card,
-			Position = UDim2.new(0, 12, 0.5, 0), Size = UDim2.fromOffset(52, 52)}, root)
+	ui.closeMenu = make("TextButton", {Name = "CloseMenu", Text = "X", Font = F[3], TextSize = 20, TextColor3 = T.text,
+		BackgroundColor3 = T.card, AutoButtonColor = true, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -16, 0, 72),
+		Size = UDim2.fromOffset(48, 48), Visible = false, ZIndex = 20}, root)
+	corner(ui.closeMenu, 12)
+	stroke(ui.closeMenu, T.outline, 1, 0.2)
+	ui.closeMenu.Activated:Connect(function() ui.show(false) end)
+	if cfg.ui.mobileToggle or UIS.TouchEnabled then
+		local mb = make("TextButton", {Text = "Laced", Font = F[3], TextSize = 13, TextColor3 = T.text, BackgroundColor3 = T.card,
+			Position = UDim2.new(0, 12, 0.5, 0), Size = UDim2.fromOffset(52, 52), ZIndex = 20}, root)
 		corner(mb, 26)
 		stroke(mb, T.outline, 1, 0.2)
 		mb.Activated:Connect(function() ui.show(not ui.shown) end)
@@ -2185,6 +2433,10 @@ local function padDown(i)
 		return
 	end
 	if ui.shown and GuiService.SelectedObject then return end -- navigating the menu
+	-- The game's Shoot / Jump-Clutch buttons are timed in both tiers. X/Y cover a map that is missing or incomplete.
+	local acts = not chord and gamePad[name]
+	if not chord and ((acts and (table.find(acts, "Shoot") or table.find(acts, "JumpClutch")))
+		or name == "ButtonX" or name == "ButtonY") then startShot(name, true) return end
 	if match(P.playKey) then playCombo(false) return end
 	if match(P.stopKey) then stopMacro("manual") return end
 	local exact
@@ -2194,6 +2446,10 @@ local function padDown(i)
 end
 local function padUp(i)
 	local name = i.KeyCode.Name
+	if shot and shot.pad and shot.key == name then -- the player let go first: same rules as the keyboard key-up
+		if not shot.started then shot = nil
+		elseif not shot.released then shot.manualRel, shot.released, shot.tRel = true, true, os.clock(); pending, shot = shot, nil end
+	end
 	if capturing and capturing.pad and PAD.cap == name then
 		-- a modifier pressed and released alone binds on its own
 		local cap = capturing
@@ -2220,7 +2476,18 @@ on(UIS.InputBegan, function(i, gp)
 		if cap.pad then capturing = cap; cap.done("press a controller button (Esc cancels)") return end
 		if RESERVED[name] then cap.done(name .. " is reserved: " .. RESERVED[name]) return end
 		local clash = keyConflict(name, cap.path)
-		if clash then cap.done(name .. " is used by " .. clash) return end
+		if clash then
+			-- readable: "Z already does Dribble in the game" / "Z is already your Timing key"
+			local act = clash:match("^game: (.+)")
+			local LABEL = {["timing.key"] = "Timing", ["block.key"] = "Auto Block", ["guard.key"] = "Auto Guard", ["dribble.playKey"] = "Play combo",
+				["dribble.loopKey"] = "Loop combo", ["dribble.stopKey"] = "Stop combo", ["shoot.autoKey"] = "Auto Shoot", ["block.holdKey"] = "Block hold",
+				["runup.key"] = "Run Up", ["deny.key"] = "Deny", ["guard.targetKey"] = "Defensive target", ["char.lagKey"] = "Lag switch"}
+			local what = if act then nil elseif clash == "menu key" then "menu"
+				else clash:match("^Laced combo (.+)") or clash:match("^Laced move (.+)") or LABEL[clash:match("^Laced (.+)") or ""] or clash
+			cap.done(if act then ("%s already does %s in the game."):format(name, (act:gsub("%d+$", ""):gsub("(%l)(%u)", "%1 %2")))
+				else ("%s is already your %s key."):format(name, what))
+			return
+		end
 		setp(cap.path, name)
 		cap.done()
 		return
@@ -2283,9 +2550,9 @@ genv.__mks_kill = function()
 	for i = #cleanups, 1, -1 do pcall(cleanups[i]) end
 end
 if LR then LR.onCleanup(function() if genv.__mks_kill then genv.__mks_kill() end end) end
-genv.__mks_apply_world = function() applyLighting(); applyWeather(); applySpectate() end
--- test/inspection handle (used by the in-game test runs; harmless otherwise)
-genv.__mks_debug = function()
+genv.__mks_apply_world = DEV and function() applyLighting(); applyWeather(); applySpectate() end or nil
+-- test/inspection handle, dev builds only: it hands out cfg, ui and the move/macro functions
+genv.__mks_debug = DEV and function()
 	return {ui = ui, cfg = cfg, prof = prof, shot = shot, pending = pending, blk = blk, macro = macro, lastShot = lastShot,
 		doMove = doMove, playCombo = playCombo, stopMacro = stopMacro, wearMascot = wearMascot, held = held, ping = pingMs, fps = fps,
 		log = log, diag = diag, report = report, nearest = nearestNow, steer = steer, keyConflict = keyConflict, save = saveNow,
@@ -2293,13 +2560,18 @@ genv.__mks_debug = function()
 		padConflict = padConflict, keyCode = keyCode, useDirect = useDirect, setPad = function(v) lastPad = v end,
 		near = function() return nearestNow end, -- live; `nearest` above is a snapshot from when the handle was made
 		capture = function(path, cb, pad) capturing = {path = path, pad = pad, at = 0, done = cb or function() end} end}
-end
+end or nil
 applyLighting()
 applyWeather()
 applySpectate()
 if cfg.world.wearMascot then task.delay(2, wearMascot, true) end
 
--- transparent logo-only splash, then the galaxy opens centered
+-- transparent logo-only splash, then the galaxy opens centered (Free); Premium plays the intro above
+if PREMIUM and genv.__mks_intro then
+	local intro = genv.__mks_intro
+	genv.__mks_intro = nil
+	intro(function() if genv.__mks_kill then buildHub(not cfg.ui.autoHide) end end)
+else
 local splash = Instance.new("ScreenGui")
 splash.Name = "MKS_Splash"
 splash.IgnoreGuiInset = true
@@ -2323,6 +2595,7 @@ task.delay(0.9, function()
 	tw.Completed:Once(function() splash:Destroy() end)
 	if genv.__mks_kill then buildHub(not cfg.ui.autoHide) end
 end)
+end
 
 -- live page text refresh, twice a second (no per-frame UI work)
 task.spawn(function()
@@ -2331,4 +2604,4 @@ task.spawn(function()
 		if ui.shown then for _, f in refreshers do f() end end
 	end
 end)
-return ("MKS %s loaded · %d profiles · %d log entries"):format(VERSION, (function() local n = 0 for _ in cfg.profiles do n += 1 end return n end)(), #log)
+return ("Laced %s loaded · %d profiles · %d log entries"):format(VERSION, (function() local n = 0 for _ in cfg.profiles do n += 1 end return n end)(), #log)
