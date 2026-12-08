@@ -37,7 +37,7 @@ The Worker is the one exception to "nothing deployed": Mike approved deploying i
 | C0b | Dump response: client hardening (localhost RPC audit, strip debug globals, drop the client-side tier check, prove free carries no premium code) | Source side DONE 2026-12-08, released the client. PR #16 (public: check script + STATUS + inbox only). Findings below | 2026-12-08 | #16 |
 | C0c | Luraph obfuscation: one payload per release, shared by BD and PB | Mike runs Luraph himself (2026-12-07). Claude builds the input, takes the output and ships it | 2026-12-07 | |
 | C0d | Tamper detection and blacklist: server-side session tokens, a heartbeat, anomaly flags and a blacklist store. Client-side integrity checks wait for obfuscation | Server half starting 2026-12-07 | 2026-12-07 | |
-| C1 | Menu showcase page on lacedhub.lol | Offline DONE, pushed `agent/claude/site-menu` (commit 4b6d2f8): menu-showcase.html 89KB, data+extractor+check all pass. No PR (gh missing). Screenshots pending client | 2026-12-08 | branch pushed |
+| C1 | Menu showcase page on lacedhub.lol | Offline DONE, PR #18. Now HOLDS the client for in-game screenshots (BD now; Rideout via relaunch; PB can't — alt banned) | 2026-12-08 | #18 |
 | C2 | Site performance pass | Done 2026-12-07, zip handed to Mike for Oki | 2026-12-07 | |
 | C3 | BD Free without Auto Calibrate | DONE — PR #10 MERGED by Mike. In-game verified: no calibrate row/hotkey, Auto Time + FPS Boost work, config has no autoCal | 2026-12-07 | #10 merged |
 | C11 | BUG-11/12 free-build check | Static DONE on live builds. BUG-11 needs the Solara user's console error (not reproducible by reading). BUG-12 live Duels build is stale vs source (mobile shoot verb captured once at load) — needs a phone | 2026-12-08 | see INBOX |
