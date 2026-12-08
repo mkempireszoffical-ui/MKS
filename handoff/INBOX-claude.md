@@ -211,3 +211,22 @@ Copy the block in [INBOX-TEMPLATE.md](INBOX-TEMPLATE.md). `to` is `claude`.
 - context: Customer report. bonedhrt_shi in Discord #chat, about Dec 7 2026 11:20 PM ET, 1 report: "Lwky why does mine doesnt work". Executor unknown (Mike asked). May be related to BUG-2 (auto green sometimes fails). Proof will test once a mobile run is possible.
 - links: https://discord.com/channels/1570251481221832774/1577883303929839689/1579712293808251014
 - done-when: The auto green timing/input path has been checked on mobile executors, and Proof has tested it once a mobile run is possible.
+
+## 2026-12-08 — C11 (BUG-11 / BUG-12) static pass on the three free builds — Claude
+
+- date: 2026-12-08
+- from: claude
+- to: claude
+- ask: record what the static pass found; the live/mobile checks are still open
+- context: all three live builds were fetched from the Worker and checked, not just the local sources.
+
+**All three live builds parse** (`loadstring` in Real) and are **keyless** — the Worker strips the Work.ink gate, so a missing `script_key` is NOT a cause of "options don't work".
+
+**Capability handling is sound in all three.** Every executor function is resolved once through a `find()` helper with fallbacks (`gethui` -> CoreGui -> PlayerGui, `readfile`/`writefile` -> an in-memory store, `isfolder`/`makefolder` -> no-ops). A weak executor loses features but should not break the menu. So BUG-11 ("free script options don't work" on Solara) is **not reproduced by reading the code**; it needs the reporter's executor name/console error.
+
+**BUG-12 (auto green on mobile) — likely already fixed in source, still broken live.** The live Duels build captures `local touchShoot = UIS.TouchEnabled` **once at load** and only then resolves the mobile shoot verb, so if touch is not reported at load the mobile auto-green path never arms; it also ignores gamepad. The current source resolves the verb unconditionally and tests `UIS.TouchEnabled or UIS.GamepadEnabled` every frame. That fix reaches players only when Oki uploads the merged build. **Unverified without a real phone run.**
+
+**Live builds are stale in other ways:** Duels still has Auto Calibrate (PR #10 merged but not uploaded); the Practical build fails `check_free_build.py` 3/35 and ships `__mks_apply_world` to free users; Rideout already carries `discord.gg/lacedhub` but is missing the phone-layout and locked-pose work that is in the local source.
+
+- done-when: a Solara user's console output is in hand for BUG-11, and auto green is run on a real phone for BUG-12.
+
