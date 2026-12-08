@@ -83,6 +83,11 @@ The key screen and its animated intro lived in the OLD Luarmor-era loader (`work
 ### C16 — Auth bypass report (Discord: junk key → premium)
 Manager external audit 2026-12-08: the described bypass does NOT reproduce live. `/auth` rejects "YOUR_KEY"/"PASTE_YOUR_KEY_HERE"/junk/empty/missing (403/400); `/premium/*`, `/scripts/*`, `/admin/*`, premium-ish `/free` all 404; `/auth` GET 405. The loader is clean (free without a key, /auth with one, never embeds premium). So it's already server-side-gated. Likely real cause: a SHARED/SOLD valid key (key-sharing), not a bypass — fixed by HWID bind (live) + revoking the shared key + the C0d 10-HWID/hr auto-ban. Pipeline session doing the code + KEYS KV audit to confirm and list any shared keys to revoke.
 
+### C17 — Per-key game scope on /auth (Mike, 2026-12-08)
+Mike re-confirmed C16's finding live (no keyless bypass; junk/missing/YOUR_KEY all rejected). Real gap he flagged: a valid key can send any `place` and pull BD/PB/Rideout `premium:*` — no entitlement scope per key. Routed to pipeline session: add `rec.games`/`rec.plan` → `entitled()` check in `/auth` (deny if key not scoped to the requested place; unscoped legacy keys stay allowed + flagged, fail-open preserved). Advisory only — pipeline does NOT deploy or push to main; Mike deploys. Also re-confirmed loader-sync standing rule (BD+PB identical payload today, obfuscate once, write to both via `premium:pointer`) and RAT guard: Worker/loaders must phone home only to lacedhub.lol, no third-party telemetry loadstrings (seen in other hubs Mike pasted for reference — explicitly not to be copied).
+
+Mike also shared unrelated third-party hub sources (rscripts-hosted hub with a telemetry loadstring, an obfuscation vendor chat, other misc hub dumps) "to advance other features for games" — reference only, not integrated into Laced; flagged the rscripts telemetry pattern as a no-copy example in the routed task.
+
 ### Luraph / thin-loader note
 The loader is ALREADY thin (1.6KB bootstrap, holds no secrets, embeds no premium). Premium gameplay logic CANNOT move server-side — it has to execute in the Roblox client — so the payload must ship. Obfuscation (Luraph, Mike runs it) is the protection; C0c hand-off folders are set up. Key checks are already server-side.
 
