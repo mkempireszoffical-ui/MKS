@@ -25,6 +25,7 @@ Claude starts at the top. Branches `agent/claude/<topic>`, one PR each, nothing 
 | C0a | Dump response: Worker and KV hardening (one versioned premium value, delivery watermark, per-key rate limit) plus the release runbook and log | In progress | 2026-12-07 | |
 | C0b | Dump response: client hardening (localhost RPC audit, strip debug globals, drop the client-side tier check, prove free carries no premium code) | In progress | 2026-12-07 | |
 | C0c | Luraph obfuscation: one payload per release, shared by BD and PB | Mike runs Luraph himself (2026-12-07). Claude builds the input, takes the output and ships it | 2026-12-07 | |
+| C0d | Tamper detection and blacklist: server-side session tokens, a heartbeat, anomaly flags and a blacklist store. Client-side integrity checks wait for obfuscation | Server half starting 2026-12-07 | 2026-12-07 | |
 | C1 | Menu showcase page on lacedhub.lol | Stopped mid-run, needs restart | 2026-12-07 | |
 | C2 | Site performance pass | Done 2026-12-07, zip handed to Mike for Oki | 2026-12-07 | |
 | C3 | BD Free without Auto Calibrate | PR open, testing | 2026-12-07 | #10 |
@@ -58,6 +59,17 @@ Claude starts at the top. Branches `agent/claude/<topic>`, one PR each, nothing 
 - settings: target Luau, not Lua 5.1. Moderate, not maximum — output runs several times the input, and a 327 KB script can land in the megabytes, which costs load time and executor memory. Test in Real before it ships.
 - never obfuscate an already-obfuscated file, and keep the plaintext build, since it is the only thing that can be patched next release.
 - Luraph bills per job, so batching fixes into fewer releases is the real saving.
+
+### C0d. Tamper detection and blacklist
+- the honest split: a tamper check written in plaintext Lua is worth nothing, because whoever edits the script deletes the check first. Client-side integrity only starts to matter inside the Luraph VM, so it waits for C0c. Everything that runs on the Worker works today and cannot be patched by the client.
+- server half (now): `/auth` issues a short-lived session token. A `/heartbeat` endpoint takes key, HWID, token, version and place. A dumped copy never went through `/auth`, so it holds no token, cannot heartbeat, and stops after a short grace period. That, not a self-check, is what kills a leaked file.
+- anomaly signals worth flagging: one key seen on many HWIDs, heartbeats with no matching `/auth`, a version far behind current, and `/auth` volume over the cap.
+- blacklist store in KV, by key and by HWID, checked by both `/auth` and `/heartbeat`.
+- client half (after C0c): compare the payload hash against what the server issued, check the HTTP function has not been hooked, and refuse to run with no live session.
+- false positives are the real risk. Auto-revoking a paying customer costs more than a leak, so default to flagging for review and auto-revoke only on signals that cannot be innocent. Mike decides the threshold.
+- never do anything destructive: no crashing the client, no touching files, no bricking. Refuse to run, show a "contact the owner" message, and log it. An innocent user will hit this eventually.
+- fail open on a network error so an outage never locks out paying users; fail closed only on an explicit revoke or blacklist answer.
+- free is keyless, so none of this applies there and it must not be wired in.
 
 ### C1. Menu showcase page
 - goal: `site/menu-showcase.html` that copies the in-game Laced menu, with a game picker and a Free/Premium toggle, responsive. A small extract script (`tools/extract-menu.*`) builds `site/menu-data.json` from the builds.
