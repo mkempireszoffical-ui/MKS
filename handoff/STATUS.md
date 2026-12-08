@@ -37,18 +37,19 @@ The Worker is the one exception to "nothing deployed": Mike approved deploying i
 | C0b | Dump response: client hardening (localhost RPC audit, strip debug globals, drop the client-side tier check, prove free carries no premium code) | Source side DONE 2026-12-08, released the client. PR #16 (public: check script + STATUS + inbox only). Findings below | 2026-12-08 | #16 |
 | C0c | Luraph obfuscation: one payload per release, shared by BD and PB | Mike runs Luraph himself (2026-12-07). Claude builds the input, takes the output and ships it | 2026-12-07 | |
 | C0d | Tamper detection and blacklist: server-side session tokens, a heartbeat, anomaly flags and a blacklist store. Client-side integrity checks wait for obfuscation | Server half starting 2026-12-07 | 2026-12-07 | |
-| C1 | Menu showcase page on lacedhub.lol | Resumed; building offline, 2nd in the queue for the Roblox client | 2026-12-07 | |
+| C1 | Menu showcase page on lacedhub.lol | Offline DONE, pushed `agent/claude/site-menu` (commit 4b6d2f8): menu-showcase.html 89KB, data+extractor+check all pass. No PR (gh missing). Screenshots pending client | 2026-12-08 | branch pushed |
 | C2 | Site performance pass | Done 2026-12-07, zip handed to Mike for Oki | 2026-12-07 | |
 | C3 | BD Free without Auto Calibrate | DONE — PR #10 MERGED by Mike. In-game verified: no calibrate row/hotkey, Auto Time + FPS Boost work, config has no autoCal | 2026-12-07 | #10 merged |
 | C11 | BUG-11/12 free-build check | Static DONE on live builds. BUG-11 needs the Solara user's console error (not reproducible by reading). BUG-12 live Duels build is stale vs source (mobile shoot verb captured once at load) — needs a phone | 2026-12-08 | see INBOX |
 | C14 | Rebuild + re-upload PB & Rideout free builds to KV (kill debug-global leak); PB stale free build rebuilt on PR #17 | NEEDS MIKE'S OK (live free change) | 2026-12-08 | #17 (PB rebuild) |
-| C4 | Loading-screen check (explain only) | In progress 2026-12-08 | 2026-12-08 | none, research only |
+| C4 | Loading-screen check (explain only) | DONE — answer below. `docs/loading-screen-findings.md` (not committed) | 2026-12-08 | none, research only |
 | C5 | Locked premium features in the free UI | Claimed | 2026-12-07 | |
 | C6 | Security review of shop and site | Claimed | 2026-12-07 | |
 | C7 | Showcase videos (BD, PB, Rideout) | Claimed | 2026-12-07 | #8 (ask) |
 | C8 | Rideout feature test plan (untested rows) | Claimed | 2026-12-07 | |
-| C10 | Rideout UI bug sweep: BUG-3..10 + DC label (mobile overflow, hub covers game UI, truncated text, empty Stunts half, PACK button label + store open, Superman lock) | Assigned to rideout-qa; source work now, client checks queued | 2026-12-08 | |
-| C12 | BUG-13 Xeno: explain the silent load failure + best-effort support plan (on-screen errors, HttpGet fallback, guard missing UNC fns, skip hookmetamethod on Xeno) | Assigned to laced-admin; explain + plan only until Mike decides support | 2026-12-08 | PR #15 (ask) |
+| C10 | Rideout UI bug sweep: BUG-3..10 + DC label | Patched in `RideoutGang/main.lua` source; both builds parse, no BOM (Premium 2788 / Free 2662). NOT committed. In-game + real Stunt Pack store entry pending client | 2026-12-08 | none yet |
+| C12 | BUG-13 Xeno: explain the silent load failure + best-effort support plan | DONE — `docs/xeno-support-findings.md` (not committed). Nothing tested on Xeno. Awaits Mike's support call | 2026-12-08 | PR #15 (ask) |
+| — | Dead Luarmor gate cleanup in Laced/ release files | DONE commit `eab70cc`: removed from all 4 files + retired artifacts, build_release.py builds free only, Worker still 38/38, nothing deployed | 2026-12-08 | local |
 | C13 | Realistic Ragdoll MMA script (free + premium) | LOW — after every other Claude task | 2026-12-08 | |
 | — | Ward PR #11: cheapest Luraph + dump WTC | ANSWERED in the Laced hub chat (see C0a/C0b/C0c/C0d). Reply filed to handoff | 2026-12-08 | PR #11 (ask) |
 
@@ -66,7 +67,18 @@ The Worker is the one exception to "nothing deployed": Mike approved deploying i
 - `launch-roblox` with an accountId works now (the old "account cookie not found" note is stale). Recover a stuck client: press Leave on any modal first, then launch-roblox accountId 1794424593615 placeId 134954408729617 (Duels).
 - Client confirmed by the manager at 2026-12-08: in Duels (134954408729617), responsive, ~37fps, in a match.
 
+### C4 answer — where the loading screens went (2026-12-08)
+The key screen and its animated intro lived in the OLD Luarmor-era loader (`worker/builds/loader.lua`), which also embedded the images the builds read. The new `/loader` is a 1.6KB stub with none of that. The builds still contain their own intros — Ward did NOT strip them — but they depend on `Laced/` images the old loader used to write, which is the likely reason the intros look gone. So: nothing was deleted from the builds; the loader that supplied the screen and its images was replaced. Fix if wanted: ship the intro images with the build or from the new loader.
+
+### Open branches/PRs needing Mike (gh not installed here, so PRs must be opened in the app)
+- PR #16 (premium-hardening, public: check script + inbox only) — open.
+- PR #17 (PB free rebuild, 0/35) — open.
+- `agent/claude/task-list` — pushed, no PR: https://github.com/mkempireszoffical-ui/MKS/pull/new/agent/claude/task-list
+- `agent/claude/site-menu` (commit 4b6d2f8) — pushed, no PR.
+- C10 Rideout patches — in source only, not yet on a branch.
+
 ### Blocked on Mike (no work until he answers)
+- **C14 (live free-build debug-global leak):** rebuild + re-upload PB and Rideout free to KV. VERIFIED live. Awaiting Mike's OK — it's a live free-delivery change.
 - BUG-1 BD Autoshoot broken: waiting on Mike's symptom notes before touching shot logic.
 - BUG-2 / BUG-12 Auto green fails (sometimes / on mobile): need a repro — game, executor, device. BUG-12 may be the same as BUG-2.
 - Rideout feature requests (5): compact/scale slider, Smart Auto Farm, Basic Auto Play, stunt-money auto play, surface mobile FPS Boost. Free vs premium is Mike's call; build nothing first.
