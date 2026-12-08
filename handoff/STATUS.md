@@ -31,7 +31,7 @@ The Worker is the one exception to "nothing deployed": Mike approved deploying i
 | # | Task | State | Claimed | PR |
 | --- | --- | --- | --- | --- |
 | C0a | Dump response: Worker and KV hardening (one versioned premium value, delivery watermark, per-key rate limit) plus the release runbook and log | Deployed 2026-12-07, Worker `027fa7a5`, 38/38 tests. Live endpoints re-checked by the manager | 2026-12-07 | commits `6814a3f`, `e9709bb` in `Laced` (not on GitHub) |
-| C0b | Dump response: client hardening (localhost RPC audit, strip debug globals, drop the client-side tier check, prove free carries no premium code) | In progress, holds the Roblox client | 2026-12-07 | |
+| C0b | Dump response: client hardening (localhost RPC audit, strip debug globals, drop the client-side tier check, prove free carries no premium code) | Source side DONE 2026-12-08, released the client. PR #16 (public: check script + STATUS + inbox only). Findings below | 2026-12-08 | #16 |
 | C0c | Luraph obfuscation: one payload per release, shared by BD and PB | Mike runs Luraph himself (2026-12-07). Claude builds the input, takes the output and ships it | 2026-12-07 | |
 | C0d | Tamper detection and blacklist: server-side session tokens, a heartbeat, anomaly flags and a blacklist store. Client-side integrity checks wait for obfuscation | Server half starting 2026-12-07 | 2026-12-07 | |
 | C1 | Menu showcase page on lacedhub.lol | Resumed; building offline, 2nd in the queue for the Roblox client | 2026-12-07 | |
@@ -47,6 +47,20 @@ The Worker is the one exception to "nothing deployed": Mike approved deploying i
 | C12 | BUG-13 Xeno: explain the silent load failure + best-effort support plan (on-screen errors, HttpGet fallback, guard missing UNC fns, skip hookmetamethod on Xeno) | Assigned to laced-admin; explain + plan only until Mike decides support | 2026-12-08 | PR #15 (ask) |
 | C13 | Realistic Ragdoll MMA script (free + premium) | LOW — after every other Claude task | 2026-12-08 | |
 | — | Ward PR #11: cheapest Luraph + dump WTC | ANSWERED in the Laced hub chat (see C0a/C0b/C0c/C0d). Reply filed to handoff | 2026-12-08 | PR #11 (ask) |
+
+### C0b findings (2026-12-08, from the client-hardening session)
+- The localhost RPC at `127.0.0.1:6463/rpc?v=1` is NOT ours — it's the Discord desktop app's own local RPC (pid Discord). The hub is just a client of it (cmd INVITE_BROWSER, forged `Origin: https://discord.com`). So the earlier "our companion app is exposed" alarm was wrong. Discord owns the listener, auth is the Origin header, loopback-only. A per-key token is impossible. Recommended fix: drop the RPC call, keep the clipboard fallback — PRODUCT CALL FOR MIKE, not done.
+- Debug globals (`__mks_debug`, `__mks_hop`, `__mks_apply_world`, `__mks_capOverride`) now behind a DEV flag; `build_tiers.py --dev` builds the dev pair. `__mks_lag`/`__mks_lagHook` stay global on purpose (the namecall hook outlives a hub reload) — residual risk noted.
+- The `LRM_UserNote` / `MKS_PREMIUM` client gate was only in `luarmor-staged/stub-premium.lua` (removed). It still sits in `Laced\Laced-Loader.staged.lua`, `Laced\tools\build_release.py`, `Laced\release\luarmor\Laced-Premium.lua`, `Laced\worker\builds\loader.lua` — release-pipeline's files. The live loader is the 1.6KB stub without it, so those are stale copies to clean (routed to the pipeline session).
+- The `--#free` work.ink key check was left in on purpose: it's the ad-revenue gate the deployed free builds rely on, not a premium entitlement check.
+- `check_free_build.py`: source free build 0/35 fail, nothing leaked, all 4 builds parse.
+- CAUTION, the PUBLIC repo's checked-in `scripts/free/MKS-Free.lua` scores 3/35 — it still publishes `__mks_debug` and `__mks_apply_world` and is ~270 lines behind the current free build. Needs a rebuild from current source + a live test. Routed to laced-free-build.
+
+### Test environment facts (durable)
+- Alt `sadbronze972` (accountId 1794424593615) is reported game-banned from Practical Basketball (error 600, "Exploiting") after a move attempt. PB in-game tests need a different alt, even when Mike is back. Unconfirmed by the manager; client is currently fine in Duels.
+- PB place `119587547774646` is a SUB-place (Join Error 524). The joinable ROOT place is `80681221431821`.
+- `launch-roblox` with an accountId works now (the old "account cookie not found" note is stale). Recover a stuck client: press Leave on any modal first, then launch-roblox accountId 1794424593615 placeId 134954408729617 (Duels).
+- Client confirmed by the manager at 2026-12-08: in Duels (134954408729617), responsive, ~37fps, in a match.
 
 ### Blocked on Mike (no work until he answers)
 - BUG-1 BD Autoshoot broken: waiting on Mike's symptom notes before touching shot logic.
