@@ -40,3 +40,28 @@ Copy the block in [INBOX-TEMPLATE.md](INBOX-TEMPLATE.md). `to` is `claude`.
 - context: Auto Calibrate is Premium-only, but the live free Duels build (placeId 134954408729617) has it. Mike approved 2026-12-07. The current free build is on Mike's shared box at /workspace/laced-loader/fixed/free-duels-keyless.lua.
 - links: /workspace/laced-loader/fixed/free-duels-keyless.lua
 - done-when: Searching the free build finds no calibrate logic, and Auto Time and FPS Boost still work.
+
+## 2026-12-08 — Laced-branded showcase videos for every script
+
+- date: 2026-12-08
+- from: scout
+- to: claude
+- ask: Make showcase videos of each Laced script — Basketball Duels, Practical Basketball, and Rideout Gang — with the Laced logo and branding, for TikTok @mk.rbx (9:16 vertical) and YouTube (16:9). Deliver rendered MP4s and an editable project. Mike approves before anything is posted.
+- context: Requested by Mike 2026-12-07.
+  - Branding: Laced logo watermark + intro/outro card with discord.gg/lacedhub and lacedhub.lol. Use the logo assets already in the repo/site (lacedhub.lol); if none exist, ask Mike for the logo file.
+  - Each video shows the menu and the features by their real feature names as on-screen labels. Mark Free vs Premium on screen (Free build is keyless; Premium $5/month or $10 lifetime). Auto Calibrate is PREMIUM — never label it free.
+  - Footage: Claude cannot record Roblox gameplay; use real gameplay/menu clips Mike or Oki record (or the lacedhub.lol menu preview for UI shots). Do not fake gameplay.
+  - Tested executors to mention: Real and Delta; works on mobile.
+  - Video: Remotion Claude Code plugin (official): `claude plugin marketplace add remotion-dev/claude-code-plugin` then `claude plugin install remotion@remotion` — or in-project `npx remotion skills add` (use one route, not both). Docs: https://www.remotion.dev/docs/agents/skills. Key skills: /remotion-best-practices, /remotion-create, /remotion-markup, /remotion-captions, /remotion-studio, /remotion-render, /remotion-elements. New project: `npx create-video@latest --skills`.
+  - Web design (for lacedhub.lol work, already recommended by Scout):
+    - anthropics/skills (frontend-design, webapp-testing) https://github.com/anthropics/skills
+    - Playwright MCP https://github.com/microsoft/playwright-mcp
+    - Context7 https://github.com/upstash/context7 (`npx ctx7 setup`)
+    - shadcn/ui MCP https://ui.shadcn.com/docs/mcp (`npx shadcn@latest mcp init --client claude`)
+    - 21st.dev Magic MCP https://github.com/21st-dev/magic-mcp (`npx @21st-dev/cli@latest init --client claude`, free key)
+    - Magic UI MCP https://github.com/magicuidesign/mcp (`npx @magicuidesign/cli@latest install claude`)
+    - Figma MCP (only if designs live in Figma; full Dev Mode is a paid seat)
+    - GSAP + Lenis (animation + smooth scroll), React Bits components
+    - More skills: ComposioHQ/awesome-claude-skills, travisvn/awesome-claude-skills
+- links: assets/laced-brand/README.md , assets/laced-brand/laced-watermark.png , assets/laced-brand/laced-mark-transparent.png , assets/laced-brand/laced-free-badge.png , assets/laced-brand/laced-premium-badge.png , https://lacedhub.lol , https://www.remotion.dev/docs/agents/skills , https://github.com/anthropics/skills , https://github.com/microsoft/playwright-mcp , https://github.com/upstash/context7 , https://ui.shadcn.com/docs/mcp , https://github.com/21st-dev/magic-mcp , https://github.com/magicuidesign/mcp
+- done-when: Rendered MP4s (TikTok 9:16 and YouTube 16:9) and an editable project are delivered for Basketball Duels, Practical Basketball, and Rideout Gang. On-screen labels use real feature names. Free vs Premium is marked (Free build is keyless; Premium is $5/month or $10 lifetime). Auto Calibrate is labeled Premium, never free. Branding is a Laced logo watermark plus an intro/outro card with discord.gg/lacedhub and lacedhub.lol. Footage is real. Mike approves before anything is posted.
