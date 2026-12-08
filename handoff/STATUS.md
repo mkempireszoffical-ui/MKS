@@ -18,10 +18,15 @@ Only Mike merges, releases, or deploys. Tag @mkempireszoffical-ui on the PR.
 
 Claude starts at the top. Branches `agent/claude/<topic>`, one PR each, nothing to main, nothing deployed. Finished builds go to Mike, and Oki ships them. The Roblox client is used by one task at a time.
 
+**INCIDENT 2026-12-07: the premium client was dumped from executor memory.** Mike says to treat it as genuine, so the full premium source is public. C0a and C0b come before everything else. The screenshot that started this only showed lines that are also in the free build, so it is not itself proof; the response is going ahead anyway.
+
 | # | Task | State | Claimed | PR |
 | --- | --- | --- | --- | --- |
-| C1 | Menu showcase page on lacedhub.lol | Claimed, next | 2026-12-07 | |
-| C2 | Site performance pass | In progress | 2026-12-07 | |
+| C0a | Dump response: Worker and KV hardening (one versioned premium value, delivery watermark, per-key rate limit) plus the release runbook and log | In progress | 2026-12-07 | |
+| C0b | Dump response: client hardening (localhost RPC audit, strip debug globals, drop the client-side tier check, prove free carries no premium code) | In progress | 2026-12-07 | |
+| C0c | Luraph obfuscation: one payload per release, shared by BD and PB; a startup round-trip so a dumped copy stops working | Blocked | 2026-12-07 | |
+| C1 | Menu showcase page on lacedhub.lol | Stopped mid-run, needs restart | 2026-12-07 | |
+| C2 | Site performance pass | Done 2026-12-07, zip handed to Mike for Oki | 2026-12-07 | |
 | C3 | BD Free without Auto Calibrate | PR open, testing | 2026-12-07 | #10 |
 | C4 | Loading-screen check (explain only) | Claimed | 2026-12-07 | |
 | C5 | Locked premium features in the free UI | Claimed | 2026-12-07 | |
@@ -31,6 +36,23 @@ Claude starts at the top. Branches `agent/claude/<topic>`, one PR each, nothing 
 | C9 | Team workflow upkeep | Claimed | 2026-12-07 | |
 | — | Rideout Discord link to discord.gg/lacedhub | Done 2026-12-07, files handed to Mike | | |
 | — | `/admin` on the loader Worker | Dropped 2026-12-07, already in the shop dashboard | | |
+
+### C0a. Worker and KV hardening + release pipeline
+- goal: stop paying twice for one payload and make a leak traceable and rate-limited. Collapse `premium:<place>` to one `premium:v<N>` value with a pointer, so both places serve the same bytes and a rollback is a pointer flip. Watermark the body served by `/auth` with the key id. Rate-limit `/auth` per key, logging key id, IP and time.
+- done-when: `worker/test.mjs` passes for `/loader`, both `/free/<place>`, every `/auth` error path, the watermark, BD and PB serving identical bytes, and the rate limit. `docs/RELEASE-PREMIUM.md` and `docs/RELEASE-LOG.md` exist, with a row for this change.
+- files: `Laced/worker/src/index.js`, `wrangler.toml`, `Laced/docs/`.
+- note: free delivery stays exactly as it is, and this is a standing task. Every premium release regenerates both loaders, keeps BD and PB in sync, and adds a log row.
+
+### C0b. Client hardening
+- goal: fix what is unsafe now that the source is readable. Audit the `http://127.0.0.1:<port>/rpc?v=1` endpoint the hub calls; put `getgenv().__mks_lag`, `__mksrg_debug` and the like behind a dev-only flag; delete the `LRM_UserNote` / `MKS_PREMIUM` client gate, since the Worker decides entitlement; prove the free build carries no premium code.
+- done-when: both tiers build and parse, release builds have no debug globals, the free-build check passes, and 3 premium plus 3 free features still work in-game.
+- files: `PracticalBasketball/MKS-Hub.luau`, `tools/build_tiers.py`, the built outputs.
+- risk: the localhost RPC is the worst of these. Its protocol is public, and anything on the player's machine, a web page included, can reach loopback.
+
+### C0c. Luraph obfuscation
+- goal: the cheapest setup is one obfuscated payload per release shared by every premium place, not one per game. The loader stays a thin plaintext stub; only the premium payload is obfuscated. Free is never obfuscated. Add a startup round-trip to the Worker inside the blob so a dumped copy stops working, which is the main thing obfuscation buys.
+- done-when: a release builds, obfuscates once, serves to both places, and runs in Real without a load-time or memory regression. The runbook covers rollback.
+- blocks: Mike has not approved the spend. Luraph bills per job, so batching releases is the real saving. Output can be several times the input size, so it needs testing in Real before shipping.
 
 ### C1. Menu showcase page
 - goal: `site/menu-showcase.html` that copies the in-game Laced menu, with a game picker and a Free/Premium toggle, responsive. A small extract script (`tools/extract-menu.*`) builds `site/menu-data.json` from the builds.
