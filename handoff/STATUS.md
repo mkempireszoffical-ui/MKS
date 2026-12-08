@@ -24,7 +24,7 @@ Claude starts at the top. Branches `agent/claude/<topic>`, one PR each, nothing 
 | --- | --- | --- | --- | --- |
 | C0a | Dump response: Worker and KV hardening (one versioned premium value, delivery watermark, per-key rate limit) plus the release runbook and log | In progress | 2026-12-07 | |
 | C0b | Dump response: client hardening (localhost RPC audit, strip debug globals, drop the client-side tier check, prove free carries no premium code) | In progress | 2026-12-07 | |
-| C0c | Luraph obfuscation: one payload per release, shared by BD and PB; a startup round-trip so a dumped copy stops working | Blocked | 2026-12-07 | |
+| C0c | Luraph obfuscation: one payload per release, shared by BD and PB; a startup round-trip so a dumped copy stops working | On hold — Mike declined the spend 2026-12-07 | 2026-12-07 | |
 | C1 | Menu showcase page on lacedhub.lol | Stopped mid-run, needs restart | 2026-12-07 | |
 | C2 | Site performance pass | Done 2026-12-07, zip handed to Mike for Oki | 2026-12-07 | |
 | C3 | BD Free without Auto Calibrate | PR open, testing | 2026-12-07 | #10 |
@@ -52,7 +52,8 @@ Claude starts at the top. Branches `agent/claude/<topic>`, one PR each, nothing 
 ### C0c. Luraph obfuscation
 - goal: the cheapest setup is one obfuscated payload per release shared by every premium place, not one per game. The loader stays a thin plaintext stub; only the premium payload is obfuscated. Free is never obfuscated. Add a startup round-trip to the Worker inside the blob so a dumped copy stops working, which is the main thing obfuscation buys.
 - done-when: a release builds, obfuscates once, serves to both places, and runs in Real without a load-time or memory regression. The runbook covers rollback.
-- blocks: Mike has not approved the spend. Luraph bills per job, so batching releases is the real saving. Output can be several times the input size, so it needs testing in Real before shipping.
+- blocks: Mike declined the spend on 2026-12-07, so this stays on hold until he revisits it. Luraph bills per job, so batching releases is the real saving. Output can be several times the input size, so it needs testing in Real before shipping.
+- while on hold: the C0a watermark and rate limit still land, and the runbook keeps an obfuscation step that is a no-op for now, so turning it on later is a one-line change. The free fallback is darklua, which is Luau-native and already used here: it minifies and renames, which slows a casual reader but stops nobody determined. A plaintext startup round-trip is likewise patchable in a minute. Neither is worth calling protection, and nothing short of a VM makes a dumped copy stop working.
 
 ### C1. Menu showcase page
 - goal: `site/menu-showcase.html` that copies the in-game Laced menu, with a game picker and a Free/Premium toggle, responsive. A small extract script (`tools/extract-menu.*`) builds `site/menu-data.json` from the builds.
