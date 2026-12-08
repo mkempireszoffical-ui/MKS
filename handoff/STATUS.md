@@ -18,11 +18,14 @@ Only Mike merges, releases, or deploys. Tag @mkempireszoffical-ui on the PR.
 
 Claude starts at the top. Branches `agent/claude/<topic>`, one PR each, nothing to main, nothing deployed. Finished builds go to Mike, and Oki ships them. The Roblox client is used by one task at a time.
 
-**Mike is AWAY from his PC (2026-12-08).** The Roblox client is still injected and responsive, but only on Basketball Duels (place 134954408729617, ~42fps). While he's away, NO session may rejoin, teleport, switch games, or do anything that could wedge the client — nobody can recover it.
-- Runnable now: all source/offline work, and in-game checks that happen to be on Basketball Duels (so C3's Auto Time + FPS Boost can run).
-- Blocked until Mike is back: any Practical Basketball or Rideout in-game check (client is on the wrong game and can't switch), ALL mobile checks (BUG-3 iPhone sizing, BUG-12 mobile auto green), and anything needing a rejoin (C8's rejoin/join-place rows).
+**Roblox client (2026-12-08).** Mike is at the PC again and gave laced-free-build the go-ahead to drive the client; it relaunched it (it had been closed) and parked it in a practice zone, hub loaded. The hard "no rejoin" freeze is lifted while Mike is present, but the rules stand: ONE session on the client at a time, and nothing that wedges it. A session must hold it before switching games.
+- Still blocked: ALL mobile checks (BUG-3 iPhone sizing, BUG-12 mobile auto green) need a real phone; PB in-game tests need a non-banned alt (sadbronze972 is PB-banned). Green-RATE testing needs a real duel — the Practice zone gives no ball, so auto-green rate can't be measured there (gotcha).
 
-Roblox client queue (one at a time, BD only for now): C3's BD checks, then C0b hands it back, then others wait for Mike's return to switch games.
+**LIVE FREE BUILD LEAK (verified by the manager 2026-12-08).** The builds the Worker serves expose debug globals to all free users:
+- `/free/119587547774646` (PB): `__mks_apply_world`, `__mks_debug`, `__mks_capOverride`.
+- `/free/134954408729617` (BD): clean.
+- `/free/119615142294173` (Rideout): `__mksrg_debug` x2.
+Refreshing the repo copy does NOT fix the live KV copy. Fix = rebuild PB and Rideout free from current source (dev flag OFF) and re-upload to SCRIPTS KV. Rideout's `__mksrg_debug` must be gated in `RideoutGang/main.lua` first (it's a separate build from the PB hub). This is a LIVE free-delivery change — needs Mike's explicit OK before any KV upload.
 
 The Worker is the one exception to "nothing deployed": Mike approved deploying it for the dump response, and only after its tests pass. Free delivery is never changed as part of that.
 
@@ -36,14 +39,15 @@ The Worker is the one exception to "nothing deployed": Mike approved deploying i
 | C0d | Tamper detection and blacklist: server-side session tokens, a heartbeat, anomaly flags and a blacklist store. Client-side integrity checks wait for obfuscation | Server half starting 2026-12-07 | 2026-12-07 | |
 | C1 | Menu showcase page on lacedhub.lol | Resumed; building offline, 2nd in the queue for the Roblox client | 2026-12-07 | |
 | C2 | Site performance pass | Done 2026-12-07, zip handed to Mike for Oki | 2026-12-07 | |
-| C3 | BD Free without Auto Calibrate | Resumed; PR checks now, in-game checks queued behind C0b | 2026-12-07 | #10 |
+| C3 | BD Free without Auto Calibrate | DONE — PR #10 MERGED by Mike. In-game verified: no calibrate row/hotkey, Auto Time + FPS Boost work, config has no autoCal | 2026-12-07 | #10 merged |
+| C11 | BUG-11/12 free-build check | Static DONE on live builds. BUG-11 needs the Solara user's console error (not reproducible by reading). BUG-12 live Duels build is stale vs source (mobile shoot verb captured once at load) — needs a phone | 2026-12-08 | see INBOX |
+| C14 | Rebuild + re-upload PB & Rideout free builds to KV (kill debug-global leak); PB stale free build rebuilt on PR #17 | NEEDS MIKE'S OK (live free change) | 2026-12-08 | #17 (PB rebuild) |
 | C4 | Loading-screen check (explain only) | In progress 2026-12-08 | 2026-12-08 | none, research only |
 | C5 | Locked premium features in the free UI | Claimed | 2026-12-07 | |
 | C6 | Security review of shop and site | Claimed | 2026-12-07 | |
 | C7 | Showcase videos (BD, PB, Rideout) | Claimed | 2026-12-07 | #8 (ask) |
 | C8 | Rideout feature test plan (untested rows) | Claimed | 2026-12-07 | |
 | C10 | Rideout UI bug sweep: BUG-3..10 + DC label (mobile overflow, hub covers game UI, truncated text, empty Stunts half, PACK button label + store open, Superman lock) | Assigned to rideout-qa; source work now, client checks queued | 2026-12-08 | |
-| C11 | BUG-11/12: check all 3 free builds (Duels, Practical, Rideout) for broken toggles / load errors, incl. Solara + mobile auto green | Assigned to laced-free-build after C3; static now, client checks queued | 2026-12-08 | |
 | C12 | BUG-13 Xeno: explain the silent load failure + best-effort support plan (on-screen errors, HttpGet fallback, guard missing UNC fns, skip hookmetamethod on Xeno) | Assigned to laced-admin; explain + plan only until Mike decides support | 2026-12-08 | PR #15 (ask) |
 | C13 | Realistic Ragdoll MMA script (free + premium) | LOW — after every other Claude task | 2026-12-08 | |
 | — | Ward PR #11: cheapest Luraph + dump WTC | ANSWERED in the Laced hub chat (see C0a/C0b/C0c/C0d). Reply filed to handoff | 2026-12-08 | PR #11 (ask) |
