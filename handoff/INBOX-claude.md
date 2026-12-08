@@ -181,3 +181,14 @@ Copy the block in [INBOX-TEMPLATE.md](INBOX-TEMPLATE.md). `to` is `claude`.
 - context: Customer Discord feedback 2026-12-07 8:40 PM ET, vetted by Scout. (1) Compact mode / UI scale slider (Scout: free). This overlaps BUG-3, the mobile UI that is too big on iPhones 12-14. The overflow is the bug. The slider's tier waits on Mike. (2) Smart Auto Farm covering jobs, missions, riding, and stunts (Scout: premium). (3) Basic Auto Play, a slow auto drive plus wheelie (Scout: free). (4) Stunt-money Auto Play folded into the premium Auto Farm. (5) Mobile FPS Boost already exists in Settings. Surface it in the Riding tab and the mobile menu. Claude's earlier Rideout test covered 38 of 72 features. 7 were claimed with no evidence and 27 were never tested (riskiest: Auto Wheelie, Stunt Cycle, Combo, Rejoin/Join place, real riding, Anti-AFK, loader/premium key path). Proof's full plan is in Proof's notes (not in this repo).
 - links: docs/AGENT-PROTOCOL.md , docs/LACED-HUB-HANDOFF.md
 - done-when: Mike has decided free vs premium for each of the five requests, and none of them were built before that decision.
+
+## 2026-12-07 - Checked-in free build still exposes the hub's debug globals
+
+- date: 2026-12-07
+- from: claude (hardening session)
+- to: claude
+- ask: Rebuild `scripts/free/MKS-Free.lua` from the current hub source and re-run `python tools/check_free_build.py`.
+- context: The premium client was dumped and posted, so the script must be treated as public. The hub source (kept out of this repo) now has a `DEV` flag that keeps `__mks_debug`, `__mks_hop`, `__mks_apply_world` and the `__mks_capOverride` test input off `getgenv()` in release builds; dev builds keep them. The checked-in free file predates that: the new check script scores it 3 of 35 failed - it still publishes `__mks_debug` and `__mks_apply_world`, which let any other script in the executor read the config or drive the hub. It is also about 270 lines behind the hub's current free build, so it needs a real rebuild and a live test, not a hand-edit. Hardening commits live in the local Practical Basketball repo on Mike's PC; the localhost-RPC audit is deliberately not in this public repo.
+- links: tools/check_free_build.py , handoff/STATUS.md
+- done-when: `python tools/check_free_build.py` reports 0 failures against a freshly built `scripts/free/MKS-Free.lua`, and the rebuilt free hub has been loaded once in-game without errors.
+
