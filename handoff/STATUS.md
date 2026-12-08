@@ -14,3 +14,5 @@ Only Mike merges, releases, or deploys. Tag @mkempireszoffical-ui on the PR.
 | Security review lacedhub.lol (shop + site + note loader) | Ward (prompt) / Claude (review) | Inbox ask opened 2026-12-07 | |
 | Remove Auto Calibrate from the free Basketball Duels build | Scout (prompt) / Claude (removal) | Inbox ask opened 2026-12-08 | |
 | Realistic Ragdoll MMA script (Ultimate Champion) | Scout (prompt) / Claude (plan/build) | Queued / after-others (2026-12-08) | After every other open Claude task, including Auto Calibrate removal and showcase videos (unmerged PR #8) |
+| Cheapest Luraph / one shared loader | Ward (prompt) / Claude (review) | Inbox ask opened 2026-12-07 | |
+| Dump follow-up / what to check | Ward (prompt) / Claude (review) | Inbox ask opened 2026-12-07 | |
