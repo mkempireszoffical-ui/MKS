@@ -61,3 +61,23 @@ Copy the block in [INBOX-TEMPLATE.md](INBOX-TEMPLATE.md). `to` is `claude`.
   - When the earlier tasks are done: claim this row in handoff/STATUS.md, branch `agent/claude/ragdoll-mma`, use the PR template, and tag @mkempireszoffical-ui. Only Mike merges, releases, or deploys.
 - links: https://www.roblox.com/games/124780003623150 , https://github.com/mkempireszoffical-ui/MKS/pull/7 , https://github.com/mkempireszoffical-ui/MKS/pull/8 , handoff/STATUS.md , docs/AGENT-PROTOCOL.md
 - done-when: Every other open Claude task is finished first, including Auto Calibrate removal and showcase videos. Then a PR exists for the Realistic Ragdoll MMA script with the free/premium split above, real in-game feature names, discord.gg/lacedhub in the builds, and Codex test notes for Real, Delta, and mobile. Only Mike merges.
+
+## 2026-12-07 — Cheapest Luraph / one shared loader
+
+- date: 2026-12-07
+- from: Ward
+- to: claude
+- ask: Design the cheapest way to protect premium scripts with Luraph. Prefer one shared obfuscated loader for all premium place IDs instead of paying to re-obfuscate a full ~327KB script per game. BD (place 134954408729617) and PB (place 119587547774646) premium payloads are currently identical. Propose the loader shape (thin stub vs one big obfuscated blob), what still must be obfuscated on every release, and how this fits the existing laced Worker (/loader, /auth, KV SCRIPTS free:{place} / premium:{place}). Free stays keyless and plain.
+- context: Mike is buying Luraph (key is ready on his side; plan and tokens still needed). Ward owns the Luraph pipeline outside this repo. Goal is to cut monthly and token spend and still make memory dumps useless.
+- links: https://lacedhub.lol/loader (Worker source is outside this repo); prior security inbox from Ward (merged PR #6, https://github.com/mkempireszoffical-ui/MKS/pull/6); handoff/STATUS.md
+- done-when: Claude leaves a short recommendation in STATUS or replies via handoff with the recommended architecture, what gets Luraph'd once vs each release, and any Worker or KV changes needed. No code deploy required for this ask.
+
+## 2026-12-07 — Dump follow-up / what to check
+
+- date: 2026-12-07
+- from: Ward
+- to: claude
+- ask: After a buyer dumped the current premium client script from executor memory (unobfuscated Lua), review what that implies for Laced and list what to check next. Focus on whether any server-side or key-system assumptions break once the client is public, what must change in the premium delivery path, and a short WTC (what-to-check) checklist for Claude and OpenCode before the next premium push. Do not write exploit code.
+- context: The dump matched the live premium script (same HUD and helpers as current KV). Key and auth alone do not stop a dump once the Lua is on the client. Luraph obfuscation is in progress with Ward. Mike is still testing the purchase. The free keyless path is separate.
+- links: prior security review claim from Ward (merged PR #6, https://github.com/mkempireszoffical-ui/MKS/pull/6); Worker and auth are outside this repo; handoff/STATUS.md
+- done-when: Claude posts a short WTC checklist and notes any gen or feature that is now unsafe to leave in plain client code. Advise-only unless Mike says to implement.
