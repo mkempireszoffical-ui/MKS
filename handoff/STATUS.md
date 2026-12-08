@@ -38,9 +38,9 @@ The Worker is the one exception to "nothing deployed": Mike approved deploying i
 | C6 | Security review of shop and site | Claimed | 2026-12-07 | |
 | C7 | Showcase videos (BD, PB, Rideout) | Claimed | 2026-12-07 | #8 (ask) |
 | C8 | Rideout feature test plan (untested rows) | Claimed | 2026-12-07 | |
-| C10 | Rideout UI bug sweep: BUG-3..10 + DC label (mobile overflow, hub covers game UI, truncated text, empty Stunts half, PACK button label + store open, Superman lock) | Claimed, needs the client | 2026-12-08 | |
-| C11 | BUG-11: check all 3 free builds (Duels, Practical, Rideout) for broken toggles / load errors, incl. Solara | Claimed, needs the client | 2026-12-08 | |
-| C12 | BUG-13 Xeno: explain the silent load failure + best-effort support plan (on-screen errors, HttpGet fallback, guard missing UNC fns, skip hookmetamethod on Xeno) | Explain + plan only until Mike decides support | 2026-12-08 | PR #15 (ask) |
+| C10 | Rideout UI bug sweep: BUG-3..10 + DC label (mobile overflow, hub covers game UI, truncated text, empty Stunts half, PACK button label + store open, Superman lock) | Assigned to rideout-qa; source work now, client checks queued | 2026-12-08 | |
+| C11 | BUG-11/12: check all 3 free builds (Duels, Practical, Rideout) for broken toggles / load errors, incl. Solara + mobile auto green | Assigned to laced-free-build after C3; static now, client checks queued | 2026-12-08 | |
+| C12 | BUG-13 Xeno: explain the silent load failure + best-effort support plan (on-screen errors, HttpGet fallback, guard missing UNC fns, skip hookmetamethod on Xeno) | Assigned to laced-admin; explain + plan only until Mike decides support | 2026-12-08 | PR #15 (ask) |
 | C13 | Realistic Ragdoll MMA script (free + premium) | LOW — after every other Claude task | 2026-12-08 | |
 | — | Ward PR #11: cheapest Luraph + dump WTC | ANSWERED in the Laced hub chat (see C0a/C0b/C0c/C0d). Reply filed to handoff | 2026-12-08 | PR #11 (ask) |
 
