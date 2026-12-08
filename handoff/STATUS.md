@@ -47,7 +47,7 @@ The Worker is the one exception to "nothing deployed": Mike approved deploying i
 | C5 | Locked premium features in the free UI | Claimed | 2026-12-07 | |
 | C6 | Security review of shop and site | Claimed | 2026-12-07 | |
 | C7 | Showcase videos (BD, PB, Rideout) | Claimed | 2026-12-07 | #8 (ask) |
-| C8 | Rideout feature test plan (untested rows) | Claimed | 2026-12-07 | |
+| C8 | Rideout feature test plan (untested rows) | Script DONE: `RideoutGang/tests/rideout_feature_test.lua` (parses, snapshots+restores config, own G1-G9). Run QUEUED behind C1 for the client (load a Rideout -dev build, start-job it). Rider/mobile/controller/2nd-player rows need a human and SKIP otherwise | 2026-12-08 | in private mirror next backup |
 | C10 | Rideout UI bug sweep: BUG-3..10 + DC label | Patched in `RideoutGang/main.lua` source; both builds parse, no BOM (Premium 2788 / Free 2662). NOT committed. In-game + real Stunt Pack store entry pending client | 2026-12-08 | none yet |
 | C12 | BUG-13 Xeno: explain the silent load failure + best-effort support plan | DONE — `docs/xeno-support-findings.md` (not committed). Nothing tested on Xeno. Awaits Mike's support call | 2026-12-08 | PR #15 (ask) |
 | — | Dead Luarmor gate cleanup in Laced/ release files | DONE commit `eab70cc`: removed from all 4 files + retired artifacts, build_release.py builds free only, Worker still 38/38, nothing deployed | 2026-12-08 | local |
@@ -77,6 +77,9 @@ The key screen and its animated intro lived in the OLD Luarmor-era loader (`work
 - `agent/claude/task-list` — pushed, no PR: https://github.com/mkempireszoffical-ui/MKS/pull/new/agent/claude/task-list
 - `agent/claude/site-menu` (commit 4b6d2f8) — pushed, no PR.
 - C10 Rideout patches — in source only, not yet on a branch.
+
+### Incoming from Mike
+- Proof's canonical 72-row Rideout list + G1-G9 definitions (not on this PC). Mike is getting them from Proof 2026-12-08. When they land in the repo, C8 remaps its own row IDs to Proof's numbering — its script is data-driven for exactly this.
 
 ### Blocked on Mike (no work until he answers)
 - **C14 (live free-build debug-global leak):** rebuild + re-upload PB and Rideout free to KV. VERIFIED live. Awaiting Mike's OK — it's a live free-delivery change.
