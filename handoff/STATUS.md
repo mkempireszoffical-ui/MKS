@@ -78,6 +78,8 @@ The key screen and its animated intro lived in the OLD Luarmor-era loader (`work
 - `agent/claude/site-menu` (commit 4b6d2f8) — pushed, no PR.
 - C10 Rideout patches — in source only, not yet on a branch.
 
+| C15 | Restyle Laced pricing cards (percsploit #pricing as layout example) | Assigned to laced-site-perf. 2 plans ($5/mo, $10 lifetime), Laced colours, NO fake "was" prices, competitor = pattern not content. Branch, no deploy | 2026-12-08 | — |
+
 ### Incoming from Mike
 - Proof's canonical 72-row Rideout list + G1-G9 definitions (not on this PC). Mike is getting them from Proof 2026-12-08. When they land in the repo, C8 remaps its own row IDs to Proof's numbering — its script is data-driven for exactly this.
 
