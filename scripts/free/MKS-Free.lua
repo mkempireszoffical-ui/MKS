@@ -4,6 +4,9 @@
 -- client-only visuals. No teleports or hidden-property / remote spoofing. Exception (Premium, owner-approved
 -- 2026-11-16): glides and dunk height nudge the game's own client-simulated ProxyCharacter during actions.
 local genv = (getgenv and getgenv()) or _G
+-- dev builds only (tools/build_tiers.py --dev). Release builds put no test handle on getgenv(): the script is
+-- public, so any other script in the executor could read the config or drive the hub through one.
+local DEV = false
 -- Free build only: the file is public, so it checks its own Work.ink key (link 5073123, or a dashboard key of account 756405) before doing anything.
 -- shortcut: a client-side check in an unobfuscated public file can be edited out; it only stops casual ad skipping
 do
@@ -134,9 +137,6 @@ local VERSION = "2.0.0"
 -- block removed (so the Free build does not contain Premium code); --#free lines become code only in the Free build
 local TIER = "free"
 local PREMIUM = TIER == "premium"
--- dev builds only (tools/build_tiers.py --dev). Release builds put no test handle on getgenv(): the script is
--- public, so any other script in the executor could read the config or drive the hub through one.
-local DEV = false
 local FREE_MOVE = {Crossover = true, Hesitation = true, BehindBack = true, StepBack = true, SwitchHand = true}
 
 ---------------------------------------------------------------- files / config
