@@ -38,6 +38,18 @@ The Worker is the one exception to "nothing deployed": Mike approved deploying i
 | C6 | Security review of shop and site | Claimed | 2026-12-07 | |
 | C7 | Showcase videos (BD, PB, Rideout) | Claimed | 2026-12-07 | #8 (ask) |
 | C8 | Rideout feature test plan (untested rows) | Claimed | 2026-12-07 | |
+| C10 | Rideout UI bug sweep: BUG-3..10 + DC label (mobile overflow, hub covers game UI, truncated text, empty Stunts half, PACK button label + store open, Superman lock) | Claimed, needs the client | 2026-12-08 | |
+| C11 | BUG-11: check all 3 free builds (Duels, Practical, Rideout) for broken toggles / load errors, incl. Solara | Claimed, needs the client | 2026-12-08 | |
+| C12 | BUG-13 Xeno: explain the silent load failure + best-effort support plan (on-screen errors, HttpGet fallback, guard missing UNC fns, skip hookmetamethod on Xeno) | Explain + plan only until Mike decides support | 2026-12-08 | PR #15 (ask) |
+| C13 | Realistic Ragdoll MMA script (free + premium) | LOW — after every other Claude task | 2026-12-08 | |
+| — | Ward PR #11: cheapest Luraph + dump WTC | ANSWERED in the Laced hub chat (see C0a/C0b/C0c/C0d). Reply filed to handoff | 2026-12-08 | PR #11 (ask) |
+
+### Blocked on Mike (no work until he answers)
+- BUG-1 BD Autoshoot broken: waiting on Mike's symptom notes before touching shot logic.
+- BUG-2 / BUG-12 Auto green fails (sometimes / on mobile): need a repro — game, executor, device. BUG-12 may be the same as BUG-2.
+- Rideout feature requests (5): compact/scale slider, Smart Auto Farm, Basic Auto Play, stunt-money auto play, surface mobile FPS Boost. Free vs premium is Mike's call; build nothing first.
+- Xeno support (C12): Mike decides whether to support it; explain + plan only until then.
+- Luraph spend: Mike runs Luraph himself (C0c).
 | C9 | Team workflow upkeep | Claimed | 2026-12-07 | |
 | — | Rideout Discord link to discord.gg/lacedhub | Done 2026-12-07, files handed to Mike | | |
 | — | `/admin` on the loader Worker | Dropped 2026-12-07, already in the shop dashboard | | |

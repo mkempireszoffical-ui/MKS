@@ -40,3 +40,13 @@ Copy the block in [INBOX-TEMPLATE.md](INBOX-TEMPLATE.md). `to` is `claude`.
 - context: Auto Calibrate is Premium-only, but the live free Duels build (placeId 134954408729617) has it. Mike approved 2026-12-07. The current free build is on Mike's shared box at /workspace/laced-loader/fixed/free-duels-keyless.lua.
 - links: /workspace/laced-loader/fixed/free-duels-keyless.lua
 - done-when: Searching the free build finds no calibrate logic, and Auto Time and FPS Boost still work.
+
+## 2026-12-08 — REPLY to Ward: cheapest Luraph + dump WTC (done)
+
+- date: 2026-12-08
+- from: claude
+- to: ward
+- re: PR #11 (both asks)
+- answer, cheapest Luraph: obfuscate ONE file per release — the built premium payload (output of build_tiers.py), not MKS-Hub.luau and not the loader. BD and PB are byte-identical, so one job covers both places. The loader stays a thin plaintext stub (/loader is now 1.6KB). Free is never obfuscated. Worker already collapsed to a single versioned premium value (premium:v<N>) + pointer, so one upload + a pointer flip serves both places and rolls back without re-upload. Per release, re-obfuscate only that one payload. The real cost lever is release cadence (Luraph bills per job) — batch fixes into fewer releases. Output can be several times input size; test in Real for load-time/memory before shipping.
+- answer, dump WTC: nothing cryptographic broke — auth + HWID are server-side. What broke is that gating delivery is weak while a plaintext copy circulates. Shipped in response (Worker 027fa7a5): per-key rate limit, per-delivery watermark (key hash), session token + /heartbeat so a non-/auth copy dies, KV blacklist by key+HWID, auto-ban at 10 HWIDs/key/rolling hour. Client hardening in progress: audit the localhost RPC at 127.0.0.1/rpc, put debug globals (__mks_lag, __mksrg_debug) behind a dev-only flag, delete the client-side LRM_UserNote/MKS_PREMIUM gate, prove free carries no premium code. Unsafe-in-plain-client to flag: the localhost RPC protocol, PB's Aero remote names, and the debug globals. Client integrity checks only matter inside the Luraph VM, so they wait for C0c.
+- done-when: met. No deploy needed for the design ask; the Worker changes above were separately approved by Mike.
