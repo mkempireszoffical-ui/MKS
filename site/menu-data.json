@@ -5,6 +5,7 @@
    "id": "duels",
    "name": "Basketball Duels",
    "style": "rail",
+   "version": "0.7.0",
    "tabs": [
     {
      "id": "shoot",
@@ -43,6 +44,13 @@
      "tier": "premium"
     },
     {
+     "tab": "shoot",
+     "section": "LIVE",
+     "label": "LIVE",
+     "type": "section",
+     "tier": "free"
+    },
+    {
      "tab": "defense",
      "label": "Auto Guard",
      "type": "toggle",
@@ -61,6 +69,13 @@
      "label": "Auto Steal",
      "type": "toggle",
      "hint": "Reaches when the handle is exposed",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribble",
+     "section": "",
+     "label": "Key box = bind  ·  move name = add to combo  ·  ⌫ clears",
+     "type": "note",
      "tier": "premium"
     },
     {
@@ -108,6 +123,13 @@
     {
      "tab": "dribble",
      "section": "COMBO",
+     "label": "COMBO",
+     "type": "section",
+     "tier": "premium"
+    },
+    {
+     "tab": "dribble",
+     "section": "COMBO",
      "label": "Play combo",
      "type": "row",
      "tier": "premium"
@@ -115,8 +137,44 @@
     {
      "tab": "settings",
      "section": "SUPPORT",
+     "label": "SUPPORT",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "SUPPORT",
      "label": "Laced Discord",
      "type": "row",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "ACCENT",
+     "label": "ACCENT",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "ACCENT",
+     "label": "Accent",
+     "type": "swatches",
+     "colors": [
+      "C9CED8",
+      "A98BFF",
+      "7FD4FF",
+      "FF8FB1",
+      "F2C46D",
+      "74F2B5"
+     ],
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "DISPLAY",
+     "label": "DISPLAY",
+     "type": "section",
      "tier": "free"
     },
     {
@@ -140,6 +198,13 @@
      "type": "toggle",
      "hint": "Hides the crowd, beams, particles and shadows",
      "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "HOTKEYS",
+     "label": "HOTKEYS",
+     "type": "section",
+     "tier": "free"
     }
    ]
   },
@@ -147,6 +212,7 @@
    "id": "practical",
    "name": "Practical Basketball",
    "style": "galaxy",
+   "version": "2.0.0",
    "tabs": [
     {
      "id": "shooting",
@@ -334,6 +400,7 @@
      "section": "Ping",
      "label": "Ping Compensation",
      "type": "toggle",
+     "hint": "Off = zero network lead",
      "tier": "premium"
     },
     {
@@ -503,6 +570,7 @@
      "section": "Anti Contest",
      "label": "Pump fake when too contested",
      "type": "toggle",
+     "hint": "Releases E inside the 150 ms tap window = pump fake",
      "tier": "premium"
     },
     {
@@ -568,6 +636,7 @@
      "section": "Auto Shoot",
      "label": "Only while holding the key",
      "type": "toggle",
+     "hint": "Off = the key turns Auto Shoot on and off",
      "tier": "premium"
     },
     {
@@ -985,6 +1054,7 @@
      "section": "Auto Block",
      "label": "Block key (hold)",
      "type": "keybind",
+     "hint": "Unbound = always armed. Set G to block only while you hold G.",
      "tier": "premium"
     },
     {
@@ -2410,6 +2480,7 @@
    "id": "rideout",
    "name": "Rideout Gang",
    "style": "sidebar",
+   "version": "0.3.0",
    "tabs": [
     {
      "id": "riding",
@@ -2454,6 +2525,13 @@
     {
      "tab": "riding",
      "section": "LIVE",
+     "label": "LIVE",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "riding",
+     "section": "LIVE",
      "label": "SPEED",
      "type": "stat",
      "tier": "free"
@@ -2470,6 +2548,13 @@
      "section": "LIVE",
      "label": "POLICE HEAT",
      "type": "stat",
+     "tier": "free"
+    },
+    {
+     "tab": "riding",
+     "section": "BIKE",
+     "label": "BIKE",
+     "type": "section",
      "tier": "free"
     },
     {
@@ -2527,6 +2612,27 @@
      "tier": "premium"
     },
     {
+     "tab": "riding",
+     "section": "GARAGE  ·  TOP SPEED",
+     "label": "GARAGE  ·  TOP SPEED",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "riding",
+     "section": "CONDITION",
+     "label": "CONDITION",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "riding",
+     "section": "TELEMETRY",
+     "label": "TELEMETRY",
+     "type": "section",
+     "tier": "free"
+    },
+    {
      "tab": "rider",
      "section": "",
      "label": "CASH",
@@ -2545,6 +2651,34 @@
      "section": "",
      "label": "BEST WHEELIE",
      "type": "stat",
+     "tier": "free"
+    },
+    {
+     "tab": "rider",
+     "section": "THIS SESSION",
+     "label": "THIS SESSION",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "rider",
+     "section": "BIKE",
+     "label": "BIKE",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "rider",
+     "section": "DAILY & FINES",
+     "label": "DAILY & FINES",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "rider",
+     "section": "SERVER",
+     "label": "SERVER",
+     "type": "section",
      "tier": "free"
     },
     {
@@ -2576,9 +2710,30 @@
     {
      "tab": "missions",
      "section": "ACTIVE JOB",
+     "label": "ACTIVE JOB",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "missions",
+     "section": "ACTIVE JOB",
      "label": "Missions menu",
      "type": "button",
      "btn": "Open",
+     "tier": "free"
+    },
+    {
+     "tab": "missions",
+     "section": "JOB SPOTS  ·  NEAREST FIRST",
+     "label": "JOB SPOTS  ·  NEAREST FIRST",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "ESP",
+     "label": "ESP",
+     "type": "section",
      "tier": "free"
     },
     {
@@ -2606,8 +2761,22 @@
     {
      "tab": "world",
      "section": "SCREEN",
+     "label": "SCREEN",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "SCREEN",
      "label": "Hide game HUD",
      "type": "toggle",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "TELEPORT (BIKE-SAFE)",
+     "label": "TELEPORT (BIKE-SAFE)",
+     "type": "section",
      "tier": "free"
     },
     {
@@ -2632,6 +2801,13 @@
      "label": "Workshop",
      "type": "button",
      "btn": "Teleport",
+     "tier": "free"
+    },
+    {
+     "tab": "world",
+     "section": "SERVER",
+     "label": "SERVER",
+     "type": "section",
      "tier": "free"
     },
     {
@@ -2663,8 +2839,44 @@
     {
      "tab": "settings",
      "section": "SUPPORT",
+     "label": "SUPPORT",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "SUPPORT",
      "label": "Laced Discord",
      "type": "row",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "ACCENT",
+     "label": "ACCENT",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "ACCENT",
+     "label": "Accent",
+     "type": "swatches",
+     "colors": [
+      "C9CED8",
+      "A98BFF",
+      "7FD4FF",
+      "FF8FB1",
+      "F2C46D",
+      "74F2B5"
+     ],
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "DISPLAY & UTILITY",
+     "label": "DISPLAY & UTILITY",
+     "type": "section",
      "tier": "free"
     },
     {
@@ -2710,6 +2922,27 @@
      "label": "Unload Hub",
      "type": "button",
      "btn": "Unload",
+     "tier": "free"
+    },
+    {
+     "tab": "settings",
+     "section": "HOTKEYS",
+     "label": "HOTKEYS",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "BINDS",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "BINDS",
+     "label": "Click a key, then press the key you want. Esc cancels.",
+     "type": "note",
      "tier": "free"
     },
     {
@@ -2798,6 +3031,27 @@
      "tier": "free"
     },
     {
+     "tab": "keys",
+     "section": "NOTES",
+     "label": "NOTES",
+     "type": "section",
+     "tier": "free"
+    },
+    {
+     "tab": "keys",
+     "section": "NOTES",
+     "label": "The game already binds 1-9 to its own stunts, so stunts sit on F1-F6. Click a bind, press the key. ★ = Premium.",
+     "type": "note",
+     "tier": "free"
+    },
+    {
+     "tab": "stunts",
+     "section": "TRIGGER A POSE",
+     "label": "TRIGGER A POSE",
+     "type": "section",
+     "tier": "free"
+    },
+    {
      "tab": "stunts",
      "section": "TRIGGER A POSE",
      "label": "One-Hander",
@@ -2846,6 +3100,13 @@
      "type": "button",
      "btn": "Play",
      "tier": "free"
+    },
+    {
+     "tab": "stunts",
+     "section": "AUTO",
+     "label": "AUTO",
+     "type": "section",
+     "tier": "premium"
     },
     {
      "tab": "stunts",

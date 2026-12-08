@@ -56,7 +56,10 @@ function parseKit(src) {
     if (pm && pm[1] !== page) { page = pm[1]; section = ''; }
     if (!page) continue;
     let m;
-    if ((m = line.match(/\bsection\(\w+(?:\.\w+)?, "([^"]+)"\)/))) { section = m[1]; continue; }
+    if ((m = line.match(/\bsection\(\w+(?:\.\w+)?, "([^"]+)"\)/))) { section = m[1]; items.push({ tab: page, section, label: section, type: 'section' }); continue; }
+    // page-level help line (one tab deep, so runtime fallbacks inside ifs and loops are skipped)
+    if ((m = line.match(/^\t(?:\w+ = )?label\(\{Text = "([^"]{12,})", FontFace = F\.reg, TextSize = 9\b/))) { items.push({ tab: page, section, label: m[1], type: 'note' }); continue; }
+    if ((m = line.match(/local PRESETS = \{([^}]*)\}/))) { items.push({ tab: page, section, label: 'Accent', type: 'swatches', colors: strings(m[1]) }); continue; }
     if (/in ipairs\(KEY_ACTIONS\)/.test(line) && page === 'keys') {
       // bind rows come from a label table; premium ones carry a star in game
       for (const a of src.matchAll(/\{id = "\w+", label = "([^"]+)"(, premium = true)?\}/g)) {
@@ -127,7 +130,7 @@ function parsePB(src) {
 
 // a hint is kept only if it reads as plain menu text: no identifiers, paths, URLs or mechanism words
 function safeHint(h) {
-  return !/[a-z][A-Z]/.test(h) && !/[a-z]\/[a-z]|https?:|\.json|\.lua|workspace|config|remote|request|server|attribute|script|buffer|[{}()=_<>]/i.test(h);
+  return !/[a-z][A-Z]/.test(h) && !/[a-z]\/[a-z]|https?:|\.json|\.lua|workspace|config|remote|request|server|attribute|script|buffer|[{}()_<>]|\S=|=\S/i.test(h);
 }
 
 function clean(o) { for (const k of Object.keys(o)) if (o[k] === undefined || o[k] === '') delete o[k]; return o; }
@@ -136,7 +139,7 @@ function build(g) {
   const read = (f) => fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\r\n/g, '\n');
   const parse = g.kind === 'pb' ? parsePB : parseKit;
   const P = parse(read(g.premium)), F = parse(read(g.free));
-  const key = (i) => [i.tab, i.page || '', i.label].join('|');
+  const key = (i) => [i.tab, i.page || '', i.type === 'section' ? '§' : '', i.label].join('|');
   const freeKeys = new Set(F.items.map(key));
   const freeTabs = new Set(F.tabs.map((t) => t.id));
   const freePages = new Set(F.tabs.flatMap((t) => t.pages || []));
@@ -155,11 +158,14 @@ function build(g) {
     items.push({ ...rest, tier: 'free' }); // free-only rows
   }
   for (const i of items) if (i.hint && !safeHint(i.hint)) delete i.hint;
+  const kept = items.filter((i) => i.type !== 'note' || safeHint(i.label)); // help lines pass the same filter as hints
+  items.length = 0; items.push(...kept);
+  const version = (read(g.premium).match(/^local VERSION = "([\d.]+)"/m) || [])[1];
   const tabs = P.tabs.map((t) => clean({
     ...t, tier: freeTabs.has(t.id) ? 'free' : 'premium',
     pages: t.pages && t.pages.map((p) => ({ name: p, tier: freePages.has(p) ? 'free' : 'premium' })),
   }));
-  return { id: g.id, name: g.name, style: g.style, tabs, items };
+  return clean({ id: g.id, name: g.name, style: g.style, version, tabs, items });
 }
 
 const data = { generated: new Date().toISOString().slice(0, 10), games: GAMES.map(build) };
