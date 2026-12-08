@@ -80,6 +80,12 @@ The key screen and its animated intro lived in the OLD Luarmor-era loader (`work
 
 | C15 | Restyle Laced pricing cards (percsploit #pricing as layout example) | Assigned to laced-site-perf. 2 plans ($5/mo, $10 lifetime), Laced colours, NO fake "was" prices, competitor = pattern not content. Branch, no deploy | 2026-12-08 | — |
 
+### C16 — Auth bypass report (Discord: junk key → premium)
+Manager external audit 2026-12-08: the described bypass does NOT reproduce live. `/auth` rejects "YOUR_KEY"/"PASTE_YOUR_KEY_HERE"/junk/empty/missing (403/400); `/premium/*`, `/scripts/*`, `/admin/*`, premium-ish `/free` all 404; `/auth` GET 405. The loader is clean (free without a key, /auth with one, never embeds premium). So it's already server-side-gated. Likely real cause: a SHARED/SOLD valid key (key-sharing), not a bypass — fixed by HWID bind (live) + revoking the shared key + the C0d 10-HWID/hr auto-ban. Pipeline session doing the code + KEYS KV audit to confirm and list any shared keys to revoke.
+
+### Luraph / thin-loader note
+The loader is ALREADY thin (1.6KB bootstrap, holds no secrets, embeds no premium). Premium gameplay logic CANNOT move server-side — it has to execute in the Roblox client — so the payload must ship. Obfuscation (Luraph, Mike runs it) is the protection; C0c hand-off folders are set up. Key checks are already server-side.
+
 ### Incoming from Mike
 - Proof's canonical 72-row Rideout list + G1-G9 definitions (not on this PC). Mike is getting them from Proof 2026-12-08. When they land in the repo, C8 remaps its own row IDs to Proof's numbering — its script is data-driven for exactly this.
 
