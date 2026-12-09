@@ -6,15 +6,20 @@
 <title>Laced · Menu showcase</title>
 <meta name="description" content="The Laced menu as it looks in game: every tab and feature for Basketball Duels, Practical Basketball and Rideout Gang, Free and Premium.">
 <meta name="theme-color" content="#050508">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Laced · Every feature, in the real menu">
+<meta property="og:description" content="Click through the Laced menu for Basketball Duels, Practical Basketball and Rideout Gang, Free and Premium.">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Serif:ital@1&family=Figtree:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#050508;--text:#f3f5f8;--muted:rgba(232,236,242,.62);--faint:rgba(232,236,242,.56);--line:rgba(200,210,224,.14);--gut:clamp(18px,3.2vw,44px);--ease:cubic-bezier(.2,.7,.2,1);
+:root{--bg:#050508;--text:#f3f5f8;--muted:rgba(232,236,242,.62);--faint:rgba(232,236,242,.56);--line:rgba(200,210,224,.14);--gut:clamp(18px,3.2vw,44px);--ease:cubic-bezier(.2,.7,.2,1);--lace:#b7c4d4;--chrome:#c8d0dc;--chrome-hi:#f7f9fc;
 /* in-game kit theme (BD, Rideout) */--k-bg:#0a0a0c;--k-rail:#0c0c0f;--k-panel:#121216;--k-line:#3a3a42;--k-text:#eeeff3;--k-dim:#8c8e98;--k-acc:#c9ced8;--k-green:#50ff82;
 /* in-game Graphite theme (PB) */--g-panel:#0e0e12;--g-card:#16161c;--g-el:#22222a;--g-out:#464652;--g-acc:#ebebf2;--g-text:#f4f4f8;--g-dim:#9696a2}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);color:var(--text);font:16px/1.5 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;background:var(--bg);color:var(--text);font:16px/1.5 Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{min-height:100vh;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -27,32 +32,30 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .brand img{width:30px;height:30px;mix-blend-mode:screen}
 .nav{display:flex;align-items:center;gap:6px}
 .link{display:inline-flex;align-items:center;height:44px;padding:0 14px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted);transition:color .2s,background-color .2s}
-.link:hover{color:var(--text);background:rgba(255,255,255,.05)}
-.pill{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:999px;background:linear-gradient(180deg,#f7f9fc,#c8d0dc);color:#050508;font-weight:700;font-size:14px;box-shadow:inset 0 1px 0 #fff,0 8px 20px -10px rgba(0,0,0,.8);transition:transform .2s var(--ease),box-shadow .2s}
-.pill:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 12px 26px -10px rgba(0,0,0,.9)}
+@media (hover:hover){.link:hover{color:var(--text);background:rgba(255,255,255,.05)}}
+.pill{display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:999px;white-space:nowrap;background:linear-gradient(180deg,var(--chrome-hi),var(--chrome));color:var(--bg);font-weight:700;font-size:14px;box-shadow:inset 0 1px 0 #fff,0 8px 20px -10px rgba(0,0,0,.8);transition:transform .2s var(--ease),box-shadow .2s}
+@media (hover:hover){.pill:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 12px 26px -10px rgba(0,0,0,.9)}}
 .pill:active{transform:translateY(0) scale(.97)}
 .page{max-width:1240px;margin:0 auto;padding:44px var(--gut) 72px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px 56px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
-.eyebrow::before{content:"";width:22px;height:1px;background:linear-gradient(90deg,transparent,#b7c4d4)}
-h1{font:800 clamp(34px,4.7vw,62px)/1.02 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:14px 0 14px}
-h1 em,h2 em{font:italic 400 1.08em/1 "Instrument Serif",serif;letter-spacing:0;padding-right:.06em;color:#b7c4d4}
+h1{font:800 clamp(34px,4.7vw,62px)/1.02 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h1 em,h2 em{font:italic 400 1.08em/1 "Instrument Serif",serif;letter-spacing:0;padding-right:.06em;color:var(--lace)}
 .lead{color:var(--muted);max-width:36em;font-size:17px}
 .jumpv{color:var(--text);font-weight:600;white-space:nowrap;border-bottom:1px solid rgba(232,236,242,.3);transition:border-color .2s}
-.jumpv:hover{border-color:var(--text)}
+@media (hover:hover){.jumpv:hover{border-color:var(--text)}}
 .facts{display:flex;gap:34px;padding-bottom:6px}
 .facts div{display:flex;flex-direction:column}
 .facts b{font:700 30px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em}
 .facts span{margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:30px}
-.seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(12,12,17,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(12,12,17,.86)}
 .seg button{height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted);transition:background-color .2s var(--ease),color .2s,transform .15s}
-.seg button:hover{color:var(--text)}
+@media (hover:hover){.seg button:hover{color:var(--text)}}
 .seg button:active{transform:scale(.97)}
-.seg button[aria-pressed=true]{background:linear-gradient(180deg,#f4f7fb,#c8d0dc);color:#050508;box-shadow:inset 0 1px 0 #fff}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,var(--chrome-hi),var(--chrome));color:var(--bg);box-shadow:inset 0 1px 0 #fff}
 .seg button .n{margin-left:7px;font-size:12px;opacity:.55}
 .find{position:relative;flex:1 1 260px;margin-left:auto;max-width:400px}
-.find input{width:100%;height:48px;padding:0 18px 0 44px;border-radius:999px;border:1px solid var(--line);background:rgba(12,12,17,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23a3a9b6' stroke-width='2'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='m14 14 4 4'/%3E%3C/svg%3E") 17px center/16px no-repeat;color:var(--text);font:500 15px Figtree,sans-serif;outline:none;transition:border-color .2s,background-color .2s}
+.find input{width:100%;height:48px;padding:0 18px 0 44px;border-radius:999px;border:1px solid var(--line);background:rgba(12,12,17,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23a3a9b6' stroke-width='2'%3E%3Ccircle cx='9' cy='9' r='6'/%3E%3Cpath d='m14 14 4 4'/%3E%3C/svg%3E") 17px center/16px no-repeat;color:var(--text);font:500 16px Figtree,sans-serif;outline:none;transition:border-color .2s,background-color .2s}
 .find input:focus{border-color:rgba(200,210,224,.45);background-color:rgba(18,18,26,.9)}
 .find input::placeholder{color:var(--faint)}
 .hits{position:absolute;left:0;right:0;top:54px;z-index:25;list-style:none;padding:6px;border:1px solid var(--line);border-radius:16px;background:#0d0e13;box-shadow:0 24px 60px -12px #000;max-height:340px;overflow:auto}
@@ -73,18 +76,19 @@ h1 em,h2 em{font:italic 400 1.08em/1 "Instrument Serif",serif;letter-spacing:0;p
 .legend{color:var(--faint)}
 .legend i{color:var(--k-acc);font-style:normal}
 .stage{position:relative;display:flex;align-items:center;justify-content:center;padding:40px 12px;min-height:500px}
-.note{margin-top:14px;color:var(--faint);font-size:13px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.frame-foot{padding:11px 20px;border-top:1px solid var(--line);color:var(--faint);font-size:13px}
 .vids{margin-top:88px;scroll-margin-top:90px}
 .vids h2{font:800 clamp(28px,3.6vw,44px)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin-bottom:22px}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 .vid{display:block;border-radius:18px;padding:1px;background:linear-gradient(160deg,rgba(232,238,246,.26),rgba(200,210,224,.06) 45%,rgba(61,139,255,.16));transition:transform .25s var(--ease),box-shadow .25s}
 .vid>div{border-radius:17px;overflow:hidden;background:#0b0b10;height:100%}
-.vid:hover{transform:translateY(-2px);box-shadow:0 24px 50px -24px rgba(0,0,0,.9)}
+@media (hover:hover){.vid:hover{transform:translateY(-2px);box-shadow:0 24px 50px -24px rgba(0,0,0,.9)}}
 .vid .th{position:relative;aspect-ratio:16/9;overflow:hidden;background:#111}
 .vid .th i{position:absolute;inset:0;background:center/cover no-repeat;transition:transform .5s var(--ease)}
-.vid:hover .th i{transform:scale(1.03)}
+@media (hover:hover){.vid:hover .th i{transform:scale(1.03)}}
 .vid .th::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(5,5,8,.7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23fff'%3E%3Cpath d='M7 5v10l8-5z'/%3E%3C/svg%3E") 55% center/22px no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .25s var(--ease)}
-.vid:hover .th::after{transform:scale(1.08)}
+@media (hover:hover){.vid:hover .th::after{transform:scale(1.08)}}
 .vid p{padding:14px 16px 4px;font-weight:600;font-size:15px;line-height:1.35}
 .vid span{display:block;padding:0 16px 16px;color:var(--faint);font-size:13px}
 .foot{max-width:1240px;margin:0 auto;padding:28px var(--gut) 40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);color:var(--faint);font-size:13px}
@@ -127,8 +131,8 @@ h1 em,h2 em{font:italic 400 1.08em/1 "Instrument Serif",serif;letter-spacing:0;p
 .k-row .ht{font-size:9px;line-height:12px;color:var(--k-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
 .k-row.t{cursor:pointer}
 .k-sw{flex:none;position:relative;width:30px;height:16px;border-radius:8px;background:var(--k-line);transition:background .16s}
-.k-sw:after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#e1e2e8;transition:left .16s,background .16s}
-.k-row.on .k-sw{background:var(--k-acc)}.k-row.on .k-sw:after{left:16px;background:var(--k-bg)}
+.k-sw:after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#e1e2e8;transition:transform .16s var(--ease),background .16s}
+.k-row.on .k-sw{background:var(--k-acc)}.k-row.on .k-sw:after{transform:translateX(14px);background:var(--k-bg)}
 .k-btn{flex:none;height:22px;min-width:78px;padding:0 8px;border-radius:5px;background:var(--k-acc);color:var(--k-bg);font:600 10px/22px Montserrat,sans-serif;text-align:center}
 .k-chip{flex:none;width:50px;height:20px;border-radius:5px;background:var(--k-bg);box-shadow:inset 0 0 0 1px rgba(58,58,66,.7);font:600 10px/20px Montserrat,sans-serif;text-align:center;color:var(--k-dim)}
 .k-chip.w{width:84px}
@@ -204,8 +208,8 @@ h1 em,h2 em{font:italic 400 1.08em/1 "Instrument Serif",serif;letter-spacing:0;p
 .r .ht{font-size:12px;line-height:15px;color:var(--g-dim);margin-top:2px}
 .r.t{cursor:pointer}
 .tg{flex:none;position:relative;width:46px;height:24px;margin-top:3px;border-radius:12px;background:var(--g-el);box-shadow:inset 0 0 0 1px rgba(70,70,82,.6);transition:background .16s}
-.tg:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:9px;background:var(--g-dim);transition:left .16s,background .16s}
-.r.on .tg{background:var(--g-acc)}.r.on .tg:after{left:25px;background:#0a0a0c}
+.tg:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:9px;background:var(--g-dim);transition:transform .16s var(--ease),background .16s}
+.r.on .tg{background:var(--g-acc)}.r.on .tg:after{transform:translateX(22px);background:#0a0a0c}
 .dd{flex:none;width:130px;height:30px;border-radius:8px;background:var(--g-el);box-shadow:inset 0 0 0 1px rgba(70,70,82,.5);font:500 13px/30px Montserrat,sans-serif;padding:0 28px 0 11px;position:relative;color:var(--g-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dd .ic{position:absolute;right:10px;top:9px;width:13px;height:13px;color:var(--g-dim)}
 .dd.tb{width:170px;padding-right:11px}
@@ -218,7 +222,7 @@ h1 em,h2 em{font:italic 400 1.08em/1 "Instrument Serif",serif;letter-spacing:0;p
 
 @media (max-width:700px){.page{padding-top:28px}.hero{grid-template-columns:1fr}.facts{gap:26px}.facts b{font-size:24px}.seg{border-radius:24px;width:100%}.seg button{flex:1 1 auto;height:44px;padding:0 12px;font-size:13px}.find{max-width:none;margin-left:0;flex-basis:100%}.frame{border-radius:18px}.frame-in{border-radius:17px}.stage{padding:18px 8px;min-height:0}.lead{font-size:16px}.nav .link{display:none}.vids{margin-top:64px}.pb{flex-direction:column}
 .pp-head{left:16px;right:16px}.pp-title{font-size:24px}.pp-tabs{left:0;top:62px}.pp-body{left:12px;right:12px}.pp-icon{display:none}.pp-title,.pp-sub{left:52px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}[data-enter]>*{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -230,7 +234,6 @@ h1 em,h2 em{font:italic 400 1.08em/1 "Instrument Serif",serif;letter-spacing:0;p
 <main class="page">
  <div class="hero" data-enter>
   <div style="--i:0">
-   <p class="eyebrow">Menu preview</p>
    <h1>Every Laced feature, <em>in the real menu.</em></h1>
    <p class="lead">The Laced menu for Basketball Duels, Practical Basketball and Rideout Gang, as it looks in game. Pick a game, flip Free and Premium, click any tab. <a class="jumpv" href="#vids">Watch it running ↓</a></p>
   </div>
@@ -251,11 +254,12 @@ h1 em,h2 em{font:italic 400 1.08em/1 "Instrument Serif",serif;letter-spacing:0;p
   <div class="frame" style="--i:3">
    <div class="frame-in">
     <div class="frame-top"><span class="count" id="count" aria-live="polite"></span><span class="legend"><i>★</i> Premium feature</span></div>
+    <h2 class="sr">Live menu preview</h2>
     <section class="stage" id="stage" aria-label="Laced menu preview"></section>
+    <p class="frame-foot">Switches start off and sliders sit at a sample value; your own settings load in game.</p>
    </div>
   </div>
  </div>
- <p class="note">Switches start off and sliders sit at a sample value; your own settings load in game.</p>
  <section class="vids" id="vids" hidden aria-labelledby="vids-h">
   <h2 id="vids-h">Watch Laced <em>in game.</em></h2>
   <div class="vgrid" id="vgrid"></div>
