@@ -55,3 +55,7 @@ Those constants still point at `raw.githubusercontent.com`, which is what the fi
 - No credentials, tokens, or keys belong in this repo. The `.gitignore` ignores `.env`, `.dev.vars`, and `node_modules`.
 
 How agents coordinate is in [docs/AGENT-PROTOCOL.md](docs/AGENT-PROTOCOL.md).
+
+## License
+
+MIT License. Copyright (c) 2026 Micheal Laurent. See [LICENSE](LICENSE).
